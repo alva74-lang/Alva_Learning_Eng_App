@@ -1154,10 +1154,22 @@
     </div>
 
     <div style="font-size: 0.92rem; font-weight: 800; margin: 0.5rem 0 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-      <span>📚 點擊選擇要練習的主題（共 16 部教材 · 內容已解密）</span>
-      <button type="button" onclick="openPdfReader(activeBookId || (BOOK_CATALOG[0] && BOOK_CATALOG[0].id))" style="background: #dc2626; color: white; border: none; border-radius: 99px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 6px rgba(220,38,38,0.28);">
-        <i class="fas fa-file-pdf"></i> 閱讀全書櫃 PDF 雙語講義
-      </button>
+      <span id="bookshelf-count-header">📚 點擊選擇要練習的主題（共 16 部教材 · 內容已解密）</span>
+      <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
+        <button type="button" onclick="openGeminiAddModal(true)" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 6px rgba(79,70,229,0.28);" title="直接貼上手機 Gemini 產出的 YouTube 音樂、文章或工作講稿 JSON，立即新增到書櫃！">
+          <i class="fas fa-wand-magic-sparkles"></i> 手機 Gemini 新增教材
+        </button>
+        <button type="button" onclick="exportFullDeviceBackup()" style="background: #0f766e; color: white; border: none; border-radius: 99px; padding: 0.35rem 0.78rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.32rem;" title="將所有自訂書櫃、自訂章節、生字本與進度匯出成備份檔（可傳到另一台電腦或手機還原）">
+          <i class="fas fa-download"></i> 匯出備份
+        </button>
+        <button type="button" onclick="document.getElementById('full-backup-file-input').click()" style="background: #0284c7; color: white; border: none; border-radius: 99px; padding: 0.35rem 0.78rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.32rem;" title="匯入先前從手機或電腦匯出的 .json 備份檔">
+          <i class="fas fa-upload"></i> 匯入還原
+        </button>
+        <input type="file" id="full-backup-file-input" accept=".json,application/json" style="display: none;" onchange="importFullDeviceBackup(event)">
+        <button type="button" onclick="openPdfReader(activeBookId || (BOOK_CATALOG[0] && BOOK_CATALOG[0].id))" style="background: #dc2626; color: white; border: none; border-radius: 99px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 6px rgba(220,38,38,0.28);">
+          <i class="fas fa-file-pdf"></i> 閱讀全書櫃 PDF 雙語講義
+        </button>
+      </div>
     </div>
 
     <div class="book-grid" id="bookshelf-cards"></div>
@@ -1453,29 +1465,54 @@
     </div>
   </div>
 
-  <!-- MODAL 1: Add / Expand Article -->
+  <!-- MODAL 1: Mobile Gemini Smart Importer & Expand Article / New Bookshelf -->
   <div class="modal-backdrop" id="modal-add">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-        <h3 style="margin: 0; font-size: 1.05rem;"><i class="fas fa-file-circle-plus"></i> 擴充新文章 / 章節</h3>
-        <button class="speed-btn" onclick="closeModals()"><i class="fas fa-xmark"></i> 關閉</button>
+    <div class="modal-card" style="max-height: 90vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; gap: 0.4rem; flex-wrap: wrap;">
+        <h3 style="margin: 0; font-size: 1.05rem;"><i class="fas fa-wand-magic-sparkles" style="color: var(--primary);"></i> 手機 Gemini 無痛擴充教材 / 新增書櫃</h3>
+        <div style="display: flex; gap: 0.35rem;">
+          <button type="button" class="speed-btn" id="btn-copy-gemini-prompt" onclick="copyGeminiMobilePrompt()" style="background: var(--primary-light); color: var(--primary); border-color: var(--primary); font-weight: 700;" title="複製萬用提示詞，直接貼到手機版 Gemini App 或建立專屬 Gem">
+            <i class="fas fa-copy"></i> 複製 Gemini 提示詞
+          </button>
+          <button type="button" class="speed-btn" onclick="closeModals()"><i class="fas fa-xmark"></i> 關閉</button>
+        </div>
       </div>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0;">
-        您可以直接貼上任何英文文章段落（系統會自動智慧斷句建立跟讀清單），或貼上由 AI 產生的結構化 JSON 陣列。新增的章節會自動儲存在您的 iPhone 中。
-      </p>
-      <label style="font-size: 0.82rem; font-weight: 700;">章節標題：</label>
-      <input type="text" id="new-chap-title" class="input-field" placeholder="例如：Ch.3 Wild Minds 或 經濟學人文章">
 
-      <label style="font-size: 0.82rem; font-weight: 700;">英文文章內容（或 JSON 陣列）：</label>
-      <textarea id="new-chap-content" class="input-area" rows="6" placeholder="直接貼上英文段落，系統會自動依句號拆分為跟讀句子..."></textarea>
+      <div style="background: var(--primary-light); border-left: 4px solid var(--primary); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.78rem; line-height: 1.5; margin-bottom: 0.65rem; color: var(--text-main);">
+        📱 <strong>手機操作 3 步驟</strong>：點右上角「<strong>📋 複製 Gemini 提示詞</strong>」➔ 到手機 Gemini App 貼上提示詞＋您的 YouTube 網址／歌曲／工作講稿 ➔ 複製 Gemini 回覆直接貼進下方（<strong>自動去除 ```json 與前後廢話，絕不報錯！</strong>）。
+      </div>
 
-      <label style="font-size: 0.82rem; font-weight: 700;">中文對照翻譯（選填，若與英文同行或分段對應會自動配對）：</label>
-      <textarea id="new-chap-chi" class="input-area" rows="4" placeholder="選填：可貼上對應的中文翻譯（每行一句）..."></textarea>
+      <label style="font-size: 0.82rem; font-weight: 700;">1️⃣ 存放方式：</label>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin: 0.25rem 0 0.6rem;">
+        <label style="display: flex; align-items: center; gap: 0.35rem; background: var(--bg-color); border: 1px solid var(--border-color); padding: 0.45rem 0.6rem; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">
+          <input type="radio" name="add-target-mode" id="radio-add-chapter" value="chapter" checked onchange="toggleAddTargetMode()"> 加入既有書櫃（新章節）
+        </label>
+        <label style="display: flex; align-items: center; gap: 0.35rem; background: var(--bg-color); border: 1px solid var(--border-color); padding: 0.45rem 0.6rem; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">
+          <input type="radio" name="add-target-mode" id="radio-add-newbook" value="newbook" onchange="toggleAddTargetMode()"> 建立全新獨立書櫃主題
+        </label>
+      </div>
 
-      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
-        <button class="speed-btn" onclick="clearCustomChapters()" style="color: var(--danger); margin-right: auto;">重置自訂章節</button>
-        <button class="speed-btn" onclick="closeModals()">取消</button>
-        <button class="dock-btn btn-play-main" style="flex: 0; padding: 0.5rem 1.2rem;" onclick="saveNewChapter()">
+      <div id="wrap-target-book-select" style="margin-bottom: 0.55rem;">
+        <label style="font-size: 0.82rem; font-weight: 700;">選擇要加入的書櫃：</label>
+        <select id="add-target-book-select" class="filter-select" style="width: 100%; margin-top: 0.2rem; font-weight: 700;"></select>
+      </div>
+
+      <label style="font-size: 0.82rem; font-weight: 700;" id="lbl-new-chap-title">2️⃣ 章節 / 歌曲 / 講稿標題：</label>
+      <input type="text" id="new-chap-title" class="input-field" placeholder="例如：EP 04. Perfect (Ed Sheeran) 或 12/05 部門報告講稿">
+
+      <label style="font-size: 0.82rem; font-weight: 700;">3️⃣ YouTube 原片網址（選填，若貼 YouTube 音樂或演講會自動綁定原音同步）：</label>
+      <input type="text" id="new-chap-yt-url" class="input-field" placeholder="例如：https://www.youtube.com/watch?v=...（工作講稿可留白）">
+
+      <label style="font-size: 0.82rem; font-weight: 700;">4️⃣ 貼上手機 Gemini 產出的內容（JSON 陣列或純英文段落皆可）：</label>
+      <textarea id="new-chap-content" class="input-area" rows="6" placeholder="直接貼上 Gemini 產出的整段回覆（含 ```json ... ``` 也沒關係，系統會自動清理擷取！），或直接貼上純英文文章..."></textarea>
+
+      <label style="font-size: 0.82rem; font-weight: 700;">5️⃣ 中文對照翻譯（若上方貼的是 Gemini JSON 則免填）：</label>
+      <textarea id="new-chap-chi" class="input-area" rows="3" placeholder="僅在上方貼「純英文段落」時才需選填中文翻譯..."></textarea>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap;">
+        <button type="button" class="speed-btn" onclick="clearCustomChapters()" style="color: var(--danger); margin-right: auto;">重置本機自訂章節</button>
+        <button type="button" class="speed-btn" onclick="closeModals()">取消</button>
+        <button type="button" class="dock-btn btn-play-main" style="flex: 0; padding: 0.5rem 1.2rem; white-space: nowrap;" onclick="saveNewChapter()">
           <i class="fas fa-check"></i> 立即加入練功房
         </button>
       </div>
@@ -1592,8 +1629,9 @@ window.ALL_BOOKS_DATA = {};
       }
 
       // Successfully decrypted!
-      BOOK_CATALOG = vault.catalog;
-      window.ALL_BOOKS_DATA = vault.books;
+      const customBooksStore = JSON.parse(localStorage.getItem('agy_custom_books_v1') || '{"catalog":[], "books":{}}');
+      BOOK_CATALOG = [...(customBooksStore.catalog || []), ...vault.catalog];
+      window.ALL_BOOKS_DATA = Object.assign({}, vault.books, customBooksStore.books || {});
 
       const rememberChk = document.getElementById('chk-remember-pwd');
       if (typeof autoSavedPwd !== 'string') {
@@ -1724,6 +1762,7 @@ window.ALL_BOOKS_DATA = {};
               <span>🕒 ${lastHint}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 0.45rem;">
+              ${book.isCustomBook ? `<button type="button" class="enter-pill" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; cursor: pointer;" onclick="event.stopPropagation(); deleteCustomBook('${book.id}');" title="刪除此自訂書櫃"><i class="fas fa-trash"></i></button>` : ''}
               <button type="button" class="enter-pill" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; cursor: pointer;" onclick="event.stopPropagation(); openPdfReader('${book.id}');" title="直接閱讀或下載此 Topic 的中英雙語 PDF 講義">
                 <i class="fas fa-file-pdf"></i> 讀 PDF 講義
               </button>
@@ -1734,6 +1773,8 @@ window.ALL_BOOKS_DATA = {};
         containerEl.appendChild(card);
       });
 
+      const hdrEl = document.getElementById('bookshelf-count-header');
+      if (hdrEl) hdrEl.textContent = `📚 點擊選擇要練習的主題（共 ${BOOK_CATALOG.length} 部教材 · 內容已解密）`;
       document.getElementById('shelf-total-mastered').textContent = sumM;
       document.getElementById('shelf-total-vocab').textContent = sumV;
       document.getElementById('shelf-total-bookmarks').textContent = sumB;
@@ -4223,10 +4264,137 @@ window.ALL_BOOKS_DATA = {};
       renderBookmarksView();
     };
 
-    // ====== Expand / Add New Article Modal ======
-    document.getElementById('btn-open-add').onclick = () => {
+    // ====== Mobile Gemini Smart Importer, Custom Bookshelf & Full Cross-Device Backup ======
+    const STORAGE_KEY_CUSTOM_BOOKS = 'agy_custom_books_v1';
+
+    function extractYouTubeVideoId(urlOrId) {
+      const s = (urlOrId || '').trim();
+      if (!s) return '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function smartParseGeminiJson(rawText) {
+      let cleaned = (rawText || '').trim();
+      // Strip markdown code fences (```json ... ``` or ``` ... ```)
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch && fenceMatch[1]) {
+        cleaned = fenceMatch[1].trim();
+      }
+      // Locate outermost JSON array [...] or object {...}
+      const firstArr = cleaned.indexOf('[');
+      const lastArr = cleaned.lastIndexOf(']');
+      const firstObj = cleaned.indexOf('{');
+      const lastObj = cleaned.lastIndexOf('}');
+
+      let candidate = '';
+      if (firstArr !== -1 && lastArr > firstArr && (firstObj === -1 || firstArr < firstObj)) {
+        candidate = cleaned.slice(firstArr, lastArr + 1);
+      } else if (firstObj !== -1 && lastObj > firstObj) {
+        candidate = cleaned.slice(firstObj, lastObj + 1);
+      } else {
+        return null;
+      }
+
+      // Fix common LLM JSON quirks (smart quotes & trailing commas before ] or })
+      candidate = candidate
+        .replace(/,\s*([}\]])/g, '$1')
+        .replace(/[\u201C\u201D]/g, '"');
+
+      try {
+        const parsed = JSON.parse(candidate);
+        if (Array.isArray(parsed)) {
+          return { sentences: parsed, title: '', videoId: '' };
+        }
+        if (parsed && Array.isArray(parsed.sentences)) {
+          return {
+            sentences: parsed.sentences,
+            title: parsed.title || '',
+            videoId: parsed.videoId || ''
+          };
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    window.copyGeminiMobilePrompt = function() {
+      const promptText = `你是我的英語學習教材轉換專家。無論我給你 YouTube 網址（文章或英文歌）、英文新聞，或是工作簡報／會議講稿，請幫我轉換成純 JSON 陣列，嚴格遵守以下格式：
+
+[
+  {
+    "id": 90001,
+    "page": "00:13",
+    "startAt": 13.0,
+    "endAt": 16.5,
+    "videoId": "YouTube影片11碼ID（無影片可省略）",
+    "eng": "完整英文原句（100%忠於原文）",
+    "chi": "自然流暢的繁體中文翻譯",
+    "grammar": "🎙️ 發音連讀、弱讀縮讀、重音或簡報語調指導",
+    "words": {
+      "單字小寫": "詞性. 繁中釋義 (/美式IPA音標/)"
+    }
+  }
+]
+
+規則：
+1. id 從 90001 開始遞增。
+2. 若為工作講稿（無 YouTube 影片），page 填簡報頁碼（如 "Slide 1"），省略 startAt/endAt/videoId。
+3. words 音標請用美式 IPA 並以 (/.../) 包起來，詞性不要有額外斜線（寫 n. 或 v.，勿寫 n./v.）。
+4. 只輸出合法 JSON 陣列。`;
+
+      const btn = document.getElementById('btn-copy-gemini-prompt');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).then(() => {
+          if (btn) {
+            btn.innerHTML = '<i class="fas fa-check"></i> 已複製！去 Gemini 貼上';
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> 複製 Gemini 提示詞'; }, 2800);
+          }
+        }).catch(() => {
+          prompt('請全選複製以下 Gemini 提示詞：', promptText);
+        });
+      } else {
+        prompt('請全選複製以下 Gemini 提示詞：', promptText);
+      }
+    };
+
+    window.toggleAddTargetMode = function() {
+      const isNewBook = document.getElementById('radio-add-newbook')?.checked;
+      const selWrap = document.getElementById('wrap-target-book-select');
+      const lblTitle = document.getElementById('lbl-new-chap-title');
+      if (selWrap) selWrap.style.display = isNewBook ? 'none' : 'block';
+      if (lblTitle) {
+        lblTitle.textContent = isNewBook
+          ? '2️⃣ 新書櫃主題名稱（例如：💼 12月業務簡報 或 🎵 英文抒情歌單）：'
+          : '2️⃣ 章節 / 歌曲 / 講稿標題：';
+      }
+    };
+
+    window.openGeminiAddModal = function(fromBookshelf = false) {
+      const sel = document.getElementById('add-target-book-select');
+      if (sel && Array.isArray(BOOK_CATALOG)) {
+        sel.innerHTML = '';
+        BOOK_CATALOG.forEach((b, i) => {
+          const opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = `${String(i + 1).padStart(2, '0')}. ${b.shortTitle || b.title}`;
+          if (!fromBookshelf && b.id === activeBookId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+      const rChap = document.getElementById('radio-add-chapter');
+      const rBook = document.getElementById('radio-add-newbook');
+      if (rChap && rBook) {
+        rChap.checked = !fromBookshelf;
+        rBook.checked = fromBookshelf;
+      }
+      toggleAddTargetMode();
       document.getElementById('modal-add').classList.add('open');
     };
+
+    document.getElementById('btn-open-add').onclick = () => openGeminiAddModal(false);
     document.getElementById('btn-iphone-guide').onclick = () => {
       document.getElementById('modal-iphone').classList.add('open');
     };
@@ -4234,29 +4402,60 @@ window.ALL_BOOKS_DATA = {};
       document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
     };
 
+    window.deleteCustomBook = function(bookId) {
+      if (!confirm('確定要刪除這個在手機／瀏覽器建立的自訂書櫃嗎？')) return;
+      const store = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_BOOKS) || '{"catalog":[], "books":{}}');
+      store.catalog = (store.catalog || []).filter(b => b.id !== bookId);
+      if (store.books) delete store.books[bookId];
+      localStorage.setItem(STORAGE_KEY_CUSTOM_BOOKS, JSON.stringify(store));
+      BOOK_CATALOG = BOOK_CATALOG.filter(b => b.id !== bookId);
+      if (window.ALL_BOOKS_DATA) delete window.ALL_BOOKS_DATA[bookId];
+      renderBookshelfCards();
+    };
+
     window.saveNewChapter = function() {
-      const titleInput = document.getElementById('new-chap-title').value.trim() || `自訂文章 (${new Date().toLocaleDateString()})`;
+      const isNewBook = document.getElementById('radio-add-newbook')?.checked;
+      const targetBookId = document.getElementById('add-target-book-select')?.value || activeBookId || (BOOK_CATALOG[0] && BOOK_CATALOG[0].id);
+      let titleInput = document.getElementById('new-chap-title').value.trim();
+      const rawYtUrl = (document.getElementById('new-chap-yt-url')?.value || '').trim();
       const rawContent = document.getElementById('new-chap-content').value.trim();
       const rawChi = document.getElementById('new-chap-chi').value.trim();
 
       if (!rawContent) {
-        alert('請貼上英文文章內容或 JSON 資料！');
+        alert('請貼上手機 Gemini 產出的 JSON 或英文文章內容！');
         return;
       }
 
+      const baseId = 80000 + (Date.now() % 19000);
       let sentences = [];
-      const baseId = Date.now() % 100000;
+      let detectedVideoId = extractYouTubeVideoId(rawYtUrl);
 
-      // Check if JSON array
-      if (rawContent.startsWith('[') && rawContent.endsWith(']')) {
-        try {
-          sentences = JSON.parse(rawContent);
-        } catch (e) {
-          alert('JSON 格式解析失敗，請確認格式正確或直接貼上純文字段落。');
-          return;
-        }
+      // 1. Try Smart Gemini JSON Parser (auto-strips ```json fences & prose!)
+      const parsedObj = smartParseGeminiJson(rawContent);
+      if (parsedObj && Array.isArray(parsedObj.sentences) && parsedObj.sentences.length > 0) {
+        if (!titleInput && parsedObj.title) titleInput = parsedObj.title;
+        if (!detectedVideoId && parsedObj.videoId) detectedVideoId = extractYouTubeVideoId(parsedObj.videoId);
+
+        sentences = parsedObj.sentences.map((s, idx) => {
+          const sVid = extractYouTubeVideoId(s.videoId) || detectedVideoId;
+          if (!detectedVideoId && sVid) detectedVideoId = sVid;
+          const out = {
+            id: Number(s.id) || (baseId + idx + 1),
+            page: s.page || (typeof s.startAt === 'number'
+              ? `${String(Math.floor(s.startAt / 60)).padStart(2, '0')}:${String(Math.floor(s.startAt % 60)).padStart(2, '0')}`
+              : `句 ${idx + 1}`),
+            eng: String(s.eng || s.text || '').trim(),
+            chi: String(s.chi || s.zh || '').trim() || '（雙語翻譯待補充）',
+            grammar: String(s.grammar || s.note || '').trim() || '💡 建議先盲聽一次，再使用麥克風進行跟讀練習。',
+            words: (s.words && typeof s.words === 'object') ? s.words : {}
+          };
+          if (typeof s.startAt === 'number') out.startAt = s.startAt;
+          if (typeof s.endAt === 'number') out.endAt = s.endAt;
+          if (sVid) out.videoId = sVid;
+          return out;
+        }).filter(s => s.eng.length > 0);
       } else {
-        // Smart sentence splitter for raw English paragraphs
+        // 2. Smart sentence splitter for raw English paragraphs
         const engParts = rawContent
           .replace(/\r\n/g, '\n')
           .split(/(?<=[.?!]["'”’]?)\s+|\n+/)
@@ -4267,36 +4466,109 @@ window.ALL_BOOKS_DATA = {};
           ? rawChi.replace(/\r\n/g, '\n').split(/\n+|(?<=[。？！])\s*/).map(s => s.trim()).filter(Boolean)
           : [];
 
-        sentences = engParts.map((eng, i) => ({
-          id: baseId + i + 1,
-          eng: eng,
-          chi: chiParts[i] || "（自訂擴充文章句子，點擊單字可聽發音與查字典）",
-          grammar: "自訂擴充段落：建議先盲聽一次，再使用底部麥克風進行跟讀發音診斷。",
-          words: {}
-        }));
+        sentences = engParts.map((eng, i) => {
+          const out = {
+            id: baseId + i + 1,
+            page: `句 ${i + 1}`,
+            eng: eng,
+            chi: chiParts[i] || '（自訂擴充文章句子，點擊單字可聽發音與查字典）',
+            grammar: '自訂擴充段落：建議先盲聽一次，再使用底部麥克風進行跟讀發音診斷。',
+            words: {}
+          };
+          if (detectedVideoId) out.videoId = detectedVideoId;
+          return out;
+        });
       }
 
-      const key = 'custom_' + Date.now();
+      if (sentences.length === 0) {
+        alert('未偵測到有效英文句子，請確認貼上內容是否完整。');
+        return;
+      }
+
+      if (!titleInput) {
+        titleInput = detectedVideoId ? `YouTube 新教材 (${new Date().toLocaleDateString()})` : `自訂教材 (${new Date().toLocaleDateString()})`;
+      }
+
+      const chapKey = 'custom_' + Date.now();
       const chapObj = {
         title: `${titleInput} (${sentences.length}句)`,
+        videoId: detectedVideoId || '',
         sentences: sentences
       };
 
-      customChapters[key] = chapObj;
-      localStorage.setItem(STORAGE_KEY_CUSTOM_CHAPS, JSON.stringify(customChapters));
-      window.bookData[key] = chapObj;
-      currentChapterKey = key;
+      if (isNewBook) {
+        const newBookId = 'custom_book_' + Date.now();
+        const ytFullUrl = rawYtUrl || (detectedVideoId ? `https://www.youtube.com/watch?v=${detectedVideoId}` : '');
+        const newMeta = {
+          id: newBookId,
+          isCustomBook: true,
+          title: `✨ ${titleInput}`,
+          shortTitle: titleInput.slice(0, 22),
+          tag: detectedVideoId
+            ? `📱 手機自訂書櫃 · YouTube 原音同步 (${sentences.length}句)`
+            : `📱 手機自訂書櫃 · 工作講稿/精讀 (${sentences.length}句)`,
+          tagBg: 'rgba(15, 118, 110, 0.14)',
+          tagColor: '#0f766e',
+          icon: detectedVideoId ? 'fa-headphones' : 'fa-file-lines',
+          iconGradient: detectedVideoId
+            ? 'linear-gradient(135deg, #ec4899, #4f46e5)'
+            : 'linear-gradient(135deg, #0f766e, #0284c7)',
+          desc: `透過手機 Gemini 擴充建立的自訂書櫃（${new Date().toLocaleDateString()} 新增，共 ${sentences.length} 句），支援盲聽、挖空、PDF 講義與發音／背句教練同步！`,
+          videoId: detectedVideoId || '',
+          ytUrl: ytFullUrl,
+          keys: {
+            progress: `${newBookId}_progress_v1`,
+            vocab: `${newBookId}_vocab_v1`,
+            bookmarks: `${newBookId}_bookmarks_v1`,
+            custom: `${newBookId}_custom_chapters_v1`
+          }
+        };
+        const newBookData = {};
+        newBookData[chapKey] = chapObj;
 
-      renderChapters();
-      renderSentenceList(false);
-      closeModals();
+        const store = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_BOOKS) || '{"catalog":[], "books":{}}');
+        store.catalog = store.catalog || [];
+        store.books = store.books || {};
+        store.catalog.unshift(newMeta);
+        store.books[newBookId] = newBookData;
+        localStorage.setItem(STORAGE_KEY_CUSTOM_BOOKS, JSON.stringify(store));
+
+        BOOK_CATALOG.unshift(newMeta);
+        window.ALL_BOOKS_DATA[newBookId] = newBookData;
+        closeModals();
+        openBook(newBookId);
+      } else {
+        const targetMeta = BOOK_CATALOG.find(b => b.id === targetBookId) || BOOK_CATALOG[0];
+        const storageKey = targetMeta.keys.custom;
+        const savedChaps = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        savedChaps[chapKey] = chapObj;
+        localStorage.setItem(storageKey, JSON.stringify(savedChaps));
+
+        if (activeBookId === targetMeta.id && document.getElementById('view-bookshelf').style.display === 'none') {
+          customChapters = savedChaps;
+          window.bookData[chapKey] = chapObj;
+          currentChapterKey = chapKey;
+          renderChapters();
+          renderSentenceList(false);
+          closeModals();
+        } else {
+          closeModals();
+          openBook(targetMeta.id);
+          currentChapterKey = chapKey;
+          renderChapters();
+          renderSentenceList(false);
+        }
+      }
+
       document.getElementById('new-chap-title').value = '';
+      if (document.getElementById('new-chap-yt-url')) document.getElementById('new-chap-yt-url').value = '';
       document.getElementById('new-chap-content').value = '';
       document.getElementById('new-chap-chi').value = '';
+      alert(`✅ 已成功匯入「${titleInput}」（共 ${sentences.length} 句${detectedVideoId ? ' · 已綁定 YouTube 原音' : ''}）！`);
     };
 
     window.clearCustomChapters = function() {
-      if (!confirm('確定要清除瀏覽器內自訂新增的章節嗎？（內建 bookData.js 的章節不會受影響）')) return;
+      if (!confirm('確定要清除目前這個書櫃中所有自訂新增的章節嗎？（內建教材章節不會受影響）')) return;
       Object.keys(customChapters).forEach(k => delete window.bookData[k]);
       customChapters = {};
       localStorage.removeItem(STORAGE_KEY_CUSTOM_CHAPS);
@@ -4306,19 +4578,54 @@ window.ALL_BOOKS_DATA = {};
       closeModals();
     };
 
-    window.exportUserData = function() {
-      const data = {
-        progress: userProgress,
-        vocab: userVocab,
-        bookmarks: userBookmarks,
-        customChapters: customChapters
+    window.exportFullDeviceBackup = function() {
+      const dump = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k !== STORAGE_KEY_VAULT_PWD) {
+          dump[k] = localStorage.getItem(k);
+        }
+      }
+      const payload = {
+        app: 'Alva_Learning_Eng_App_FullBackup',
+        exportedAt: new Date().toISOString(),
+        localStorage: dump
       };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `bbc_english_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `Alva_English_FullBackup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
+    };
+
+    window.importFullDeviceBackup = function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const lsMap = parsed.localStorage || parsed;
+          let count = 0;
+          Object.entries(lsMap).forEach(([k, v]) => {
+            if (k && k !== STORAGE_KEY_VAULT_PWD && typeof v === 'string') {
+              localStorage.setItem(k, v);
+              count++;
+            }
+          });
+          alert(`✅ 已成功還原 ${count} 項備份資料（含自訂書櫃、自訂章節、生字本、佳句與背句進度）！畫面將自動重新整理生效。`);
+          location.reload();
+        } catch (err) {
+          alert('❌ 備份檔格式錯誤，請確認選擇的是先前匯出的 .json 備份檔。');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      event.target.value = '';
+    };
+
+    window.exportUserData = function() {
+      exportFullDeviceBackup();
     };
 
     // ====== Theme & Touch Swipe Gestures ======

@@ -1323,7 +1323,42 @@
         });
       } catch (e) {}
 
-      // 2. Scan all 15 bookshelf vocab keys (*_vocab_v1/v2) AND custom chapters (*_custom_chapters_v1/v2) in localStorage
+      // 2. Scan custom books created on mobile (agy_custom_books_v1) + all built-in bookshelf vocab & custom chapters
+      try {
+        const cbStore = JSON.parse(localStorage.getItem('agy_custom_books_v1') || '{"catalog":[], "books":{}}');
+        (cbStore.catalog || []).forEach(cb => {
+          if (!BOOKS_META.some(x => x.id === cb.id)) {
+            BOOKS_META.unshift({
+              num: '✨',
+              id: cb.id,
+              title: cb.title,
+              shortTitle: cb.shortTitle || cb.title,
+              vocabKey: cb.keys.vocab,
+              customKey: cb.keys.custom,
+              icon: cb.icon || 'fa-file-lines',
+              tag: cb.tag || ''
+            });
+          }
+          const cbData = (cbStore.books && cbStore.books[cb.id]) || {};
+          Object.values(cbData).forEach(ch => {
+            (ch.sentences || []).forEach(s => {
+              if (s && s.words) {
+                Object.entries(s.words).forEach(([w, mean]) => {
+                  const wl = w.trim().toLowerCase();
+                  if (wl && !VOCAB_BY_WORD[wl]) {
+                    const syn = synthesizeCustomWordObj(w.trim(), mean || '', cb.id, cb.shortTitle || cb.title, s.eng || '', s.chi || '');
+                    ALL_VOCAB.unshift(syn);
+                    VOCAB_BY_WORD[wl] = syn;
+                    newlyAddedCount++;
+                  }
+                });
+              }
+            });
+          });
+        });
+      } catch (e) {}
+
+      // 3. Scan all bookshelf vocab keys (*_vocab_v1/v2) AND custom chapters (*_custom_chapters_v1/v2) in localStorage
       BOOKS_META.forEach(b => {
         // 2a. User's starred vocab list in this book
         try {

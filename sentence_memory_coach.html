@@ -1137,8 +1137,9 @@
         return false;
       }
 
-      BOOK_CATALOG = vault.catalog;
-      ALL_BOOKS_DATA = vault.books;
+      const customBooksStore = JSON.parse(localStorage.getItem('agy_custom_books_v1') || '{"catalog":[], "books":{}}');
+      BOOK_CATALOG = [...(customBooksStore.catalog || []), ...vault.catalog];
+      ALL_BOOKS_DATA = Object.assign({}, vault.books, customBooksStore.books || {});
 
       if (typeof autoPwd !== 'string') {
         const chk = document.getElementById('chk-remember-pwd');
