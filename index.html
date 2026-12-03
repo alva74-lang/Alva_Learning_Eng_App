@@ -1054,6 +1054,230 @@
       gap: 0.35rem;
     }
 
+    /* ====== Visual English Sentence Structure & Syntax Analyzer ====== */
+    .syntax-panel {
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-color);
+    }
+    .syntax-panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .syntax-panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .syntax-dna-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+    .syntax-dna-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 99px;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    .syntax-dna-pill.dna-pattern {
+      background: rgba(79, 70, 229, 0.1);
+      border-color: rgba(79, 70, 229, 0.35);
+      color: #4338ca;
+    }
+    body.dark-mode .syntax-dna-pill.dna-pattern {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+    }
+    .syntax-blocks-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: stretch;
+    }
+    .syntax-block {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.14rem;
+      padding: 0.42rem 0.62rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      border-left-width: 4px;
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s;
+      max-width: 100%;
+    }
+    .syntax-block:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+    }
+    .syntax-block:active {
+      transform: scale(0.97);
+    }
+    .syntax-role-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .syntax-role-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .syntax-block.role-S { background: #eff6ff; border-color: #bfdbfe; border-left-color: #2563eb; }
+    .syntax-block.role-S .syntax-role-tag { color: #1d4ed8; }
+    .syntax-block.role-V { background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; }
+    .syntax-block.role-V .syntax-role-tag { color: #b91c1c; }
+    .syntax-block.role-O { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #059669; }
+    .syntax-block.role-O .syntax-role-tag { color: #047857; }
+    .syntax-block.role-C { background: #f5f3ff; border-color: #ddd6fe; border-left-color: #7c3aed; }
+    .syntax-block.role-C .syntax-role-tag { color: #6d28d9; }
+    .syntax-block.role-M { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; }
+    .syntax-block.role-M .syntax-role-tag { color: #b45309; }
+    .syntax-block.role-P { background: #ecfeff; border-color: #a5f3fc; border-left-color: #0891b2; }
+    .syntax-block.role-P .syntax-role-tag { color: #0e7490; }
+    .syntax-block.role-G { background: #f1f5f9; border-color: #cbd5e1; border-left-color: #64748b; }
+    .syntax-block.role-G .syntax-role-tag { color: #475569; }
+    .syntax-sep-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      align-self: center;
+    }
+
+    body.dark-mode .syntax-block.role-S { background: rgba(37, 99, 235, 0.16); border-color: rgba(96, 165, 250, 0.35); border-left-color: #60a5fa; }
+    body.dark-mode .syntax-block.role-S .syntax-role-tag { color: #93c5fd; }
+    body.dark-mode .syntax-block.role-V { background: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.35); border-left-color: #f87171; }
+    body.dark-mode .syntax-block.role-V .syntax-role-tag { color: #fca5a5; }
+    body.dark-mode .syntax-block.role-O { background: rgba(5, 150, 105, 0.16); border-color: rgba(52, 211, 153, 0.35); border-left-color: #34d399; }
+    body.dark-mode .syntax-block.role-O .syntax-role-tag { color: #6ee7b7; }
+    body.dark-mode .syntax-block.role-C { background: rgba(124, 58, 237, 0.18); border-color: rgba(167, 139, 250, 0.35); border-left-color: #a78bfa; }
+    body.dark-mode .syntax-block.role-C .syntax-role-tag { color: #c4b5fd; }
+    body.dark-mode .syntax-block.role-M { background: rgba(217, 119, 6, 0.16); border-color: rgba(251, 191, 36, 0.35); border-left-color: #fbbf24; }
+    body.dark-mode .syntax-block.role-M .syntax-role-tag { color: #fcd34d; }
+    body.dark-mode .syntax-block.role-P { background: rgba(8, 145, 178, 0.18); border-color: rgba(34, 211, 238, 0.35); border-left-color: #22d3ee; }
+    body.dark-mode .syntax-block.role-P .syntax-role-tag { color: #67e8f9; }
+    body.dark-mode .syntax-block.role-G { background: rgba(100, 116, 139, 0.2); border-color: rgba(148, 163, 184, 0.35); border-left-color: #94a3b8; }
+    body.dark-mode .syntax-block.role-G .syntax-role-tag { color: #cbd5e1; }
+
+    .syntax-legend {
+      margin-top: 0.45rem;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .syntax-formulas-wrap {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+    .syntax-formula-card {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #6366f1;
+      border-radius: 8px;
+      padding: 0.42rem 0.62rem;
+      font-size: 0.77rem;
+      line-height: 1.45;
+    }
+    .syntax-formula-code {
+      display: inline-block;
+      background: rgba(79, 70, 229, 0.12);
+      color: #4338ca;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      padding: 0.05rem 0.4rem;
+      border-radius: 5px;
+      margin-right: 0.35rem;
+      font-size: 0.75rem;
+    }
+    body.dark-mode .syntax-formula-code {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+    }
+
+    /* Compact Syntax Breakdown inside PDF Bilingual Reader */
+    .pdf-syntax-box {
+      margin-top: 0.32rem;
+      padding: 0.34rem 0.55rem;
+      margin-left: 0.9rem;
+      border-radius: 8px;
+      background: var(--bg-color);
+      border-left: 3px solid #6366f1;
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+    .pdf-syntax-meta {
+      font-weight: 700;
+      color: #4338ca;
+      margin-bottom: 0.22rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    body.dark-mode .pdf-syntax-meta { color: #a5b4fc; }
+    .pdf-syntax-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      align-items: center;
+    }
+    .pdf-syn-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.22rem;
+      padding: 0.08rem 0.38rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-size: 0.73rem;
+    }
+    .pdf-syn-chip strong { font-size: 0.66rem; font-weight: 800; }
+    .pdf-syn-chip.role-S { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .pdf-syn-chip.role-V { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .pdf-syn-chip.role-O { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .pdf-syn-chip.role-C { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+    .pdf-syn-chip.role-M { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .pdf-syn-chip.role-P { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+    .pdf-syn-chip.role-G { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+    body.dark-mode .pdf-syn-chip.role-S { background: rgba(37, 99, 235, 0.22); border-color: rgba(96,165,250,0.4); color: #dbeafe; }
+    body.dark-mode .pdf-syn-chip.role-V { background: rgba(220, 38, 38, 0.22); border-color: rgba(248,113,113,0.4); color: #fee2e2; }
+    body.dark-mode .pdf-syn-chip.role-O { background: rgba(5, 150, 105, 0.22); border-color: rgba(52,211,153,0.4); color: #d1fae5; }
+    body.dark-mode .pdf-syn-chip.role-C { background: rgba(124, 58, 237, 0.24); border-color: rgba(167,139,250,0.4); color: #ede9fe; }
+    body.dark-mode .pdf-syn-chip.role-M { background: rgba(217, 119, 6, 0.22); border-color: rgba(251,191,36,0.4); color: #fef3c7; }
+    body.dark-mode .pdf-syn-chip.role-P { background: rgba(8, 145, 178, 0.24); border-color: rgba(34,211,238,0.4); color: #cffafe; }
+    body.dark-mode .pdf-syn-chip.role-G { background: rgba(100, 116, 139, 0.24); border-color: rgba(148,163,184,0.4); color: #e2e8f0; }
+    .pdf-syntax-formula {
+      margin-top: 0.2rem;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
   </style>
 </head>
 <body>
@@ -1344,6 +1568,7 @@
           <span><i class="fas fa-lightbulb"></i> 句型結構與語塊解析</span>
         </div>
         <div id="s-content" style="line-height: 1.55;"></div>
+        <div id="s-syntax-panel" class="syntax-panel"></div>
         <div id="s-vocab-chips" style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem;"></div>
       </div>
     </div>
@@ -1398,6 +1623,7 @@
           <button class="speed-btn active" id="btn-pdf-mode-html" onclick="setPdfViewerMode('html')" title="逐句雙語講義模式（點擊任一句子即可發音並將唸到的單字框起來）">
             📋 逐句雙語講義
           </button>
+          <button class="speed-btn active" id="btn-pdf-toggle-syntax" onclick="togglePdfSyntaxBreakdown()" title="在雙語 PDF 講義與列印版中，為每句英文顯示視覺化句型剖析（S/V/O 結構與套用公式）">🔬 句型剖析：開</button>
           <button class="speed-btn" id="btn-pdf-mode-fulltext" onclick="setPdfViewerMode('fulltext')" title="將各章節句子連貫成完整文章段落閱讀（點擊任一句子可發音並逐字框選）">
             📰 閱讀全文模式
           </button>
@@ -2153,6 +2379,7 @@ window.ALL_BOOKS_DATA = {};
 
       // Grammar & Vocab Chips
       document.getElementById('s-content').textContent = item.grammar || "請留意母語者的意群連讀 (Linking) 與重音節奏。";
+      if (typeof renderVisualSyntaxPanel === 'function') renderVisualSyntaxPanel(item.eng, 's-syntax-panel');
       const chipsWrap = document.getElementById('s-vocab-chips');
       chipsWrap.innerHTML = '';
       if (item.words) {
@@ -3441,6 +3668,7 @@ window.ALL_BOOKS_DATA = {};
             <div class="srow" data-sid="${s.id}" data-eng="${safeEngAttr}" onclick="speakRow(this)">
               <div class="eline"><span class="sid">#${s.id}</span> ${pTag}${wordsSpans} <span class="spk">🔊</span></div>
               ${s.chi ? `<div class="cline">${s.chi}</div>` : ''}
+              ${(showPdfSyntax && typeof renderCompactA4SyntaxHtml === 'function') ? renderCompactA4SyntaxHtml(s.eng) : ''}
             </div>`;
           fullEngHtml += `<span class="ft-sent" data-sid="${s.id}" data-eng="${safeEngAttr}" onclick="speakRow(this)"><span class="sid">#${s.id}</span> ${wordsSpans}</span> `;
           if (s.chi) fullChiHtml += `<span class="ft-chi">(${s.id}) ${s.chi}</span> `;
@@ -3489,6 +3717,18 @@ window.ALL_BOOKS_DATA = {};
   .ptag { color: #0d9488; font-size: 0.8rem; font-weight: 700; }
   .spk { font-size: 0.78rem; opacity: 0.55; margin-left: 0.2rem; }
   .cline { font-size: 0.89rem; color: #475569; margin-top: 0.2rem; padding-left: 0.9rem; line-height: 1.48; }
+  .synline { margin-top: 0.25rem; margin-left: 0.9rem; padding: 0.28rem 0.5rem; background: #f8fafc; border-left: 3px solid #6366f1; border-radius: 5px; font-size: 0.74rem; line-height: 1.48; }
+  .synmeta { font-weight: 700; color: #4338ca; margin-bottom: 0.16rem; }
+  .synchips { display: flex; flex-wrap: wrap; gap: 0.24rem; }
+  .synchip { display: inline-block; padding: 0.05rem 0.34rem; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.72rem; }
+  .synchip.role-S { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+  .synchip.role-V { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .synchip.role-O { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .synchip.role-C { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+  .synchip.role-M { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .synchip.role-P { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+  .synchip.role-G { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+  .synform { margin-top: 0.16rem; font-size: 0.7rem; color: #475569; }
   .pw { display: inline-block; border-radius: 4px; padding: 0 1px; }
   .word-box { background: #fef08a !important; color: #1e3a8a !important; outline: 2.5px solid #2563eb !important; outline-offset: 1px; border-radius: 5px !important; padding: 0 3px !important; box-shadow: 0 2px 8px rgba(37,99,235,0.35); transform: scale(1.06); }
   .ft-eng-box { font-size: 1rem; font-weight: 600; line-height: 1.9; text-align: justify; padding: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
@@ -4131,6 +4371,7 @@ window.ALL_BOOKS_DATA = {};
               <div class="pdf-sent-row" data-pdf-sid="${s.id}" onclick="speakPdfSentenceById(${s.id})" title="點擊朗讀此句英文（唸到的單字會即時框起來）">
                 ${langMode !== 'chi' ? `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge} ${wordsHtml} <i class="fas fa-volume-low" style="color: var(--primary); opacity: 0.55; font-size: 0.8rem; margin-left: 0.25rem;"></i></div>` : `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge}</div>`}
                 ${langMode !== 'eng' && s.chi ? `<div class="pdf-chi-line">${s.chi}</div>` : ''}
+                ${(showPdfSyntax && langMode !== 'chi' && typeof renderCompactPdfSyntaxHtml === 'function') ? renderCompactPdfSyntaxHtml(s.eng) : ''}
               </div>
             `;
           });
@@ -4659,6 +4900,676 @@ window.ALL_BOOKS_DATA = {};
         navigator.serviceWorker.register('sw.js').catch(() => {});
       }
     }
+
+    
+    // ====== Universal Visual English Sentence Structure & Syntax Analyzer ======
+    // ====== Universal Visual English Sentence Structure & Syntax Analyzer (V1.0) ======
+// Works dynamically on ALL 7,774+ bookshelf sentences & any future Mobile Gemini custom sentences!
+(function(global) {
+  const PRONOUN_SUBJECTS = new Set([
+    "i", "you", "he", "she", "it", "we", "they", "this", "that", "these", "those",
+    "there", "everyone", "everybody", "everything", "someone", "somebody", "something",
+    "anyone", "anybody", "anything", "nobody", "nothing", "all", "both", "many", "most", "some"
+  ]);
+
+  const AUX_VERBS = new Set([
+    "am", "is", "are", "was", "were", "be", "been", "being",
+    "have", "has", "had", "do", "does", "did",
+    "will", "would", "shall", "should", "can", "could", "may", "might", "must"
+  ]);
+
+  const CONTRACTED_SUBJ_AUX = {
+    "i'm": ["I", "am"], "you're": ["You", "are"], "we're": ["We", "are"], "they're": ["They", "are"],
+    "he's": ["He", "is/has"], "she's": ["She", "is/has"], "it's": ["It", "is/has"],
+    "that's": ["That", "is"], "there's": ["There", "is"], "what's": ["What", "is"], "who's": ["Who", "is"],
+    "i've": ["I", "have"], "you've": ["You", "have"], "we've": ["We", "have"], "they've": ["They", "have"],
+    "i'll": ["I", "will"], "you'll": ["You", "will"], "he'll": ["He", "will"], "she'll": ["She", "will"],
+    "we'll": ["We", "will"], "they'll": ["They", "will"], "it'll": ["It", "will"],
+    "i'd": ["I", "would/had"], "you'd": ["You", "would/had"], "he'd": ["He", "would/had"],
+    "she'd": ["She", "would/had"], "we'd": ["We", "would/had"], "they'd": ["They", "would/had"]
+  };
+
+  const LINKING_VERBS = new Set([
+    "am", "is", "are", "was", "were", "be", "been", "become", "becomes", "became",
+    "seem", "seems", "seemed", "appear", "appears", "feel", "feels", "felt",
+    "look", "looks", "sound", "sounds", "remain", "remains", "stay", "stays", "grow", "grows", "get", "gets", "got"
+  ]);
+
+  const COMMON_MAIN_VERBS = new Set([
+    "share", "improve", "develop", "developed", "reduce", "help", "helps", "helped", "start", "started", "starts",
+    "want", "wants", "wanted", "need", "needs", "needed", "know", "knows", "knew", "think", "thinks", "thought",
+    "make", "makes", "made", "take", "takes", "took", "give", "gives", "gave", "get", "gets", "got",
+    "use", "uses", "used", "work", "works", "worked", "handle", "handles", "handled", "track", "tracks", "tracked",
+    "follow", "follows", "followed", "bring", "brings", "brought", "send", "sends", "sent", "receive", "receives", "received",
+    "create", "creates", "created", "monitor", "monitors", "monitored", "check", "checks", "checked",
+    "write", "writes", "wrote", "show", "shows", "showed", "cover", "covers", "covered", "include", "includes", "included",
+    "love", "loves", "loved", "touch", "touches", "wait", "waits", "waited", "wake", "wakes", "woke",
+    "flow", "flows", "thank", "thanks", "fill", "fills", "open", "opens", "opened", "find", "finds", "found",
+    "beat", "beats", "stand", "stands", "stood", "go", "goes", "went", "come", "comes", "came",
+    "die", "dies", "died", "believe", "believes", "believed", "proceed", "regret", "contact", "repeat", "invite", "invites",
+    "board", "close", "order", "mean", "means", "meant", "care", "let", "lets", "see", "sees", "saw",
+    "say", "says", "said", "tell", "tells", "told", "ask", "asks", "asked", "keep", "keeps", "kept",
+    "set", "sets", "run", "runs", "ran", "change", "changes", "changed", "move", "moves", "moved",
+    "learn", "learns", "learned", "read", "play", "plays", "played", "talk", "talks", "talked",
+    "listen", "listens", "speak", "speaks", "spoke", "understand", "understands", "remember", "remembers",
+    "try", "tries", "tried", "call", "calls", "called", "ask", "happen", "happens", "happened",
+    "cause", "causes", "caused", "allow", "allows", "allowed", "require", "requires", "required",
+    "provide", "provides", "provided", "offer", "offers", "offered", "expect", "expects", "expected",
+    "decide", "decides", "decided", "agree", "agrees", "agreed", "explain", "explains", "explained",
+    "mention", "mentions", "mentioned", "consider", "considers", "considered", "prefer", "prefers",
+    "compare", "compares", "confirm", "confirms", "assign", "assigns", "assigned", "complete", "completes", "completed",
+    "extract", "extracts", "consolidate", "consolidates", "automate", "automates", "automated", "capture", "captures",
+    "predict", "predicts", "predicted", "depend", "depends", "realize", "realizes", "realized", "imagine", "imagines",
+    "drive", "drives", "drove", "hold", "holds", "held", "turn", "turns", "turned", "leave", "leaves", "left",
+    "put", "puts", "pay", "pays", "paid", "meet", "meets", "met", "win", "wins", "won", "lose", "loses", "lost",
+    "spend", "spends", "spent", "build", "builds", "built", "buy", "buys", "bought", "sell", "sells", "sold",
+    "rise", "rises", "rose", "fall", "falls", "fell", "grow", "grows", "grew", "push", "pushes", "pull", "pulls",
+    "cut", "cuts", "hit", "hits", "break", "breaks", "broke", "carry", "carries", "pass", "passes", "reach", "reaches",
+    "watch", "watches", "stop", "stops", "stopped", "continue", "continues", "begin", "begins", "began", "end", "ends",
+    "focus", "focuses", "support", "supports", "affect", "affects", "impact", "impacts", "matter", "matters"
+  ]);
+
+  const SUBORDINATORS = new Set([
+    "because", "'cause", "cause", "although", "though", "even", "while", "whereas", "since",
+    "if", "unless", "whether", "when", "whenever", "where", "wherever", "before", "after", "until", "as"
+  ]);
+
+  const RELATIVE_MARKERS = new Set(["which", "who", "whom", "whose", "that", "what"]);
+
+  const PREPOSITIONS = new Set([
+    "in", "on", "at", "to", "for", "from", "with", "without", "by", "of", "about", "over", "under",
+    "through", "during", "between", "among", "against", "across", "around", "into", "onto", "toward",
+    "towards", "past", "within", "beyond", "despite", "behind", "beside", "near", "upon", "throughout"
+  ]);
+
+  const COORDINATORS = new Set(["and", "but", "or", "so", "yet", "nor"]);
+
+  const WH_WORDS = new Set(["what", "who", "whom", "whose", "which", "where", "when", "why", "how"]);
+
+  const PATTERN_LIBRARY = [
+    { re: /\b(?:would|'d)\s+like\s+to\s+([a-z]+)/i, formula: "would like to + V", name: "禮貌表達意願／簡報開場", desc: "比 want to 更委婉專業，意為「想要…」，職場報告開場（I'd like to share...）必備！" },
+    { re: /\b(?:have|has|'ve)\s+been\s+[a-z]+(?:ed|en|t|n|d)\b/i, formula: "have/has been + V-pp", name: "現在完成被動式", desc: "強調動作「從過去到現在已經被完成／持續被執行」（如 has been cancelled / has been used）。" },
+    { re: /\b(?:am|is|are)\s+being\s+[a-z]+(?:ed|en|t|n|d)\b/i, formula: "be + being + V-pp", name: "現在進行被動式", desc: "表示某件事「此刻正在被處理中」（如 checks are being completed）。" },
+    { re: /\bwill\s+be\s+[a-z]+ing\b/i, formula: "will be + V-ing", name: "未來進行式", desc: "表示未來某時刻「將會正在進行」或既定的行程安排（如 will now be leaving from Gate 21）。" },
+    { re: /\bwill\s+be\s+[a-z]+(?:ed|en|t|n|d)\b/i, formula: "will be + V-pp", name: "未來被動式", desc: "表示未來「將會被…」（如 will be delayed for another hour）。" },
+    { re: /\b(?:due to|because of)\s+/i, formula: "due to / because of + N", name: "原因介系詞片語", desc: "後方只能接「名詞或名詞片語」（不可直接接完整子句），due to 更常用於正式簡報與機場公告。" },
+    { re: /\bthere\s+(?:is|are|was|were|has been|have been|'s)\b/i, formula: "There + be + N", name: "存在句型（有…）", desc: "英文表示「有某事物／發生了某狀況」的標準句型，真正的主詞在 be 動詞後面！" },
+    { re: /\bnot\s+(?:just|only)\b/i, formula: "not just / only A (, but also B)", name: "遞進強調句型", desc: "意為「不只是 A（，更是 B）」，非常適合用來提升簡報願景與格局。" },
+    { re: /\bfrom\s+[^,.?!]{2,45}\s+to\s+/i, formula: "from A to B", name: "範圍涵蓋結構", desc: "清楚勾勒流程起點與終點（如 from receiving CDRD files ... to monitoring...），接動詞時要改為 V-ing！" },
+    { re: /\binstead\s+of\b/i, formula: "instead of + V-ing / N", name: "替代對比句型", desc: "意為「而不是…／取代原本的…」，後接動詞務必加 -ing（instead of sending...）。" },
+    { re: /\bwhat\s+if\b/i, formula: "What if + S + V?", name: "假設反問句型", desc: "意為「如果…會怎麼樣呢？」，演講與簡報用來引發聽眾想像的超強開門磚！" },
+    { re: /\bhelp\s+[^,.?!]{1,25}\s+[a-z]+/i, formula: "help + O + (to) V", name: "協助使役句型", desc: "help 後面受詞接原形動詞（可省略 to），意為「幫助某人做某事」（help our team reduce...）。" },
+    { re: /\bincluding\s+/i, formula: "..., including + N / 名詞子句", name: "補充列舉結構", desc: "介系詞用法，意為「包括…在內」，放在逗號後能把補充說明自然接在主句尾端。" },
+    { re: /\b(?:may i|could you|would you)\s+(?:please\s+)?[a-z]+/i, formula: "May I / Would you (please) + V?", name: "高禮貌請求句型", desc: "正式場合、機場廣播與跨部門溝通最得體的請求開頭。" },
+    { re: /\bplease\s+[a-z]+/i, formula: "Please + 原形動詞 V...", name: "禮貌祈使句", desc: "省略主詞 You，直接以原形動詞發出明確指示（如 please proceed to Gate 27）。" },
+    { re: /\bhave\s+[^,.?!]{2,35}\s+ready\b/i, formula: "have + O + ready", name: "狀態準備句型", desc: "意為「把某物提前準備好在手邊」（如 have your boarding pass ready）。" },
+    { re: /\b(?:wanna|gotta|gonna)\b/i, formula: "wanna / gotta / gonna + V", name: "道地口語縮讀", desc: "母語者口語與流行歌曲高頻縮讀：wanna = want to、gotta = (have) got to、gonna = going to。" },
+    { re: /\b(?:going to)\s+[a-z]+/i, formula: "be going to + V", name: "計畫未來式", desc: "表示「打算／即將做某事」，比 will 更強調事先已有計畫或明顯跡象。" },
+    { re: /\bused\s+to\s+[a-z]+/i, formula: "used to + V", name: "過去習慣句型", desc: "表示「過去曾經（習慣）…，但現在已經不再如此」。" },
+    { re: /\b(?:make|made|let|lets)\s+(?:you|me|us|them|him|her|it|our|the)\s+[a-z]+/i, formula: "make / let + O + 原形動詞 V", name: "使役動詞句型", desc: "make（讓／使）與 let（允許／讓）後方直接接原形動詞，不加 to（如 let you set the pace）。" },
+    { re: /\bbound\s+for\b|\bdeparting\s+for\b/i, formula: "bound for / departing for + 地點", name: "交通出發後位修飾", desc: "機場與車站廣播必考結構，放在航班後方表示「飛往／開往某地」。" },
+    { re: /\bproceed\s+to\b|\bmake\s+(?:your|our|my)\s+way\s+to\b/i, formula: "proceed to / make one's way to + 地點", name: "正式移動片語", desc: "意為「前往某處」，比 go to 更正式道地。" },
+    { re: /\b(?:regret|happy|pleased|glad|ready|afraid|able)\s+to\s+[a-z]+/i, formula: "Adj / V + to V", name: "情感／狀態不定詞", desc: "形容詞或心理動詞後接 to V 說明原因或動作（如 regret to announce / afraid to fall）。" },
+    { re: /\b(?:it|it's)\s+(?:is|was)?\s*(?:important|easy|hard|difficult|possible|impossible|clear|simple|great|good|better|best|time|worth)\b/i, formula: "It is + Adj + to V / that 子句", name: "虛主詞 It 句型", desc: "為了避免主詞頭重腳輕，先用 It 當虛主詞，把真正想講的動作（to V 或 that 子句）放到句尾！" },
+    { re: /\bif\s+[^,.?!]{2,}/i, formula: "If + 條件子句, 主要子句", name: "If 條件假設子句", desc: "先設定前提條件（如果…），再接主要結果，是英文邏輯論述最核心的結構。" },
+    { re: /\b(?:because|'cause)\s+/i, formula: "主句 + because + 原因子句", name: "因果從屬子句", desc: "用 because（口語常縮成 'cause）引導完整的「主詞＋動詞」來交代背後原因。" },
+    { re: /\b(?:when|while|before|after|until|once)\s+/i, formula: "時間連接詞 + 時間子句", name: "時間副詞子句", desc: "用來精準定位動作發生的先後或同時關係（當…時／在…之前／之後）。" },
+    { re: /\b(?:although|though|even though|while|whereas)\s+/i, formula: "Although / Though + 讓步子句", name: "轉折讓步子句", desc: "意為「雖然…，但是…」，注意英文裡 although 與 but 不可同時出現在同一句中！" },
+    { re: /\b(?:whether)\s+/i, formula: "whether ... (or not)", name: "是否名詞／副詞子句", desc: "引導「是否…」的疑問或不論條件（whether A or B）。" },
+    { re: /\b(?:which|who|whose)\s+/i, formula: "先行詞 N + which / who + 動詞...", name: "關係子句（後位修飾）", desc: "英文習慣把長修飾語放在名詞「後面」，用 which（物）或 who（人）補充說明前面名詞的特徵！" },
+    { re: /\bwhat\s+(?:we|i|you|they|he|she|it|the)\b/i, formula: "what + S + V（所…的事物）", name: "複合關係名詞子句", desc: "what = the thing(s) that，整個子句當成一個大名詞使用（如 what we've already completed 我們已完成的事）。" },
+    { re: /\b(?:in order to|so that|to help|to make|to ensure|to reduce|to improve|to check|to identify|to avoid)\b/i, formula: "(in order) to + 原形動詞 V", name: "表目的不定詞片語", desc: "放在句中或句尾表「為了要…」，英文簡報說明專案效益時超高頻！" },
+    { re: /\b(?:more|less|better|worse|higher|lower|faster|slower|easier|harder|closer)\b[^.?!]*\bthan\b/i, formula: "比較級 + than ...", name: "比較級句型", desc: "將兩者進行明確對比（比…更…），常搭配 much / far / even 加強幅度。" },
+    { re: /\bso\s+[a-z]+\s+that\b/i, formula: "so + Adj/Adv + that + 結果子句", name: "如此…以至於…", desc: "強調程度之深進而導致某種結果。" },
+    { re: /\bas\s+[a-z]+\s+as\b/i, formula: "as + 原級 + as ...", name: "同級比較句型", desc: "表示「和…一樣…」（如 as soon as possible 盡快）。" },
+    { re: /\b(?:has|have|had)\s+(?:already\s+|never\s+|just\s+)?[a-z]+(?:ed|en|t|n|d)\b/i, formula: "have/has + V-pp", name: "現在完成式", desc: "強調「到目前為止已經完成／曾經有過的經驗或對現在的影響」（如 I've completed / I have loved you）。" },
+    { re: /\b(?:over the past|for the past|in the past)\b/i, formula: "Over the past + 時間, S + have/has + V-pp", name: "過去至今時間狀語", desc: "意為「在過去這段時間以來」，後面主句經典搭配現在完成式！" },
+    { re: /\b(?:can't|cannot|couldn't|don't|doesn't|didn't|won't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't)\b/i, formula: "助動詞 + not + V", name: "否定句結構", desc: "利用助動詞縮寫表達否定語氣，口語聽力中需特別留意字尾 /t/ 的弱化與停頓。" }
+  ];
+
+  function cleanWord(w) {
+    return (w || "").replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "").toLowerCase();
+  }
+
+  function detectSentenceType(text) {
+    const t = text.trim();
+    const first = cleanWord(t.split(/\s+/)[0] || "");
+    if (t.endsWith("?")) {
+      if (WH_WORDS.has(first) || /^(what's|who's|where's|when's|how's|why's)$/.test(first)) {
+        return { code: "Wh-Question", label: "❓ Wh- 特殊疑問句" };
+      }
+      return { code: "YesNo-Question", label: "❓ Yes/No 疑問句" };
+    }
+    if (t.endsWith("!")) {
+      return { code: "Exclamatory", label: "❗ 感嘆／強調句" };
+    }
+    if (first === "please" || first === "let's" || first === "don't" ||
+        (COMMON_MAIN_VERBS.has(first) && !PRONOUN_SUBJECTS.has(first) && !/^(a|an|the|my|our|your|his|her|their|its)$/.test(first))) {
+      // Double-check it's not a gerund subject
+      if (!first.endsWith("ing") && !first.endsWith("ed")) {
+        return { code: "Imperative", label: "👉 祈使句（直接動作指令）" };
+      }
+    }
+    return { code: "Declarative", label: "📝 陳述句" };
+  }
+
+  function detectTenseAndVoice(text) {
+    const low = text.toLowerCase();
+    if (/\b(?:has|have|'ve)\s+(?:already\s+|never\s+|just\s+|now\s+)?been\s+[a-z]+(?:ed|en|t|n|d)\b/.test(low)) {
+      return { label: "⏳ 現在完成被動式", detail: "have/has been + V-pp" };
+    }
+    if (/\b(?:am|is|are|'re|'m)\s+(?:now\s+)?being\s+[a-z]+(?:ed|en|t|n|d)\b/.test(low)) {
+      return { label: "⏳ 現在進行被動式", detail: "be being + V-pp" };
+    }
+    if (/\b(?:will|'ll)\s+(?:now\s+)?be\s+[a-z]+ing\b/.test(low)) {
+      return { label: "⏳ 未來進行式", detail: "will be + V-ing" };
+    }
+    if (/\b(?:will|'ll)\s+(?:now\s+)?be\s+[a-z]+(?:ed|en|t|n|d)\b/.test(low)) {
+      return { label: "⏳ 未來被動式", detail: "will be + V-pp" };
+    }
+    if (/\b(?:would|'d|should|could|can|may|might|must)\s+(?:like to|be|not|[a-z]+)/.test(low)) {
+      if (/\b(?:would|'d)\s+like\b/.test(low)) return { label: "⏳ 委婉情態句 (would like)", detail: "would like + to V" };
+      return { label: "⏳ 情態助動詞句", detail: "Modal (can/should/would/must) + V" };
+    }
+    if (/\b(?:will|'ll|won't)\b|\b(?:am|is|are|'m|'re)\s+going\s+to\b/.test(low)) {
+      return { label: "⏳ 未來簡單式", detail: "will / be going to + V" };
+    }
+    if (/\b(?:has|have|'ve)\s+(?:already\s+|never\s+|just\s+|also\s+|always\s+)?(?:been\b|[a-z]+(?:ed|en)\b|made\b|done\b|gone\b|seen\b|found\b|brought\b|built\b|sent\b|written\b|taken\b|given\b|got\b|gotten\b|kept\b|felt\b|told\b|said\b|had\b|heard\b|known\b|shown\b|become\b|come\b)/.test(low)) {
+      return { label: "⏳ 現在完成式", detail: "have/has + V-pp" };
+    }
+    if (/\bhad\s+(?:already\s+|never\s+)?[a-z]+(?:ed|en)\b/.test(low)) {
+      return { label: "⏳ 過去完成式", detail: "had + V-pp" };
+    }
+    if (/\b(?:was|were)\s+(?:not\s+)?[a-z]+ing\b/.test(low)) {
+      return { label: "⏳ 過去進行式", detail: "was/were + V-ing" };
+    }
+    if (/\b(?:was|were)\s+(?:not\s+)?[a-z]+(?:ed|en)\b/.test(low)) {
+      return { label: "⏳ 過去被動式", detail: "was/were + V-pp" };
+    }
+    if (/\b(?:am|is|are|'m|'re|isn't|aren't)\s+(?:not\s+|now\s+|still\s+|currently\s+|quietly\s+|really\s+|just\s+|always\s+)?[a-z]+ing\b/.test(low)) {
+      return { label: "⏳ 現在進行式", detail: "am/is/are + V-ing" };
+    }
+    if (/\b(?:is|are|isn't|aren't)\s+(?:not\s+)?[a-z]+(?:ed|en)\b/.test(low)) {
+      return { label: "⏳ 現在被動式", detail: "is/are + V-pp" };
+    }
+    const nonPastEd = new Set(["proceed", "need", "feed", "seed", "speed", "bleed", "breed", "exceed", "succeed", "indeed", "hundred", "bed", "red", "fed", "led", "wed", "shed"]);
+    const hasPastEd = (low.match(/\b[a-z]{3,}ed\b/g) || []).some(w => !nonPastEd.has(w));
+    if (/\b(?:did|didn't|was|were|wasn't|weren't|went|came|saw|made|took|gave|got|knew|thought|said|told|found|brought|started|happened|became|felt|kept|left|built|sent|wrote|spoke|began)\b/.test(low) || hasPastEd) {
+      return { label: "⏳ 過去簡單式", detail: "Past Simple (V-ed)" };
+    }
+    return { label: "⏳ 現在簡單式", detail: "Present Simple (V / V-s)" };
+  }
+
+  function detectComplexity(text) {
+    const low = text.toLowerCase();
+    const hasSub = /\b(because|'cause|although|though|while|whereas|since|if|unless|whether|when|whenever|before|after|until|which|who|whose|that\s+(?:the|we|i|you|they|he|she|it|this|our|flight)|what\s+(?:we|i|you|they|he|she|it))\b/.test(low);
+    const hasCoord = /,\s*(?:and|but|or|so|yet)\s+(?:i|you|we|they|he|she|it|the|this|that|there|our|my)\b/.test(low);
+    if (hasSub && hasCoord) return { label: "🧩 複合複雜句", detail: "主句 + 並列句 + 從屬子句" };
+    if (hasSub) return { label: "🧩 主從複雜句", detail: "主要子句 + 從屬／關係子句" };
+    if (hasCoord) return { label: "🧩 並列複合句", detail: "兩個獨立子句以連接詞並列" };
+    return { label: "🧩 簡單句", detail: "單一主幹結構" };
+  }
+
+  function detectVerbIdxInClause(words) {
+    for (let i = 0; i < words.length; i++) {
+      const cw = cleanWord(words[i]);
+      if (CONTRACTED_SUBJ_AUX[cw]) return { idx: i, isContracted: true };
+      if (AUX_VERBS.has(cw) || /^(don't|doesn't|didn't|can't|cannot|won't|wouldn't|shouldn't|couldn't|isn't|aren't|wasn't|weren't|hasn't|haven't|hadn't|mustn't)$/.test(cw)) {
+        return { idx: i, isContracted: false };
+      }
+      if (i > 0 && (COMMON_MAIN_VERBS.has(cw) || LINKING_VERBS.has(cw))) {
+        const prev = cleanWord(words[i - 1]);
+        // Avoid misidentifying noun after a/an/the/my/our/your/this/that/to
+        if (!/^(a|an|the|my|our|your|his|her|their|its|this|that|these|those|to|of|for|in|on|at|with|by|from)$/.test(prev)) {
+          return { idx: i, isContracted: false };
+        }
+      }
+    }
+    return null;
+  }
+
+  // Split sentence into color-coded syntactic role segments!
+  // Roles: 'S' (Subject), 'V' (Verb Core), 'O' (Object / Complement), 'M' (Prep / Adv Modifier),
+  //        'C' (Clause / Connector), 'P' (Infinitive / Participle Phrase), 'G' (Greeting / Interjection)
+  function segmentSyntaxBlocks(engText) {
+    const rawText = (engText || "").trim();
+    if (!rawText) return [];
+
+    // First split multi-sentence entries by sentence-ending punctuation (. ? !)
+    const subSents = rawText.split(/(?<=[.?!])\s+(?=[A-Z0-9'"'])/).filter(Boolean);
+    const allBlocks = [];
+
+    subSents.forEach((sentStr, sIdx) => {
+      if (sIdx > 0) {
+        allBlocks.push({ role: "SEP", tag: "下一句", text: "‖" });
+      }
+      const words = sentStr.trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return;
+
+      // Split into macro-segments by punctuation & clause/phrase boundaries
+      const rawSegs = [];
+      let cur = [];
+
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        const cw = cleanWord(w);
+        const prevW = i > 0 ? words[i - 1] : "";
+        const prevCw = cleanWord(prevW);
+
+        const isClauseStart = i > 0 && cur.length >= 2 && (
+          SUBORDINATORS.has(cw) ||
+          (RELATIVE_MARKERS.has(cw) && !(cw === "that" && /^(in|of|for|to|with|about|like|than|on|at|from|by)$/.test(prevCw))) ||
+          (COORDINATORS.has(cw) && (cur.length >= 3 || /,$/.test(prevW)))
+        );
+
+        const isPhraseStart = i > 1 && cur.length >= 3 && (
+          (cw === "to" && i + 1 < words.length && (COMMON_MAIN_VERBS.has(cleanWord(words[i + 1])) || AUX_VERBS.has(cleanWord(words[i + 1])))) ||
+          (cw === "including" || cw === "starting" || cw === "departing" || cw === "requiring" || cw === "seated" || cw === "booked" || cw === "bound") ||
+          (cw === "due" && i + 1 < words.length && cleanWord(words[i + 1]) === "to") ||
+          (cw === "instead" && i + 1 < words.length && cleanWord(words[i + 1]) === "of") ||
+          (PREPOSITIONS.has(cw) && cur.length >= 4 && !/^(to|of)$/.test(cw))
+        );
+
+        if (isClauseStart || isPhraseStart) {
+          rawSegs.push(cur);
+          cur = [];
+        }
+
+        cur.push(w);
+
+        if (/[,;:—–]$/.test(w) && i < words.length - 1 && cur.length >= 1) {
+          rawSegs.push(cur);
+          cur = [];
+        }
+      }
+      if (cur.length > 0) rawSegs.push(cur);
+
+      // Now label each macro-segment, and split main clause into S + V + O/C!
+      let mainClauseParsed = false;
+
+      rawSegs.forEach((segWords, segIdx) => {
+        const segText = segWords.join(" ");
+        const firstCw = cleanWord(segWords[0]);
+        const secondCw = segWords.length > 1 ? cleanWord(segWords[1]) : "";
+
+        // 0. Trailing polite "please" / "thank you"
+        if (mainClauseParsed && /^(please|thank|thanks)$/.test(firstCw) && segWords.length <= 2) {
+          allBlocks.push({ role: "G", tag: "💬 禮貌結尾", text: segText });
+          return;
+        }
+
+        // 0b. Polite imperative starting with "please + V"
+        if (!mainClauseParsed && firstCw === "please" && segWords.length >= 2) {
+          mainClauseParsed = true;
+          allBlocks.push({ role: "V", tag: "🟥 禮貌祈使動詞 (V)", text: segWords.slice(0, 2).join(" ") });
+          if (segWords.length > 2) {
+            const rest = segWords.slice(2);
+            const isPrep = PREPOSITIONS.has(cleanWord(rest[0]));
+            allBlocks.push({ role: isPrep ? "M" : "O", tag: isPrep ? "📍 介系詞片語 (M)" : "🟩 受詞／指示內容 (O)", text: rest.join(" ") });
+          }
+          return;
+        }
+
+        // 0c. Inverted Yes/No Question (May I have..., Would you please..., Do you..., Can we...)
+        if (!mainClauseParsed && AUX_VERBS.has(firstCw) && segWords.length >= 3 && PRONOUN_SUBJECTS.has(secondCw)) {
+          mainClauseParsed = true;
+          allBlocks.push({ role: "V", tag: "🟥 助動詞倒裝 (Aux)", text: segWords[0] });
+          allBlocks.push({ role: "S", tag: "🟦 主詞 (S)", text: segWords[1] });
+          let vIdxEnd = 2;
+          if (cleanWord(segWords[2]) === "please" && segWords.length >= 4) vIdxEnd = 3;
+          allBlocks.push({ role: "V", tag: "🟥 動詞核心 (V)", text: segWords.slice(2, vIdxEnd + 1).join(" ") });
+          if (vIdxEnd + 1 < segWords.length) {
+            allBlocks.push({ role: "O", tag: "🟩 受詞／核心焦點 (O)", text: segWords.slice(vIdxEnd + 1).join(" ") });
+          }
+          return;
+        }
+
+        // 1. Greetings / Vocatives / Time Openers at start ending with comma
+        if (segIdx === 0 && !mainClauseParsed && /,$/.test(segWords[segWords.length - 1]) && segWords.length <= 6) {
+          if (/^(ladies|attention|good|hello|hi|hey|well|yeah|yes|no|darling|kevin|so|now|today|actually|obviously|finally|however|therefore|meanwhile|first|second|next|overall|basically|personally|honestly|unfortunately|luckily|i)$/.test(firstCw) ||
+              PREPOSITIONS.has(firstCw) || firstCw === "every" || firstCw === "for") {
+            if (firstCw === "i" && secondCw === "repeat") {
+              allBlocks.push({ role: "G", tag: "📢 強調提示", text: segText });
+              return;
+            }
+            if (!detectVerbIdxInClause(segWords) || /^(ladies|good|attention|darling|hello|hi|well|yeah|so|now|today|over|in|on|at|for|from|with|during|after|before|due|instead|because|although|every)$/.test(firstCw)) {
+              const isTimeAdv = /^(today|now|over|in|on|at|during|after|before|every|for|finally|first|second|next)$/.test(firstCw);
+              const isReason = /^(due|because|'cause|since|despite)$/.test(firstCw);
+              const isGreet = /^(ladies|attention|good|hello|hi|hey|darling|kevin|well|yeah|yes|no)$/.test(firstCw);
+              const tag = isGreet ? "💬 招呼／呼喚" : (isReason ? "📍 原因修飾語 (M)" : (isTimeAdv ? "⏰ 時間／背景狀語 (M)" : "📍 轉折／前置修飾 (M)"));
+              allBlocks.push({ role: isGreet ? "G" : "M", tag: tag, text: segText });
+              return;
+            }
+          }
+        }
+
+        // 2. Subordinate / Relative / Coordinate Clauses
+        if (mainClauseParsed && (SUBORDINATORS.has(firstCw) || RELATIVE_MARKERS.has(firstCw) || COORDINATORS.has(firstCw))) {
+          let tag = "🔗 並列／延伸子句";
+          if (firstCw === "because" || firstCw === "'cause" || firstCw === "since") tag = "🔗 原因子句 (Because)";
+          else if (firstCw === "if" || firstCw === "unless" || firstCw === "whether") tag = "🔗 條件／假設子句";
+          else if (/^(when|while|before|after|until|whenever)$/.test(firstCw)) tag = "🔗 時間子句";
+          else if (/^(although|though|whereas)$/.test(firstCw)) tag = "🔗 讓步轉折子句";
+          else if (RELATIVE_MARKERS.has(firstCw)) tag = firstCw === "what" ? "🔗 名詞子句 (What)" : "🔗 關係／補語子句";
+          else if (firstCw === "but" || firstCw === "yet") tag = "🔗 轉折並列句 (But)";
+          else if (firstCw === "so") tag = "🔗 結果並列句 (So)";
+          else if (firstCw === "and" || firstCw === "or") tag = "🔗 並列結構 (And/Or)";
+          allBlocks.push({ role: "C", tag: tag, text: segText });
+          return;
+        }
+
+        // 3. Infinitive / Participle Phrases
+        if ((firstCw === "to" && segWords.length >= 2 && (COMMON_MAIN_VERBS.has(secondCw) || AUX_VERBS.has(secondCw))) ||
+            /^(including|starting|departing|requiring|seated|booked|bound|waiting|watching|fading|creating|monitoring|handling|sending|receiving|checking|traveling)$/.test(firstCw)) {
+          const tag = firstCw === "to" ? "⚡ 不定詞片語 (to V 目的/補語)" : "⚡ 分詞片語 (修飾/補充)";
+          allBlocks.push({ role: "P", tag: tag, text: segText });
+          return;
+        }
+
+        // 4. Prepositional / Reason / Alternative Modifiers
+        if (mainClauseParsed && (PREPOSITIONS.has(firstCw) || (firstCw === "due" && secondCw === "to") || (firstCw === "instead" && secondCw === "of"))) {
+          const tag = (firstCw === "due" || firstCw === "because") ? "📍 原因片語 (M)"
+            : (firstCw === "instead") ? "📍 替代對比片語 (M)"
+            : "📍 介系詞修飾片語 (M)";
+          allBlocks.push({ role: "M", tag: tag, text: segText });
+          return;
+        }
+
+        // 5. Try to anatomize Main Clause into [S 主詞] + [V 動詞核心] + [O 受詞 / C 補語]!
+        const vHit = detectVerbIdxInClause(segWords);
+        if (vHit && !mainClauseParsed) {
+          mainClauseParsed = true;
+          const vStart = vHit.idx;
+
+          // Expand full verb chain (aux + adv + main verb + to V if "would like to V" / "have to V")
+          let vEnd = vStart;
+          if (!vHit.isContracted) {
+            while (vEnd + 1 < segWords.length) {
+              const nw = cleanWord(segWords[vEnd + 1]);
+              if (AUX_VERBS.has(nw) || /^(not|never|already|also|now|still|always|just|really|only|simply|actually|currently|immediately)$/.test(nw) ||
+                  COMMON_MAIN_VERBS.has(nw) || nw.endsWith("ing") || nw.endsWith("ed")) {
+                // Stop if we hit a clear noun/determiner or already consumed a main non-aux verb
+                const curV = cleanWord(segWords[vEnd]);
+                const curIsAuxOrAdv = AUX_VERBS.has(curV) || /^(not|never|already|also|now|still|always|just|really|only|don't|doesn't|didn't|can't|won't|wouldn't|shouldn't|couldn't|isn't|aren't|wasn't|weren't|hasn't|haven't|hadn't)$/.test(curV);
+                if (!curIsAuxOrAdv && !(curV === "like" && nw === "to") && !(curV === "want" && nw === "to") && !(curV === "going" && nw === "to") && !(curV === "need" && nw === "to") && !(curV === "have" && nw === "to")) {
+                  break;
+                }
+                vEnd++;
+              } else if (nw === "to" && vEnd + 2 < segWords.length && /^(like|want|going|need|have|has|had|used|regret|try|trying|wanting|able|ready)$/.test(cleanWord(segWords[vEnd]))) {
+                vEnd += 2;
+              } else {
+                break;
+              }
+            }
+          } else {
+            // Contracted subject+aux like "I'd" or "You're" or "I've"
+            while (vEnd + 1 < segWords.length) {
+              const nw = cleanWord(segWords[vEnd + 1]);
+              if (AUX_VERBS.has(nw) || /^(not|never|already|also|now|still|always|just|going|like|gotta|wanna)$/.test(nw) ||
+                  COMMON_MAIN_VERBS.has(nw) || nw.endsWith("ing") || nw.endsWith("ed")) {
+                vEnd++;
+                if (nw === "like" || nw === "going" || nw === "want" || nw === "need") {
+                  if (vEnd + 1 < segWords.length && cleanWord(segWords[vEnd + 1]) === "to" && vEnd + 2 < segWords.length) {
+                    vEnd += 2;
+                  }
+                }
+                if (!AUX_VERBS.has(nw) && !/^(not|never|already|also|now|still|always|just|been|be|being)$/.test(nw)) break;
+              } else {
+                break;
+              }
+            }
+          }
+
+          if (vHit.isContracted) {
+            const firstToken = segWords[vStart];
+            const pair = CONTRACTED_SUBJ_AUX[cleanWord(firstToken)];
+            if (vStart > 0) {
+              allBlocks.push({ role: "M", tag: "📍 前置語", text: segWords.slice(0, vStart).join(" ") });
+            }
+            if (vEnd > vStart) {
+              allBlocks.push({ role: "S", tag: `🟦 主詞+助動詞 (${pair[0]} + ${pair[1]})`, text: firstToken });
+              allBlocks.push({ role: "V", tag: "🟥 動詞核心 (V)", text: segWords.slice(vStart + 1, vEnd + 1).join(" ") });
+            } else {
+              allBlocks.push({ role: "V", tag: `🟥 主詞+動詞 (${pair[0]} + ${pair[1]})`, text: firstToken });
+            }
+          } else {
+            if (vStart > 0) {
+              allBlocks.push({ role: "S", tag: "🟦 主詞 (S)", text: segWords.slice(0, vStart).join(" ") });
+            }
+            const verbText = segWords.slice(vStart, vEnd + 1).join(" ");
+            allBlocks.push({ role: "V", tag: vStart === 0 ? "🟥 動詞／助動詞 (V)" : "🟥 動詞核心 (V)", text: verbText });
+          }
+
+          if (vEnd + 1 < segWords.length) {
+            const rest = segWords.slice(vEnd + 1);
+            const restFirst = cleanWord(rest[0]);
+            const isPrep = PREPOSITIONS.has(restFirst);
+            const verbCoreFirst = cleanWord(segWords[vEnd]);
+            const isComp = LINKING_VERBS.has(verbCoreFirst) || CONTRACTED_SUBJ_AUX[cleanWord(segWords[vStart])]?.[1] === "are" || CONTRACTED_SUBJ_AUX[cleanWord(segWords[vStart])]?.[1] === "am";
+            allBlocks.push({
+              role: isPrep ? "M" : "O",
+              tag: isPrep ? "📍 介系詞片語 (M)" : (isComp ? "🟩 主詞補語 (C)" : "🟩 受詞／核心焦點 (O)"),
+              text: rest.join(" ")
+            });
+          }
+          return;
+        }
+
+        // Fallback segment
+        if (firstCw === "please" || (segIdx === 0 && COMMON_MAIN_VERBS.has(firstCw))) {
+          mainClauseParsed = true;
+          allBlocks.push({ role: "V", tag: "🟥 祈使動詞 (V)", text: segWords.slice(0, firstCw === "please" ? 2 : 1).join(" ") });
+          const restStart = firstCw === "please" ? 2 : 1;
+          if (restStart < segWords.length) {
+            allBlocks.push({ role: "O", tag: "🟩 受詞／指示內容 (O/M)", text: segWords.slice(restStart).join(" ") });
+          }
+        } else {
+          const isPrep = PREPOSITIONS.has(firstCw);
+          allBlocks.push({
+            role: isPrep ? "M" : (mainClauseParsed ? "O" : "S"),
+            tag: isPrep ? "📍 修飾片語 (M)" : (mainClauseParsed ? "🟩 補充焦點 (O/C)" : "🟦 主題／名詞片語 (S)"),
+            text: segText
+          });
+        }
+      });
+    });
+
+    return allBlocks;
+  }
+
+  function detectBasicPattern(blocks, engText) {
+    const low = engText.toLowerCase();
+    if (/^\s*there\s+(?:is|are|was|were|has been|have been|'s)\b/.test(low)) {
+      return "There be + N（存在句型）";
+    }
+    if (/^\s*it(?:'s|\s+is|\s+was)\s+[a-z]+\s+(?:to|that)\b/.test(low)) {
+      return "It is + Adj + to V / that（虛主詞句型）";
+    }
+    const roles = blocks.map(b => b.role).filter(r => r !== "SEP" && r !== "G");
+    const hasS = roles.includes("S") || blocks.some(b => b.tag.includes("主詞+動詞"));
+    const hasV = roles.includes("V");
+    const hasO = roles.includes("O");
+    const hasC = blocks.some(b => b.role === "O" && b.tag.includes("補語"));
+    if (engText.trim().endsWith("?")) return "疑問句倒裝結構（Aux/Wh- + S + V）";
+    if (!hasS && hasV) return "V + O/M（祈使／省略主詞句型）";
+    if (hasS && hasV && hasC) return "S + Be/連綴V + C（主詞＋補語）";
+    if (hasS && hasV && hasO) return "S + V + O（主詞＋動詞＋受詞）";
+    if (hasS && hasV) return "S + V + M（主詞＋不及物動詞＋修飾語）";
+    return "名詞／核心語塊結構";
+  }
+
+  function matchPatterns(engText) {
+    const matched = [];
+    const seen = new Set();
+    for (const p of PATTERN_LIBRARY) {
+      if (p.re.test(engText) && !seen.has(p.formula)) {
+        seen.add(p.formula);
+        matched.push({ formula: p.formula, name: p.name, desc: p.desc });
+        if (matched.length >= 3) break;
+      }
+    }
+    return matched;
+  }
+
+  global.analyzeEnglishSentenceStructure = function(engText) {
+    const clean = (engText || "").trim();
+    const sentType = detectSentenceType(clean);
+    const tenseVoice = detectTenseAndVoice(clean);
+    const complexity = detectComplexity(clean);
+    const blocks = segmentSyntaxBlocks(clean);
+    const basicPattern = detectBasicPattern(blocks, clean);
+    const formulas = matchPatterns(clean);
+
+    return {
+      sentType,
+      tenseVoice,
+      complexity,
+      basicPattern,
+      blocks,
+      formulas
+    };
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+    let isSyntaxPanelExpanded = true;
+    let showPdfSyntax = true;
+
+    function escapeSyntaxHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.speakSyntaxChunk = function(chunkText) {
+      if (!chunkText) return;
+      if (typeof window.speakWord === 'function') {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(chunkText);
+        const v = (typeof getSelectedVoice === 'function') ? getSelectedVoice() : null;
+        if (v) u.voice = v;
+        u.lang = 'en-US';
+        u.rate = (typeof speechRate === 'number') ? Math.min(0.95, Math.max(0.76, speechRate)) : 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    };
+
+    window.toggleSyntaxPanelExpand = function() {
+      isSyntaxPanelExpanded = !isSyntaxPanelExpanded;
+      const body = document.getElementById('s-syntax-body');
+      const btn = document.getElementById('btn-syntax-collapse');
+      if (body) body.style.display = isSyntaxPanelExpanded ? 'block' : 'none';
+      if (btn) btn.textContent = isSyntaxPanelExpanded ? '收合剖析 ▲' : '展開句型剖析 ▼';
+    };
+
+    window.renderVisualSyntaxPanel = function(engText, targetElId) {
+      const el = document.getElementById(targetElId || 's-syntax-panel');
+      if (!el || typeof window.analyzeEnglishSentenceStructure !== 'function') return;
+      const clean = (engText || '').trim();
+      if (!clean) {
+        el.innerHTML = '';
+        return;
+      }
+      const res = window.analyzeEnglishSentenceStructure(clean);
+      const blocksHtml = res.blocks.map(b => {
+        if (b.role === 'SEP') {
+          return `<span class="syntax-sep-pill" title="下一句分隔">‖</span>`;
+        }
+        const safeText = escapeSyntaxHtml(b.text);
+        const safeTag = escapeSyntaxHtml(b.tag);
+        return `<div class="syntax-block role-${b.role}" data-chunk-text="${safeText}" onclick="speakSyntaxChunk(this.dataset.chunkText)" title="點擊朗讀此語塊：${safeText}">
+          <span class="syntax-role-tag">${safeTag}</span>
+          <span class="syntax-role-text">${safeText} <i class="fas fa-volume-low" style="opacity: 0.45; font-size: 0.72rem;"></i></span>
+        </div>`;
+      }).join('');
+
+      const formulasHtml = res.formulas.length > 0
+        ? `<div class="syntax-formulas-wrap">${res.formulas.map(f => `
+            <div class="syntax-formula-card">
+              <div><span class="syntax-formula-code">📐 ${escapeSyntaxHtml(f.formula)}</span><strong>${escapeSyntaxHtml(f.name)}</strong></div>
+              <div style="color: var(--text-muted); margin-top: 0.14rem;">${escapeSyntaxHtml(f.desc)}</div>
+            </div>`).join('')}</div>`
+        : '';
+
+      el.innerHTML = `
+        <div class="syntax-panel-hdr">
+          <span class="syntax-panel-title"><i class="fas fa-diagram-project"></i> 🔬 英文句型深度剖析（點擊任一色塊單獨聽發音）</span>
+          <button type="button" class="speed-btn" id="btn-syntax-collapse" onclick="toggleSyntaxPanelExpand()" style="font-size: 0.72rem; padding: 0.16rem 0.5rem;">
+            ${isSyntaxPanelExpanded ? '收合剖析 ▲' : '展開句型剖析 ▼'}
+          </button>
+        </div>
+        <div id="s-syntax-body" style="display: ${isSyntaxPanelExpanded ? 'block' : 'none'};">
+          <div class="syntax-dna-row">
+            <span class="syntax-dna-pill">${escapeSyntaxHtml(res.sentType.label)}</span>
+            <span class="syntax-dna-pill">${escapeSyntaxHtml(res.complexity.label)}</span>
+            <span class="syntax-dna-pill" title="${escapeSyntaxHtml(res.tenseVoice.detail)}">${escapeSyntaxHtml(res.tenseVoice.label)}</span>
+            <span class="syntax-dna-pill dna-pattern">📐 ${escapeSyntaxHtml(res.basicPattern)}</span>
+          </div>
+          <div class="syntax-blocks-wrap">${blocksHtml}</div>
+          <div class="syntax-legend">色塊圖例：🟦 S 主詞 · 🟥 V 動詞核心 · 🟩 O/C 受詞與補語 · 🟣 C 子句與連接 · 🟠 M 介系詞/時間/原因修飾 · 🩵 P 不定詞/分詞片語</div>
+          ${formulasHtml}
+        </div>
+      `;
+    };
+
+    const COMPACT_ROLE_LABEL = { S: 'S主詞', V: 'V動詞', O: 'O/C受補', C: 'C子句', M: 'M修飾', P: 'P片語', G: '語氣' };
+
+    window.renderCompactPdfSyntaxHtml = function(engText) {
+      if (!engText || typeof window.analyzeEnglishSentenceStructure !== 'function') return '';
+      const res = window.analyzeEnglishSentenceStructure(engText);
+      const chips = res.blocks.map(b => {
+        if (b.role === 'SEP') return `<span style="color:var(--text-muted); font-weight:900;">‖</span>`;
+        const shortTag = COMPACT_ROLE_LABEL[b.role] || b.role;
+        return `<span class="pdf-syn-chip role-${b.role}"><strong>[${shortTag}]</strong> ${escapeSyntaxHtml(b.text)}</span>`;
+      }).join('');
+      const fLine = res.formulas.length > 0
+        ? `<div class="pdf-syntax-formula">📐 套用公式：${res.formulas.map(f => `<strong>${escapeSyntaxHtml(f.formula)}</strong>（${escapeSyntaxHtml(f.name)}）`).join(' · ')}</div>`
+        : '';
+      return `<div class="pdf-syntax-box">
+        <div class="pdf-syntax-meta">
+          <span>${escapeSyntaxHtml(res.sentType.label)}</span>
+          <span>· ${escapeSyntaxHtml(res.tenseVoice.label)}</span>
+          <span>· ${escapeSyntaxHtml(res.complexity.label)}</span>
+          <span>· 📐 ${escapeSyntaxHtml(res.basicPattern)}</span>
+        </div>
+        <div class="pdf-syntax-chips">${chips}</div>
+        ${fLine}
+      </div>`;
+    };
+
+    window.renderCompactA4SyntaxHtml = function(engText) {
+      if (!engText || typeof window.analyzeEnglishSentenceStructure !== 'function') return '';
+      const res = window.analyzeEnglishSentenceStructure(engText);
+      const chips = res.blocks.map(b => {
+        if (b.role === 'SEP') return `<span style="color:#64748b; font-weight:900;">‖</span>`;
+        const shortTag = COMPACT_ROLE_LABEL[b.role] || b.role;
+        return `<span class="synchip role-${b.role}"><strong>[${shortTag}]</strong> ${escapeSyntaxHtml(b.text)}</span>`;
+      }).join('');
+      const fLine = res.formulas.length > 0
+        ? `<div class="synform">📐 公式：${res.formulas.map(f => `<strong>${escapeSyntaxHtml(f.formula)}</strong>（${escapeSyntaxHtml(f.name)}）`).join(' · ')}</div>`
+        : '';
+      return `<div class="synline">
+        <div class="synmeta">${escapeSyntaxHtml(res.sentType.label)} · ${escapeSyntaxHtml(res.tenseVoice.label)} · ${escapeSyntaxHtml(res.complexity.label)} · 📐 ${escapeSyntaxHtml(res.basicPattern)}</div>
+        <div class="synchips">${chips}</div>
+        ${fLine}
+      </div>`;
+    };
+
+    window.togglePdfSyntaxBreakdown = function() {
+      showPdfSyntax = !showPdfSyntax;
+      const btn = document.getElementById('btn-pdf-toggle-syntax');
+      if (btn) {
+        btn.classList.toggle('active', showPdfSyntax);
+        btn.textContent = showPdfSyntax ? '🔬 句型剖析：開' : '🔬 句型剖析：關';
+      }
+      if (currentPdfViewerMode === 'iframe') {
+        setPdfViewerMode('iframe');
+      } else {
+        renderPdfReaderContent();
+      }
+    };
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
