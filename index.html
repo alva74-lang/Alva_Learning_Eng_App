@@ -1278,6 +1278,149 @@
       color: var(--text-muted);
     }
 
+    /* ====== English Phrase, Phrasal Verb & Collocation Usage Panel ====== */
+    .phrase-panel {
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-color);
+    }
+    .phrase-panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .phrase-panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0d9488;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    body.dark-mode .phrase-panel-title { color: #2dd4bf; }
+    .phrase-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.48rem;
+    }
+    .phrase-card {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-left: 4px solid #0d9488;
+      border-radius: 11px;
+      padding: 0.55rem 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .phrase-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .phrase-head-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      text-align: left;
+    }
+    .phrase-head-btn:hover { text-decoration: underline; }
+    .phrase-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.12rem 0.48rem;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pcat-PV  { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .pcat-BIZ { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pcat-IDM { background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; }
+    .pcat-LNK { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+    .pcat-SIT { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    body.dark-mode .pcat-PV  { background: rgba(37,99,235,0.22); color: #93c5fd; border-color: rgba(96,165,250,0.4); }
+    body.dark-mode .pcat-BIZ { background: rgba(5,150,105,0.22); color: #6ee7b7; border-color: rgba(52,211,153,0.4); }
+    body.dark-mode .pcat-IDM { background: rgba(219,39,119,0.22); color: #f9a8d4; border-color: rgba(244,114,182,0.4); }
+    body.dark-mode .pcat-LNK { background: rgba(124,58,237,0.24); color: #c4b5fd; border-color: rgba(167,139,250,0.4); }
+    body.dark-mode .pcat-SIT { background: rgba(217,119,6,0.22); color: #fcd34d; border-color: rgba(251,191,36,0.4); }
+    .phrase-meaning {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .phrase-usage-pill {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(13, 148, 136, 0.11);
+      color: #0f766e;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+    body.dark-mode .phrase-usage-pill {
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+    }
+    .phrase-ex-box {
+      margin-top: 0.15rem;
+      padding: 0.32rem 0.52rem;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .phrase-ex-box:hover { border-color: #0d9488; }
+    .phrase-ex-eng { font-weight: 700; color: var(--text-main); }
+    .phrase-ex-chi { color: var(--text-muted); font-size: 0.74rem; margin-top: 0.08rem; }
+
+    /* Compact Phrase Breakdown inside PDF Reader */
+    .pdf-phrase-box {
+      margin-top: 0.28rem;
+      padding: 0.3rem 0.55rem;
+      margin-left: 0.9rem;
+      border-radius: 8px;
+      background: rgba(13, 148, 136, 0.07);
+      border-left: 3px solid #0d9488;
+      font-size: 0.73rem;
+      line-height: 1.5;
+    }
+    body.dark-mode .pdf-phrase-box {
+      background: rgba(20, 184, 166, 0.13);
+    }
+    .pdf-phrase-item { margin-bottom: 0.14rem; }
+    .pdf-phrase-item:last-child { margin-bottom: 0; }
+    .pdf-phrase-term {
+      font-weight: 800;
+      color: #0f766e;
+    }
+    body.dark-mode .pdf-phrase-term { color: #5eead4; }
+    .pb-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.55rem 0;
+    }
+
+
   </style>
 </head>
 <body>
@@ -1569,6 +1712,7 @@
         </div>
         <div id="s-content" style="line-height: 1.55;"></div>
         <div id="s-syntax-panel" class="syntax-panel"></div>
+        <div id="s-phrase-panel" class="phrase-panel"></div>
         <div id="s-vocab-chips" style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem;"></div>
       </div>
     </div>
@@ -1581,6 +1725,7 @@
         <h3 style="margin: 0; font-size: 1.05rem;"><i class="fas fa-layer-group"></i> 單字閃卡抽考 (Flashcards)</h3>
         <div style="display: flex; gap: 0.4rem;">
           <button class="speed-btn" onclick="loadAllChapterVocabToFlashcards()">📚 載入本章所有重點單字</button>
+          <button class="speed-btn" onclick="openPhraseBankModal('book')">📖 全書片語總表</button>
           <button class="speed-btn" onclick="exportUserData()">📤 備份學習紀錄</button>
         </div>
       </div>
@@ -1624,6 +1769,7 @@
             📋 逐句雙語講義
           </button>
           <button class="speed-btn active" id="btn-pdf-toggle-syntax" onclick="togglePdfSyntaxBreakdown()" title="在雙語 PDF 講義與列印版中，為每句英文顯示視覺化句型剖析（S/V/O 結構與套用公式）">🔬 句型剖析：開</button>
+          <button class="speed-btn active" id="btn-pdf-toggle-phrase" onclick="togglePdfPhraseBreakdown()" title="在雙語 PDF 講義與列印版中，為每句英文顯示重點片語與慣用語法解析">📚 片語用法：開</button>
           <button class="speed-btn" id="btn-pdf-mode-fulltext" onclick="setPdfViewerMode('fulltext')" title="將各章節句子連貫成完整文章段落閱讀（點擊任一句子可發音並逐字框選）">
             📰 閱讀全文模式
           </button>
@@ -1766,6 +1912,36 @@
           <li><strong>左右滑動手勢</strong>：在句子卡片區左右滑動手指，即可快速切換上一句 / 下一句！</li>
         </ol>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Book & Chapter Phrase Usage Bank -->
+  <div class="modal-backdrop" id="modal-phrase-bank">
+    <div class="modal-card" style="max-width: 720px; width: 95%; max-height: 86vh; display: flex; flex-direction: column;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.55rem;">
+        <h3 style="margin: 0; font-size: 1.05rem; color: #0d9488;">
+          <i class="fas fa-book-bookmark"></i> <span id="pb-modal-title">📚 本書片語與慣用語法總表</span>
+        </h3>
+        <div style="display: flex; gap: 0.35rem; align-items: center;">
+          <button type="button" class="speed-btn active" id="pb-scope-chap" onclick="setPhraseBankScope('chapter')">📑 本章片語</button>
+          <button type="button" class="speed-btn" id="pb-scope-book" onclick="setPhraseBankScope('book')">📚 全書片語</button>
+          <button type="button" class="speed-btn" onclick="closeModals()"><i class="fas fa-xmark"></i> 關閉</button>
+        </div>
+      </div>
+
+      <input type="text" id="pb-search-input" class="search-input" placeholder="🔍 搜尋英文片語、中文意思或用法結構..." oninput="renderPhraseBankModal()" style="width: 100%; margin-bottom: 0.35rem;">
+
+      <div class="pb-filter-row" id="pb-cat-filters">
+        <button type="button" class="speed-btn active" data-pcat="ALL" onclick="setPhraseBankCat('ALL')">全部類型</button>
+        <button type="button" class="speed-btn" data-pcat="🚀 動詞片語" onclick="setPhraseBankCat('🚀 動詞片語')">🚀 動詞片語</button>
+        <button type="button" class="speed-btn" data-pcat="💼 職場搭配" onclick="setPhraseBankCat('💼 職場搭配')">💼 職場搭配</button>
+        <button type="button" class="speed-btn" data-pcat="💬 口語慣用語" onclick="setPhraseBankCat('💬 口語慣用語')">💬 口語慣用語</button>
+        <button type="button" class="speed-btn" data-pcat="🔗 轉折／結構片語" onclick="setPhraseBankCat('🔗 轉折／結構片語')">🔗 轉折／結構</button>
+        <button type="button" class="speed-btn" data-pcat="✈️ 情境高頻片語" onclick="setPhraseBankCat('✈️ 情境高頻片語')">✈️ 情境高頻</button>
+      </div>
+
+      <div id="pb-summary-bar" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.45rem; font-weight: 700;"></div>
+      <div id="pb-list-container" style="overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem;"></div>
     </div>
   </div>
 
@@ -2380,6 +2556,7 @@ window.ALL_BOOKS_DATA = {};
       // Grammar & Vocab Chips
       document.getElementById('s-content').textContent = item.grammar || "請留意母語者的意群連讀 (Linking) 與重音節奏。";
       if (typeof renderVisualSyntaxPanel === 'function') renderVisualSyntaxPanel(item.eng, 's-syntax-panel');
+      if (typeof renderPhraseUsagePanel === 'function') renderPhraseUsagePanel(item.eng, item.words, 's-phrase-panel');
       const chipsWrap = document.getElementById('s-vocab-chips');
       chipsWrap.innerHTML = '';
       if (item.words) {
@@ -3669,6 +3846,7 @@ window.ALL_BOOKS_DATA = {};
               <div class="eline"><span class="sid">#${s.id}</span> ${pTag}${wordsSpans} <span class="spk">🔊</span></div>
               ${s.chi ? `<div class="cline">${s.chi}</div>` : ''}
               ${(showPdfSyntax && typeof renderCompactA4SyntaxHtml === 'function') ? renderCompactA4SyntaxHtml(s.eng) : ''}
+              ${(showPdfPhrase && typeof renderCompactA4PhraseHtml === 'function') ? renderCompactA4PhraseHtml(s.eng, s.words) : ''}
             </div>`;
           fullEngHtml += `<span class="ft-sent" data-sid="${s.id}" data-eng="${safeEngAttr}" onclick="speakRow(this)"><span class="sid">#${s.id}</span> ${wordsSpans}</span> `;
           if (s.chi) fullChiHtml += `<span class="ft-chi">(${s.id}) ${s.chi}</span> `;
@@ -3729,6 +3907,7 @@ window.ALL_BOOKS_DATA = {};
   .synchip.role-P { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
   .synchip.role-G { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
   .synform { margin-top: 0.16rem; font-size: 0.7rem; color: #475569; }
+  .phrline { margin-top: 0.22rem; margin-left: 0.9rem; padding: 0.25rem 0.5rem; background: #f0fdfa; border-left: 3px solid #0d9488; border-radius: 5px; font-size: 0.72rem; line-height: 1.48; color: #134e4a; }
   .pw { display: inline-block; border-radius: 4px; padding: 0 1px; }
   .word-box { background: #fef08a !important; color: #1e3a8a !important; outline: 2.5px solid #2563eb !important; outline-offset: 1px; border-radius: 5px !important; padding: 0 3px !important; box-shadow: 0 2px 8px rgba(37,99,235,0.35); transform: scale(1.06); }
   .ft-eng-box { font-size: 1rem; font-weight: 600; line-height: 1.9; text-align: justify; padding: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
@@ -4372,6 +4551,7 @@ window.ALL_BOOKS_DATA = {};
                 ${langMode !== 'chi' ? `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge} ${wordsHtml} <i class="fas fa-volume-low" style="color: var(--primary); opacity: 0.55; font-size: 0.8rem; margin-left: 0.25rem;"></i></div>` : `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge}</div>`}
                 ${langMode !== 'eng' && s.chi ? `<div class="pdf-chi-line">${s.chi}</div>` : ''}
                 ${(showPdfSyntax && langMode !== 'chi' && typeof renderCompactPdfSyntaxHtml === 'function') ? renderCompactPdfSyntaxHtml(s.eng) : ''}
+                ${(showPdfPhrase && langMode !== 'chi' && typeof renderCompactPdfPhraseHtml === 'function') ? renderCompactPdfPhraseHtml(s.eng, s.words) : ''}
               </div>
             `;
           });
@@ -5569,6 +5749,707 @@ window.ALL_BOOKS_DATA = {};
       } else {
         renderPdfReaderContent();
       }
+    };
+
+    
+    // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Engine ======
+    // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Analyzer (V1.1) ======
+// Dynamically analyzes ALL 7,812+ bookshelf sentences & any future Mobile Gemini custom sentences!
+(function(global) {
+  // Tuple format: [regex, phrase, catCode, meaning, usage, example, exampleChi]
+  // catCode: 'PV' (動詞片語), 'BIZ' (職場搭配), 'IDM' (口語慣用語), 'LNK' (轉折與結構片語), 'SIT' (情境高頻片語)
+  const CAT_META = {
+    PV:  { label: "🚀 動詞片語", cls: "pcat-PV" },
+    BIZ: { label: "💼 職場搭配", cls: "pcat-BIZ" },
+    IDM: { label: "💬 口語慣用語", cls: "pcat-IDM" },
+    LNK: { label: "🔗 轉折／結構片語", cls: "pcat-LNK" },
+    SIT: { label: "✈️ 情境高頻片語", cls: "pcat-SIT" }
+  };
+
+  const PHRASE_DB = [
+    // ===== 1. High-Frequency Phrasal Verbs (動詞片語) =====
+    [/\b(?:find|finds|found|finding)\s+out\b/i, "find out", "PV", "查明、發現、弄清楚（經過調查或詢問得知）", "find out + N / wh-子句 / that子句", "Let me find out when the shipment arrives.", "讓我查清楚這批貨什麼時候到。"],
+    [/\b(?:figure|figures|figured|figuring)\s+out\b/i, "figure out", "PV", "想出辦法、弄懂、解決（經過思考釐清）", "figure out + how to V / N", "We need to figure out the root cause quickly.", "我們需要盡快找出根本原因。"],
+    [/\b(?:focus|focuses|focused|focusing)\s+on\b/i, "focus on", "BIZ", "專注於、把重心放在…", "focus on + N / V-ing", "Today, let's focus on our Q4 automation plan.", "今天讓我們把重心放在第四季自動化計畫。"],
+    [/\b(?:concentrate|concentrates|concentrated|concentrating)\s+on\b/i, "concentrate on", "BIZ", "全神貫注於、集中精力在…", "concentrate on + N / V-ing", "Let's concentrate on the most urgent items first.", "我們先集中精力處理最緊急的項目。"],
+    [/\b(?:deal|deals|dealt|dealing)\s+with\b/i, "deal with", "BIZ", "處理、應對、與…打交道", "deal with + N (問題／客戶／壓力)", "Our team deals with urgent customer requests daily.", "我們團隊每天都要處理緊急客戶需求。"],
+    [/\b(?:follow|follows|followed|following)\s+up\b/i, "follow up (on / with)", "BIZ", "後續追蹤、跟進確認（職場信件與會議必備）", "follow up with 人 / follow up on 事", "I'll follow up with the supplier tomorrow morning.", "我明天早上會跟供應商做後續追蹤。"],
+    [/\b(?:follow|follows|followed|following)\s+through\b/i, "follow through (on / with)", "BIZ", "貫徹到底、把承諾或計畫徹底執行完成", "follow through on + 承諾／計畫", "Great leaders always follow through on their commitments.", "優秀的領導者總是會徹底落實他們的承諾。"],
+    [/\b(?:look|looks|looked|looking)\s+forward\s+to\b/i, "look forward to", "BIZ", "期待、盼望（注意 to 是介系詞，後面動詞必加 -ing！）", "look forward to + N / V-ing", "I look forward to hearing from you soon.", "期待很快收到您的回覆。"],
+    [/\b(?:look|looks|looked|looking)\s+into\b/i, "look into", "BIZ", "深入調查、研究了解（商務回覆超好用）", "look into + N (問題／原因)", "We'll look into the system delay right away.", "我們會立刻調查系統延遲的原因。"],
+    [/\b(?:look|looks|looked|looking)\s+up\s+to\b/i, "look up to", "PV", "敬仰、尊敬某人", "look up to + 人", "I've always looked up to my mentor.", "我一直都很敬重我的導師。"],
+    [/\b(?:look|looks|looked|looking)\s+up\b/i, "look up", "PV", "查詢（資料／單字）；（情況）好轉", "look up + N / look + 代名詞 + up", "You can look up any word in the app.", "你可以在 App 裡查詢任何單字。"],
+    [/\b(?:look|looks|looked|looking)\s+for\b/i, "look for", "PV", "尋找、物色", "look for + N", "We are looking for a faster workflow.", "我們正在尋找更有效率的工作流程。"],
+    [/\b(?:look|looks|looked|looking)\s+after\b/i, "look after", "PV", "照顧、負責照料", "look after + 人／事", "Could you look after this client while I'm away?", "我不在時你能幫忙照顧這位客戶嗎？"],
+    [/\b(?:look|looks|looked|looking)\s+at\b/i, "look at", "PV", "看著、檢視、從某角度看待", "look at + N", "Let's look at the numbers on slide three.", "我們來看第三頁投影片上的數據。"],
+    [/\b(?:look|looks|looked|looking)\s+out\b/i, "look out (for)", "PV", "小心、留神注意", "Look out! / look out for + N", "Look out for any sudden changes in the schedule.", "要留心時程表上任何突如其來的變動。"],
+    [/\b(?:look|looks|looked|looking)\s+back\b/i, "look back (on)", "PV", "回顧、回首過去", "look back on + 過去經歷", "Looking back, that challenge taught us so much.", "回首過去，那次挑戰教會了我們非常多。"],
+    [/\b(?:look|looks|looked|looking)\s+over\b/i, "look over", "BIZ", "快速瀏覽、檢查過目", "look over + 文件／草稿", "Could you look over this draft before I send it?", "寄出前你能幫我看一下這份草稿嗎？"],
+    [/\b(?:set|sets|setting)\s+up\b/i, "set up", "BIZ", "建立、安排（會議）、架設（系統）", "set up + 會議／帳號／系統", "Let's set up a quick meeting for Friday.", "我們來安排週五開個簡短會議吧。"],
+    [/\b(?:set|sets|setting)\s+out\b/i, "set out", "PV", "出發啟程；著手展開目標", "set out to + V / set out for + 地點", "We set out to reduce manual work by half.", "我們著手將人工作業減少一半。"],
+    [/\b(?:wrap|wraps|wrapped|wrapping)\s+up\b/i, "wrap up", "BIZ", "收尾、圓滿結束（會議／專案）", "wrap up + 會議／工作", "Let's wrap up today's meeting with action items.", "我們用待辦事項來為今天的會議收尾吧。"],
+    [/\b(?:kick|kicks|kicked|kicking)\s+off\b/i, "kick off", "BIZ", "正式啟動、拉開序幕（會議／專案）", "kick off + 會議／專案", "Let's kick off the meeting with a quick update.", "我們先用簡短進度更新來展開這場會議。"],
+    [/\b(?:catch|catches|caught|catching)\s+up\b/i, "catch up (with / on)", "BIZ", "趕上進度；敘舊聊聊近況", "catch up on + 進度 / catch up with + 人", "Let's grab coffee and catch up next week.", "下週一起喝杯咖啡聊聊近況吧。"],
+    [/\b(?:reach|reaches|reached|reaching)\s+out\b/i, "reach out (to)", "BIZ", "主動聯繫、伸出援手（現代職場最高頻）", "reach out to + 人 (for 協助)", "Feel free to reach out if you have any questions.", "如果有任何問題，隨時歡迎聯繫我。"],
+    [/\b(?:step|steps|stepped|stepping)\s+in\b/i, "step in", "BIZ", "介入協助、出面支援或調解", "step in (to + V)", "Thanks for stepping in to cover my shift.", "謝謝你出面幫忙代班。"],
+    [/\b(?:work|works|worked|working)\s+out\b/i, "work out", "PV", "解決、進展順利；計算出；健身運動", "work out + 方案 / Things will work out.", "Don't worry, everything will work out fine.", "別擔心，一切都會順利解決的。"],
+    [/\b(?:work|works|worked|working)\s+on\b/i, "work on", "BIZ", "致力於、正在處理／改善某項任務", "work on + 專案／技能", "I'm currently working on the CPR automation report.", "我目前正在準備 CPR 自動化報告。"],
+    [/\b(?:work|works|worked|working)\s+with\b/i, "work with", "BIZ", "與…合作、共事；操作某系統", "work with + 人／工具", "It's been a pleasure working with your team.", "和你們團隊合作非常愉快。"],
+    [/\b(?:carry|carries|carried|carrying)\s+out\b/i, "carry out", "BIZ", "執行、實施（任務／計畫／測試）", "carry out + 計畫／調查／任務", "We carried out a full quality check before launch.", "我們在上市前執行了完整的品質檢查。"],
+    [/\b(?:carry|carries|carried|carrying)\s+on\b/i, "carry on", "PV", "繼續進行、堅持下去（英式常用）", "carry on + V-ing / with + N", "Please carry on with your presentation.", "請繼續你的簡報。"],
+    [/\b(?:come|comes|came|coming)\s+up\s+with\b/i, "come up with", "BIZ", "想出（點子／解決方案／提案）", "come up with + idea / solution / plan", "She came up with a brilliant way to save time.", "她想出了一個省時的絕妙點子。"],
+    [/\b(?:come|comes|came|coming)\s+up\b/i, "come up", "PV", "出現、被提出、即將到來", "S + come up (in conversation)", "An urgent issue came up right before the call.", "通話前突然冒出一個緊急狀況。"],
+    [/\b(?:come|comes|came|coming)\s+across\b/i, "come across", "PV", "偶然遇見／發現；給人…的印象", "come across + N / come across as + Adj", "He comes across as very calm and confident.", "他給人的印象非常沉穩自信。"],
+    [/\b(?:come|comes|came|coming)\s+back\b/i, "come back", "PV", "回來、重返、恢復", "come back (to + 地點／主題)", "Let's come back to this point later.", "我們等一下再回到這個重點。"],
+    [/\b(?:come|comes|came|coming)\s+from\b/i, "come from", "PV", "來自於、源自於", "come from + 地點／來源", "Most of the data comes from our weekly logs.", "大多數數據都來自我們的每週紀錄。"],
+    [/\b(?:come|comes|came|coming)\s+out\b/i, "come out", "PV", "推出發布、結果出爐、顯現出來", "come out (with + 新產品)", "The quarterly figures come out next Monday.", "季度數據將於下週一公布。"],
+    [/\b(?:come|comes|came|coming)\s+true\b/i, "come true", "IDM", "美夢成真、實現", "dreams / wishes + come true", "With steady effort, your goals will come true.", "只要持之以恆，你的目標終會實現。"],
+    [/\b(?:come|comes|came|coming)\s+on\b/i, "come on", "IDM", "加油、拜託、得了吧、快點（依語氣而定）", "Come on! (鼓勵／催促／不可置信)", "Come on, you can definitely do this!", "加油，你一定辦得到的！"],
+    [/\b(?:get|gets|got|gotten|getting)\s+on\s+with\b/i, "get on with", "PV", "與…相處融洽；繼續做某事", "get on with + 人／事", "She gets on really well with everyone at work.", "她在職場上跟每個人都相處得很融洽。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+along\b/i, "get along (with)", "PV", "相處融洽、進展順利", "get along (well) with + 人", "Our cross-functional teams get along smoothly.", "我們跨部門團隊合作得非常融洽。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+back\s+to\b/i, "get back to", "BIZ", "稍後回覆某人；回到某事上", "get back to + 人 (by 時間)", "I'll get back to you by the end of the day.", "我今天下班前會回覆您。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+rid\s+of\b/i, "get rid of", "PV", "擺脫、去除、淘汰掉", "get rid of + N", "Automation helps us get rid of repetitive manual work.", "自動化幫我們擺脫重複性的人工作業。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+used\s+to\b/i, "get used to", "PV", "逐漸習慣於…（後接名詞或 V-ing！）", "get used to + N / V-ing", "You'll quickly get used to speaking English daily.", "你很快就會習慣每天開口說英文。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+started\b/i, "get started", "BIZ", "開始著手進行（會議與任務開場超常用）", "Let's get started (with + N)!", "Let's get started with today's agenda.", "我們開始今天的議程吧。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+ready\b/i, "get ready", "PV", "做好準備", "get ready (for + N / to + V)", "Get ready to speak aloud for five minutes.", "準備好大聲開口說五分鐘吧。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+stuck\b/i, "get stuck", "IDM", "卡住、陷入瓶頸、動彈不得", "get stuck (on + 問題)", "If you get stuck on a word, tap it to hear the IPA.", "如果卡在某個字，點一下就能聽發音拆解。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+through\b/i, "get through", "PV", "度過難關、完成任務、打通電話", "get through + 難關／工作 / get through to + 人", "Together, we can get through this busy quarter.", "只要攜手合作，我們一定能度過這個忙碌的季度。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+over\b/i, "get over", "PV", "克服、從挫折或傷痛中走出來", "get over + 恐懼／挫折／疾病", "It takes practice to get over stage fright.", "克服上台恐懼需要反覆練習。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+together\b/i, "get together", "PV", "相聚、聚會、開會碰頭", "get together (for + 活動)", "Let's get together next week to review progress.", "我們下週碰個頭檢視進度吧。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+out\b/i, "get out (of)", "PV", "離開、出去、擺脫某狀態", "get out of + 地點／習慣", "Let's get out of our comfort zone.", "讓我們跨出舒適圈吧。"],
+    [/\b(?:get|gets|got|gotten|getting)\s+up\b/i, "get up", "PV", "起床、站起來", "get up (early / at 時間)", "I usually get up at six to review English.", "我通常六點起床複習英文。"],
+    [/\b(?:wake|wakes|woke|waking)\s+up\b/i, "wake up", "PV", "醒來、甦醒、喚醒", "wake up (feeling + Adj)", "I wake up feeling grateful every morning.", "我每天早上醒來都懷抱感恩之心。"],
+    [/\b(?:end|ends|ended|ending)\s+up\b/i, "end up", "PV", "最終變成、結果落得…（常帶意外結果）", "end up + V-ing / 地點", "We ended up saving three hours every week.", "我們最後每週足足省下了三個小時。"],
+    [/\b(?:turn|turns|turned|turning)\s+out\b/i, "turn out", "PV", "結果證明是、原來竟然是", "turn out + to be / that 子句", "The new process turned out to be much faster.", "結果證明新流程快了非常多。"],
+    [/\b(?:turn|turns|turned|turning)\s+down\b/i, "turn down", "PV", "拒絕（提議／邀請）；調小（音量）", "turn down + offer / request / volume", "They had to turn down the offer due to tight timelines.", "因為時程太緊，他們只好婉拒那個提案。"],
+    [/\b(?:turn|turns|turned|turning)\s+into\b/i, "turn into", "PV", "轉變成、化為…", "turn (A) into B", "We turned manual spreadsheets into an automated dashboard.", "我們把人工試算表轉變成自動化儀表板。"],
+    [/\b(?:turn|turns|turned|turning)\s+(?:on|off)\b/i, "turn on / turn off", "PV", "開啟／關閉（開關／機器／功能）", "turn on / off + 裝置", "Please turn off your phone during the flight.", "飛行途中請關閉您的手機。"],
+    [/\b(?:break|breaks|broke|broken|breaking)\s+down\b/i, "break down", "BIZ", "拆解分析（步驟／數據）；（機器）故障", "break down + 複雜任務／數據", "Let's break this complex sentence down into chunks.", "我們把這句長句拆解成幾個意群吧。"],
+    [/\b(?:point|points|pointed|pointing)\s+out\b/i, "point out", "BIZ", "指出、點出重點或錯誤", "point out + N / that 子句", "Thank you for pointing out that discrepancy.", "謝謝你指出那個數據落差。"],
+    [/\b(?:bring|brings|brought|bringing)\s+in\b/i, "bring in", "BIZ", "引進、帶來（營收／人才／新制度）", "bring in + 資源／營收／專家", "The new product line brought in strong growth.", "這條新產品線帶來了強勁的成長。"],
+    [/\b(?:bring|brings|brought|bringing)\s+up\b/i, "bring up", "BIZ", "提出（話題／問題）；養育", "bring up + topic / issue", "I'd like to bring up one key risk during the meeting.", "我想在會議中提出一項關鍵風險。"],
+    [/\b(?:move|moves|moved|moving)\s+on\b/i, "move on (to)", "BIZ", "繼續往前、切換到下一個議題", "move on to + 下個主題", "Let's move on to the next slide.", "我們接著看下一頁投影片。"],
+    [/\b(?:move|moves|moved|moving)\s+forward\b/i, "move forward", "BIZ", "向前推進、朝下一步邁進", "move forward (with + 計畫)", "We're ready to move forward with Phase 2.", "我們準備好推進第二階段了。"],
+    [/\b(?:go|goes|went|gone|going)\s+on\b/i, "go on", "PV", "持續進行、發生（What's going on? 怎麼了？）", "go on + V-ing / What's going on?", "What's going on with the shipment status?", "目前出貨狀態發生什麼事了？"],
+    [/\b(?:go|goes|went|gone|going)\s+through\b/i, "go through", "BIZ", "仔細檢視、逐項過一遍；經歷困難", "go through + 報告／清單／難關", "Let's go through the key highlights together.", "我們一起把重點項目過一遍。"],
+    [/\b(?:go|goes|went|gone|going)\s+back\b/i, "go back (to)", "PV", "回去、追溯回到", "go back to + 地點／主題", "Let's go back to the original baseline.", "我們回到最初的基準來看。"],
+    [/\b(?:go|goes|went|gone|going)\s+ahead\b/i, "go ahead", "IDM", "請說、請便、繼續進行吧", "Go ahead (and + V)", "Go ahead and share your screen whenever you're ready.", "準備好時請直接分享你的螢幕吧。"],
+    [/\b(?:go|goes|went|gone|going)\s+over\b/i, "go over", "BIZ", "複習、仔細檢查一遍", "go over + 簡報／細節", "Let's go over the timeline one more time.", "我們再確認一次時間表。"],
+    [/\b(?:go|goes|went|gone|going)\s+wrong\b/i, "go wrong", "IDM", "出錯、出狀況、走偏", "What went wrong? / go wrong", "Let's check what went wrong with the data sync.", "我們檢查一下資料同步哪裡出錯了。"],
+    [/\b(?:go|goes|went|gone|going)\s+(?:up|down)\b/i, "go up / go down", "BIZ", "上升（價格／數據上漲）／下降（下跌／系統當機）", "Costs went up. / The server went down.", "Energy prices went up sharply last winter.", "去年冬天能源價格大幅上漲。"],
+    [/\b(?:hold|holds|held|holding)\s+on\b/i, "hold on", "IDM", "稍等一下（電話／對話常用）；緊抓不放", "Hold on a second! / hold on to + N", "Hold on a second, let me pull up the file.", "稍等我一下，我把檔案叫出來。"],
+    [/\b(?:hang|hangs|hung|hanging)\s+on\b/i, "hang on", "IDM", "稍等一下（較口語）；堅持撐住", "Hang on a minute!", "Hang on, I'll transfer your call right now.", "稍等一下，我馬上幫您轉接電話。"],
+    [/\b(?:hang|hangs|hung|hanging)\s+out\b/i, "hang out", "IDM", "出去玩、閒晃、跟朋友聚在一起", "hang out (with + 朋友)", "We usually hang out at a coffee shop on weekends.", "我們週末通常會在咖啡店聚會聊天。"],
+    [/\b(?:run|runs|ran|running)\s+out\b/i, "run out (of)", "PV", "用完、耗盡（時間／庫存／電力）", "run out of + 時間／資源", "We're running out of time, so let's summarize.", "我們時間快不夠了，直接做總結吧。"],
+    [/\b(?:run|runs|ran|running)\s+into\b/i, "run into", "PV", "巧遇某人；意外遇到（問題／困難）", "run into + 人／問題", "We ran into a minor formatting issue yesterday.", "我們昨天遇到一個小小的格式問題。"],
+    [/\b(?:pull|pulls|pulled|pulling)\s+out\b/i, "pull out (of)", "PV", "撤出、退出（協議／市場）；拔出", "pull out of + 市場／計畫", "Several firms decided to pull out of the deal.", "有幾家公司決定退出這項交易。"],
+    [/\b(?:give|gives|gave|given|giving)\s+up\b/i, "give up", "PV", "放棄、戒除", "give up + N / V-ing", "Never give up on practicing a little every day.", "永遠不要放棄每天練習一點點。"],
+    [/\b(?:give|gives|gave|given|giving)\s+back\b/i, "give back", "PV", "歸還、回饋社會", "give back (to + 社群)", "Successful leaders love to give back to their teams.", "成功的領導者都樂於回饋團隊。"],
+    [/\b(?:pick|picks|picked|picking)\s+up\b/i, "pick up", "PV", "接人／取件；自然學會（語言）；業績回溫", "pick up + 人／技能／物品", "You can pick up natural phrases by singing along.", "跟著唱歌就能自然學到道地片語。"],
+    [/\b(?:put|puts|putting)\s+off\b/i, "put off", "PV", "延後、推遲（= postpone）", "put off + N / V-ing", "Don't put off today's review until tomorrow.", "別把今天的複習拖到明天。"],
+    [/\b(?:put|puts|putting)\s+together\b/i, "put together", "BIZ", "彙整、組裝、整理出（簡報／團隊）", "put together + 報告／提案", "I put together a quick summary for Kevin.", "我幫 Kevin 整理了一份簡短摘要。"],
+    [/\b(?:put|puts|putting)\s+up\s+with\b/i, "put up with", "PV", "忍受、容忍（= tolerate）", "put up with + 噪音／不便", "We shouldn't have to put up with slow tools.", "我們不應該忍受緩慢的工具。"],
+    [/\b(?:keep|keeps|kept|keeping)\s+up\b/i, "keep up (with)", "PV", "跟上（進度／趨勢）、保持水準", "keep up with + 變化／進度 / Keep it up!", "Automation helps us keep up with rising demand.", "自動化幫助我們跟上不斷成長的需求。"],
+    [/\b(?:keep|keeps|kept|keeping)\s+on\b/i, "keep on", "PV", "持續不斷地做…", "keep on + V-ing", "Keep on speaking aloud and your fluency will soar.", "持續大聲開口說，你的流暢度就會突飛猛進。"],
+    [/\b(?:keep|keeps|kept|keeping)\s+going\b/i, "keep going", "IDM", "繼續前進、別停下來加油！", "Keep going!", "You're doing awesome — keep going!", "你表現超棒的，繼續加油！"],
+    [/\b(?:slow|slows|slowed|slowing)\s+down\b/i, "slow down", "PV", "放慢速度、減緩腳步", "slow down (to + V)", "Try to slow down and pronounce every syllable clearly.", "試著放慢速度，把每個音節唸清楚。"],
+    [/\b(?:speed|speeds|sped|speeding)\s+up\b/i, "speed up", "BIZ", "加速、提升速度", "speed up + 流程／效率", "This script speeds up data consolidation by 80%.", "這支腳本讓資料彙整速度提升了 80%。"],
+    [/\b(?:cut|cuts|cutting)\s+down\b/i, "cut down (on)", "BIZ", "削減、大幅降低（成本／時間／失誤）", "cut down on + 成本／錯誤", "Our goal is to cut down on manual copy-pasting.", "我們的目標是大幅減少人工複製貼上。"],
+    [/\b(?:shut|shuts|shutting)\s+down\b/i, "shut down", "PV", "關閉、停機、歇業", "shut down + 系統／工廠", "A global IT outage shut down airport check-ins.", "一場全球 IT 故障導致機場報到系統停擺。"],
+    [/\b(?:stand|stands|stood|standing)\s+out\b/i, "stand out", "BIZ", "脫穎而出、非常顯眼突出", "stand out (from + 競爭者)", "Clear storytelling makes your report stand out.", "清晰的敘事邏輯能讓你的報告脫穎而出。"],
+    [/\b(?:show|shows|showed|shown|showing)\s+up\b/i, "show up", "PV", "出席、露面、出現在畫面中", "show up (for + 會議／活動)", "Half of success is simply showing up every day.", "成功的一半就是每天堅持出現練習。"],
+    [/\b(?:sort|sorts|sorted|sorting)\s+out\b/i, "sort out", "BIZ", "整理妥當、解決釐清問題", "sort out + 問題／細節", "We've already sorted out the formatting bug.", "我們已經把格式問題解決妥當了。"],
+    [/\b(?:stick|sticks|stuck|sticking)\s+to\b/i, "stick to", "PV", "堅持遵守（計畫／原則／習慣）", "stick to + 計畫／主題", "Let's stick to the agenda so we finish on time.", "我們照著議程走，好準時結束會議。"],
+    [/\b(?:check|checks|checked|checking)\s+in\b/i, "check in", "SIT", "辦理登機／入住報到；確認近況", "check in (at + 櫃檯 / with + 人)", "Please check in at least two hours before departure.", "請至少在起飛前兩小時辦理報到。"],
+    [/\b(?:check|checks|checked|checking)\s+out\b/i, "check out", "PV", "查看了解；退房；結帳", "check out + N", "Check out the visual syntax panel below!", "快來看看下方的視覺化句型剖析面板！"],
+    [/\b(?:fill|fills|filled|filling)\s+(?:in|out)\b/i, "fill out / fill in", "BIZ", "填寫（表格／資料）；向某人簡報近況", "fill out + 表格 / fill 人 in on + 事", "Please fill out this short feedback form.", "請填寫這份簡短的回饋表單。"],
+    [/\b(?:sign|signs|signed|signing)\s+up\b/i, "sign up (for)", "PV", "報名參加、註冊帳號", "sign up for + 課程／服務", "She signed up for the business English workshop.", "她報名參加了商務英文工作坊。"],
+    [/\b(?:write|writes|wrote|written|writing)\s+down\b/i, "write down", "PV", "記下來、寫下重點", "write down + 筆記／重點", "Write down three key phrases after each lesson.", "每堂課後記下三個關鍵片語。"],
+    [/\b(?:open|opens|opened|opening)\s+up\b/i, "open up", "PV", "敞開心扉、開啟（機會／市場）", "open up (to + 人 / new opportunities)", "Learning English opens up global career opportunities.", "學好英文能為你開啟全球職涯機會。"],
+    [/\b(?:grow|grows|grew|grown|growing)\s+up\b/i, "grow up", "PV", "長大、成長", "grow up (in + 地點)", "She grew up listening to English radio.", "她從小聽著英文廣播長大。"],
+    [/\b(?:speak|speaks|spoke|spoken|speaking)\s+up\b/i, "speak up", "BIZ", "大聲一點；勇敢說出自己的想法", "speak up (in meetings)", "Don't be afraid to speak up in weekly meetings.", "在週會中別害怕勇敢發表自己的想法。"],
+    [/\b(?:back|backs|backed|backing)\s+up\b/i, "back up", "BIZ", "備份（資料）；支持佐證某論點", "back up + 檔案／論點", "Always back up your data with clear metrics.", "永遠用清晰的數據來佐證你的論點。"],
+    [/\b(?:build|builds|built|building)\s+up\b/i, "build up", "PV", "逐步累積、建立（信心／動能／庫存）", "build up + confidence / momentum", "Daily practice steadily builds up your speaking confidence.", "每天練習能穩步累積你的口說信心。"],
+    [/\b(?:pay|pays|paid|paying)\s+off\b/i, "pay off", "IDM", "獲得回報、辛苦沒有白費；還清債務", "Hard work pays off!", "All your daily shadowing practice will definitely pay off.", "你每天的跟讀練習一定會獲得豐碩回報。"],
+    [/\b(?:depend|depends|depended|depending)\s+on\b/i, "depend on", "LNK", "取決於、依賴於…", "depend on + N / wh-子句", "The final delivery date depends on customs clearance.", "最終交期取決於海關清關進度。"],
+    [/\b(?:rely|relies|relied|relying)\s+on\b/i, "rely on", "BIZ", "仰賴、倚重…", "rely on + 人／系統／數據", "We no longer have to rely on manual checks.", "我們不再需要仰賴人工檢查。"],
+    [/\b(?:count|counts|counted|counting)\s+on\b/i, "count on", "IDM", "指望、信賴某人（You can count on me! 包在我身上！）", "count on + 人 (to V)", "You can always count on our team to deliver.", "你永遠可以信賴我們團隊準時交付。"],
+    [/\b(?:hear|hears|heard|hearing)\s+from\b/i, "hear from", "BIZ", "收到某人的來信／來電／消息", "hear from + 人", "It's great to hear from you again!", "很高興再次收到你的消息！"],
+    [/\b(?:wait|waits|waited|waiting)\s+for\b/i, "wait for", "PV", "等待、等候…", "wait for + 人／事 (to V)", "We're waiting for final confirmation from the client.", "我們正在等待客戶的最終確認。"],
+    [/\b(?:listen|listens|listened|listening)\s+to\b/i, "listen to", "PV", "專心聆聽…（注意 listen 為不及物，一定要加 to！）", "listen to + 人／音樂／Podcast", "Listen to the native rhythm before repeating aloud.", "開口跟讀前先專心聽一次母語者的節奏。"],
+    [/\b(?:talk|talks|talked|talking)\s+about\b/i, "talk about", "PV", "談論、討論某個話題", "talk about + N / V-ing", "Let's talk about how we automated this workflow.", "我們來談談我們是如何自動化這套流程的。"],
+    [/\b(?:talk|talks|talked|talking|speak|speaks|spoke|speaking)\s+to\b/i, "talk to / speak to", "PV", "與某人交談、通話（電話英語超常用）", "talk / speak to + 人 (about + 事)", "Could I speak to the project manager, please?", "請問我可以找專案經理通話嗎？"],
+    [/\b(?:think|thinks|thought|thinking)\s+about\b/i, "think about", "PV", "思考、考慮某件事", "think about + N / V-ing", "Take a moment to think about the big picture.", "花點時間思考一下整體大局。"],
+    [/\b(?:think|thinks|thought|thinking)\s+of\b/i, "think of", "PV", "想到、想起；對…有看法（What do you think of...?）", "think of + N / V-ing", "What do you think of this new design?", "你覺得這個新設計怎麼樣？"],
+    [/\b(?:lead|leads|led|leading)\s+to\b/i, "lead to", "LNK", "導致、引發、通往（因果論述必備）", "A + lead to + B (名詞／V-ing)", "Manual data entry often leads to human errors.", "人工輸入資料經常導致人為錯誤。"],
+    [/\b(?:result|results|resulted|resulting)\s+in\b/i, "result in", "BIZ", "造成、帶來某種結果", "A + result in + 結果 N", "These upgrades resulted in a 40% efficiency boost.", "這些升級帶來了 40% 的效率提升。"],
+    [/\b(?:contribute|contributes|contributed|contributing)\s+to\b/i, "contribute to", "BIZ", "對…做出貢獻、促成某結果", "contribute to + N / V-ing", "Every team member contributed to this milestone.", "每位團隊成員都為這個里程碑做出了貢獻。"],
+    [/\b(?:respond|responds|responded|responding)\s+to\b/i, "respond to", "BIZ", "回應、應對（客戶／危機／郵件）", "respond to + N", "Automation allows us to respond to issues in minutes.", "自動化讓我們能在幾分鐘內應對突發問題。"],
+    [/\b(?:benefit|benefits|benefited|benefiting)\s+from\b/i, "benefit from", "BIZ", "從…中獲益、受惠於", "benefit from + N", "Both engineers and managers benefit from clearer dashboards.", "工程師和主管都能從更清晰的儀表板獲益。"],
+    [/\b(?:suffer|suffers|suffered|suffering)\s+from\b/i, "suffer from", "PV", "遭受…之苦、面臨某困擾", "suffer from + 問題／疾病", "Many learners suffer from hesitation when speaking.", "許多學習者在開口說英文時都深受猶豫卡頓所苦。"],
+    [/\b(?:make|makes|made|making)\s+up\b/i, "make up", "PV", "組成佔比；編造；彌補（make up for）；下定決心", "make up + 比例 / make up one's mind", "Exports make up over half of the company's revenue.", "出口佔了公司一半以上的營收。"],
+    [/\b(?:take|takes|took|taken|taking)\s+over\b/i, "take over", "BIZ", "接管、接手負責", "take over + 專案／職務", "She will take over the account starting Monday.", "她從週一開始會接手這個客戶專案。"],
+    [/\b(?:take|takes|took|taken|taking)\s+off\b/i, "take off", "SIT", "（飛機）起飛；（事業）騰飛；脫掉；請假", "The plane takes off at 9:30. / take a day off", "Our flight is scheduled to take off on time.", "我們的班機預計準時起飛。"],
+    [/\b(?:take|takes|took|taken|taking)\s+on\b/i, "take on", "BIZ", "承接（任務／挑戰）、聘用（人才）", "take on + new role / challenge", "I'm excited to take on this new challenge.", "我很興奮能承接這項新挑戰。"],
+    [/\b(?:take|takes|took|taken|taking)\s+care\s+of\b/i, "take care of", "PV", "照顧、妥善處理負責", "take care of + 人／問題", "Don't worry, I'll take care of the follow-up email.", "別擔心，後續追蹤信交給我來處理。"],
+    [/\b(?:take|takes|took|taken|taking)\s+advantage\s+of\b/i, "take advantage of", "BIZ", "善加利用（機會／工具）；佔便宜", "take advantage of + 機會／資源", "Let's take advantage of AI tools to work smarter.", "讓我們善用 AI 工具更聰明地工作。"],
+    [/\b(?:take|takes|took|taken|taking)\s+part\s+in\b/i, "take part in", "PV", "參與、參加（活動／會議）", "take part in + 活動", "Over 200 engineers took part in the summit.", "超過兩百位工程師參與了這場峰會。"],
+    [/\b(?:take|takes|took|taken|taking)\s+place\b/i, "take place", "PV", "舉行、發生（多指事先安排好的活動）", "活動 + take place (at 時間／地點)", "The annual review will take place next Tuesday.", "年度檢討會議將於下週二舉行。"],
+    [/\b(?:start|starts|started|starting)\s+with\b/i, "start with", "BIZ", "從…開始（簡報開頭超順口）", "Let's start with + N", "Let's start with a quick recap of last week.", "我們先從上週的簡短回顧開始。"],
+    [/\b(?:start|starts|started|starting)\s+by\b/i, "start by", "BIZ", "藉由先做…來展開（後接 V-ing）", "start by + V-ing", "I'll start by sharing our current pain points.", "我先從分享目前的痛點開始。"],
+    [/\b(?:fade|fades|faded|fading)\s+(?:in|out)\b/i, "fade in / fade out", "SIT", "漸漸浮現（淡入）／漸漸消散（淡出）", "fade in / fade out", "The background music slowly fades out at the end.", "背景音樂在尾聲慢慢淡出。"],
+    [/\b(?:see|sees|saw|seen|seeing)\s+(?:it|this|things)\s+through\b/i, "see it through", "IDM", "堅持到底、把艱難的事徹底完成撐過去", "see + 困難／專案 + through", "No matter how tough it gets, we'll see it through.", "不管有多艱難，我們都會一起堅持到底。"],
+    [/\b(?:roll|rolls|rolled|rolling)\s+out\b/i, "roll out", "BIZ", "正式推出、全面上線部署（新產品／新系統）", "roll out + 系統／政策", "We plan to roll out the automated report next month.", "我們計畫下個月正式上線自動化報表。"],
+    [/\b(?:align|aligns|aligned|aligning)\s+with\b/i, "align with", "BIZ", "與…保持一致、對齊目標（外商職場超愛）", "align with + 目標／團隊", "Make sure our metrics align with management's goals.", "確保我們的指標與管理層的目標一致。"],
+    [/\b(?:refer|refers|referred|referring)\s+to\b/i, "refer to", "BIZ", "提及、參考、指的是…", "refer to + 文件／圖表", "Please refer to the attached sheet for full details.", "詳細內容請參考附檔表單。"],
+    [/\b(?:agree|agrees|agreed|agreeing)\s+with\b/i, "agree with", "PV", "同意某人或某個觀點", "agree with + 人／觀點", "I completely agree with your assessment.", "我完全同意你的評估。"],
+    [/\b(?:care|cares|cared|caring)\s+about\b/i, "care about", "PV", "在乎、關心…", "care about + 人／事", "Customers care most about speed and reliability.", "客戶最在乎的是速度與可靠性。"],
+    [/\b(?:worry|worries|worried|worrying)\s+about\b/i, "worry about", "PV", "擔心、擔憂…", "Don't worry about + N / V-ing", "Don't worry about making small mistakes while practicing.", "練習時別擔心犯點小錯。"],
+    [/\b(?:believe|believes|believed|believing)\s+in\b/i, "believe in", "PV", "相信…的價值、信任某人", "believe in + 人／理念", "I strongly believe in continuous improvement.", "我深信持續改善的力量。"],
+    [/\b(?:hear|hears|heard|hearing)\s+about\b/i, "hear about", "PV", "聽說某件事的消息", "hear about + 事件", "Did you hear about the latest tariff update?", "你聽說最新的關稅消息了嗎？"],
+    [/\b(?:ask|asks|asked|asking)\s+for\b/i, "ask for", "PV", "要求、請求（協助／資訊／意見）", "ask for + N / ask 人 for + N", "Don't hesitate to ask for feedback.", "別猶豫，大方尋求回饋吧。"],
+    [/\b(?:prepare|prepares|prepared|preparing)\s+for\b/i, "prepare for", "BIZ", "為…做好準備", "prepare for + 會議／簡報／考試", "I'm preparing for tomorrow's executive briefing.", "我正在準備明天的高層簡報。"],
+    [/\b(?:apply|applies|applied|applying)\s+for\b/i, "apply for", "BIZ", "申請（職位／簽證／補助）", "apply for + job / visa", "She decided to apply for the senior analyst role.", "她決定申請資深分析師職位。"],
+    [/\b(?:pay|pays|paid|paying)\s+for\b/i, "pay for", "PV", "為…付費；為…付出代價", "pay for + 物品／代價", "Consumers often end up paying for higher tariffs.", "消費者往往最後要為更高的關稅買單。"],
+    [/\b(?:pay|pays|paid|paying)\s+attention\s+to\b/i, "pay attention to", "PV", "專心注意、留意…", "pay attention to + N", "Pay close attention to the vowel length here.", "請特別留意這裡的母音長短。"],
+    [/\b(?:keep|keeps|kept|keeping)\s+track\s+of\b/i, "keep track of", "BIZ", "持續追蹤紀錄、掌握動態（避免遺漏）", "keep track of + 進度／數據／清單", "This dashboard helps us keep track of every order.", "這個儀表板幫我們即時掌握每筆訂單動態。"],
+    [/\b(?:keep|keeps|kept|keeping)\s+in\s+mind\b|\bbear\s+in\s+mind\b/i, "keep / bear in mind", "BIZ", "牢記在心、將某事納入考量", "keep in mind + that 子句", "Keep in mind that the deadline is this Friday.", "請牢記截止日期是這個星期五。"],
+    [/\b(?:keep|keeps|kept|keeping|stay|stays|stayed|staying|get|gets|got|getting)\s+in\s+touch\b/i, "keep / stay / get in touch", "IDM", "保持聯絡／取得聯繫", "keep in touch (with + 人)", "Let's stay in touch after the conference!", "會議結束後我們保持聯絡吧！"],
+    [/\b(?:make|makes|made|making)\s+sure\b/i, "make sure", "BIZ", "務必確認、確保…（職場與口語第一高頻！）", "make sure (that) + S + V", "Please make sure all files are updated before 5 PM.", "請務必確認所有檔案在下午五點前更新完成。"],
+    [/\b(?:make|makes|made|making)\s+sense\b/i, "make sense", "IDM", "有道理、合理、講得通", "That makes sense! / make sense to + V", "That makes total sense, let's go with Plan A.", "這完全合情合理，我們就採用 A 方案吧。"],
+    [/\b(?:make|makes|made|making)\s+(?:a\s+)?difference\b/i, "make a difference", "IDM", "帶來改變、產生關鍵影響力", "make a (big) difference (to + N)", "Practicing 15 minutes a day makes a huge difference.", "每天練習十五分鐘就能帶來巨大的改變。"],
+    [/\b(?:make|makes|made|making)\s+progress\b/i, "make progress", "BIZ", "取得進展、有進步（progress 為不可數名詞！）", "make (good / steady) progress (on + N)", "We've made steady progress on the automation project.", "我們在自動化專案上取得了穩健的進展。"],
+    [/\b(?:make|makes|made|making)\s+(?:a\s+|the\s+)?decision\b/i, "make a decision", "BIZ", "做出決定（不說 do a decision！）", "make a decision (to V / on N)", "We need solid data before making a final decision.", "在做最終決定前我們需要紮實的數據。"],
+    [/\b(?:make|makes|made|making)\s+(?:a\s+)?mistake(?:s)?\b/i, "make a mistake", "IDM", "犯錯（固定搭配動詞 make，不說 do！）", "make a mistake / make mistakes", "Everyone makes mistakes when learning a new language.", "學新語言時每個人都會犯錯。"],
+    [/\b(?:make|makes|made|making)\s+use\s+of\b/i, "make use of", "BIZ", "善加利用、運用…", "make (good / full) use of + 資源", "Make full use of your commute time to listen to audio.", "善用通勤時間來聽英文音檔。"],
+    [/\b(?:make|makes|made|making)\s+(?:your|our|my|his|her|their)\s+way\s+to\b/i, "make one's way to", "SIT", "動身前往某處（機場廣播與正式敘事常用）", "make one's way to + 地點", "Please make your way to Gate 27 immediately.", "請立即前往 27 號登機門。"],
+    [/\b(?:take|takes|took|taken|taking)\s+a\s+message\b/i, "take a message", "BIZ", "代為留言（辦公室電話英語必背！）", "Can I take a message?", "He's in a meeting right now — may I take a message?", "他現在正在開會，需要我幫您留言嗎？"],
+    [/\b(?:take|takes|took|taken|taking)\s+a\s+look\b|\b(?:have|has|had|having)\s+a\s+look\b/i, "take / have a look (at)", "BIZ", "看一看、過目一下", "take a quick look at + N", "Could you take a quick look at my slides?", "你能幫我快速看一下我的投影片嗎？"],
+    [/\b(?:take|takes|took|taken|taking)\s+a\s+(?:break|rest|seat|step|chance)\b/i, "take a break / seat / step / chance", "IDM", "休息一下／請坐／踏出一步／把握機會", "take a + 動作名詞", "Let's take a five-minute break before continuing.", "繼續之前我們先休息五分鐘吧。"],
+    [/\b(?:take|takes|took|taken|taking)\s+time\b/i, "take time", "IDM", "需要時間、慢慢來（take your time 別急）", "It takes time to + V / Take your time.", "Building English fluency takes time and consistency.", "培養英文流暢度需要時間與持之以恆。"],
+    [/\b(?:take|takes|took|taken|taking)\s+action\b/i, "take action", "BIZ", "採取行動", "take (immediate) action (to V)", "We must take immediate action to fix the bottleneck.", "我們必須立刻採取行動解決這個瓶頸。"],
+    [/\b(?:save|saves|saved|saving|spend|spends|spent|spending|waste|wastes|wasted|wasting)\s+(?:a\s+lot\s+of\s+)?time\b/i, "save / spend / waste time", "BIZ", "節省時間／花時間（後接 V-ing）／浪費時間", "spend time + V-ing / save time", "This script saves us hours of repetitive work.", "這支腳本幫我們省下數小時的重複工作。"],
+    [/\b(?:do|does|did|doing|try|tries|tried|trying)\s+(?:my|your|our|his|her|their)\s+best\b/i, "do / try one's best", "IDM", "竭盡全力、做到最好", "do one's best (to + V)", "We will do our best to meet the tight deadline.", "我們會竭盡全力趕上緊迫的期限。"],
+    [/\b(?:set|sets|setting)\s+the\s+pace\b/i, "set the pace", "BIZ", "主導節奏、引領步調（職場與歌詞都超帥）", "set the pace (for + 團隊／產業)", "Our innovation team continues to set the pace in the industry.", "我們的創新團隊持續引領業界步調。"],
+    [/\b(?:set|sets|setting)\s+[^,.?!]{1,20}\s+on\s+fire\b/i, "set ... on fire", "IDM", "點燃…的熱情；使…起火", "set + one's heart / the stage + on fire", "Her passionate speech set the whole audience on fire.", "她充滿熱情的演說點燃了全場聽眾的熱血。"],
+    [/\b(?:bring|brings|brought|bringing)\s+[^,.?!]{1,25}\s+to\s+life\b/i, "bring ... to life", "IDM", "賦予生命力、讓…活靈活現", "bring + idea / story + to life", "Clear visuals really bring complex data to life.", "清晰的視覺圖表真的能讓複雜數據活起來。"],
+    [/\b(?:think|thinks|thought|thinking)\s+straight\b/i, "think straight", "IDM", "冷靜清晰地思考（常搭配否定 can't / not）", "can't think straight", "I'm so tired today that I can barely think straight.", "我今天累到幾乎無法清醒思考了。"],
+    [/\b(?:walk|walks|walked|walking)\s+the\s+wire\b/i, "walk the wire", "IDM", "走鋼索；比喻冒極大風險、在所不惜", "walk the wire (for + 人)", "He's willing to walk the wire for the people he loves.", "為了摯愛的人，他願意走鋼索也在所不惜。"],
+    [/\b(?:take|takes|took|taken|taking)\s+[^,.?!]{1,18}\s+by\s+the\s+hand\b/i, "take someone by the hand", "IDM", "牽起某人的手（抓取身體部位固定用 by the + 部位）", "take / hold + 人 + by the hand", "She took the child gently by the hand.", "她溫柔地牽起孩子的手。"],
+    [/\b(?:sell|sells|sold|selling)\s+(?:yourself|myself|himself|herself|ourselves)\b/i, "sell yourself", "BIZ", "推銷自己、展現個人價值（面試與職場必備）", "sell yourself (in an interview)", "In an interview, don't be shy to sell yourself.", "面試時別害羞，要大方展現自己的價值。"],
+
+    // ===== 2. Logical Connectors & Structural Phrases (轉折與結構片語) =====
+    [/\bin\s+terms\s+of\b/i, "in terms of", "LNK", "就…而言、在…方面（簡報分項說明神級片語！）", "in terms of + N (成本／效率／品質)", "In terms of efficiency, this saves us five hours a week.", "就效率而言，這每週幫我們省下五小時。"],
+    [/\bdue\s+to\b/i, "due to", "LNK", "由於、因為（正式，後接名詞片語，不可接完整子句）", "due to + N / V-ing", "The flight was delayed due to severe weather.", "班機因惡劣天氣而延誤。"],
+    [/\bbecause\s+of\b/i, "because of", "LNK", "因為、由於（後接名詞，與 because + 子句區分）", "because of + N", "We finished ahead of schedule because of great teamwork.", "因為團隊合作絕佳，我們提前完成了進度。"],
+    [/\binstead\s+of\b/i, "instead of", "LNK", "而不是、取代…（後接動詞務必加 -ing！）", "instead of + N / V-ing", "Instead of sending emails manually, the system alerts us.", "系統會自動通知，而不是由人工手動寄信。"],
+    [/\baccording\s+to\b/i, "according to", "LNK", "根據…（引用數據、報告或新聞來源）", "according to + 報告／專家／數據", "According to the latest report, accuracy rose to 99%.", "根據最新報告，準確率提升到了 99%。"],
+    [/\bbased\s+on\b/i, "based on", "BIZ", "根據、基於…（做決策與分析最常用）", "based on + 數據／回饋／經驗", "Based on customer feedback, we simplified the interface.", "根據客戶回饋，我們簡化了介面。"],
+    [/\bas\s+a\s+result\b/i, "as a result (of)", "LNK", "結果、因此（清楚交代因果成效）", "As a result, + 結果句 / as a result of + N", "As a result, our response time dropped by half.", "結果我們的回應時間縮短了一半。"],
+    [/\bon\s+the\s+other\s+hand\b/i, "on the other hand", "LNK", "另一方面（提出對比觀點）", "On the other hand, + 對比句", "It's fast; on the other hand, it requires careful testing.", "它很快；但另一方面，它需要謹慎測試。"],
+    [/\bin\s+other\s+words\b/i, "in other words", "LNK", "換句話說（簡報把複雜概念講白話必備！）", "In other words, + 白話解釋", "In other words, one click replaces ten manual steps.", "換句話說，點一下就能取代十個人工步驟。"],
+    [/\bin\s+addition\b/i, "in addition (to)", "LNK", "此外、除此之外（正式補充論點）", "In addition, + 句子 / in addition to + N", "In addition, the tool automatically backs up your progress.", "此外，這個工具還會自動備份你的進度。"],
+    [/\bas\s+well\s+as\b/i, "as well as", "LNK", "以及、還有…（比 and 更具強調感）", "A as well as B", "The app improves listening as well as pronunciation.", "這個 App 不只提升聽力，也強化發音。"],
+    [/\bsuch\s+as\b/i, "such as", "LNK", "例如、像是…（後方直接列舉名詞）", "N + such as + 例子 A, B, and C", "We support multiple topics, such as travel and business.", "我們支援多種主題，例如旅遊與商務。"],
+    [/\bfor\s+example\b|\bfor\s+instance\b/i, "for example / for instance", "LNK", "舉例來說、例如", "For example, + 完整例句或名詞", "For example, you can tap any syntax block to hear it.", "例如，你可以點擊任何句型色塊來聽發音。"],
+    [/\bin\s+fact\b/i, "in fact", "LNK", "事實上、其實（用來強化或修正前文）", "In fact, + 補充強調句", "In fact, ten minutes a day is enough to build a habit.", "事實上，每天十分鐘就足以養成習慣。"],
+    [/\bin\s+order\s+to\b/i, "in order to", "LNK", "為了要…（清楚表達目的，後接原形動詞）", "in order to + 原形動詞 V", "We redesigned the sheet in order to prevent errors.", "我們重新設計了表單，以防止出錯。"],
+    [/\bso\s+that\b/i, "so that", "LNK", "以便、好讓…（後接完整目的子句）", "主句 + so that + S + can/will + V", "I recorded my voice so that I could compare it with native audio.", "我錄下自己的聲音，好跟母語音檔對比。"],
+    [/\beven\s+though\b|\beven\s+if\b/i, "even though / even if", "LNK", "即使、儘管（even though 表事實；even if 表假設）", "Even though + 讓步子句, 主句", "Even though it was challenging, the team delivered on time.", "儘管很有挑戰性，團隊還是準時交付了。"],
+    [/\brather\s+than\b/i, "rather than", "LNK", "與其…不如…、而不是…", "A rather than B", "Focus on natural chunks rather than isolated words.", "把重點放在自然意群，而不是死背單一單字。"],
+    [/\bas\s+soon\s+as\b/i, "as soon as", "LNK", "一…就…；as soon as possible 盡快", "as soon as + 子句 / as soon as possible", "I'll share the updated slides as soon as they're ready.", "投影片一準備好我就立刻分享給您。"],
+    [/\bas\s+long\s+as\b/i, "as long as", "LNK", "只要…（條件片語）", "as long as + 條件子句", "As long as you practice aloud, you'll improve fast.", "只要你大聲開口練習，就會進步得很快。"],
+    [/\bas\s+far\s+as\b/i, "as far as", "LNK", "就…所知／所及（as far as I know 據我所知）", "As far as I know / As far as I'm concerned", "As far as I know, the meeting is still on.", "據我所知，這場會議照常舉行。"],
+    [/\bin\s+case\b/i, "in case (of)", "LNK", "萬一、以防萬一（未雨綢繆必備）", "in case + 子句 / in case of + N", "Save a backup copy just in case.", "存一份備份檔案以防萬一。"],
+    [/\bno\s+matter\b/i, "no matter (what / how / where)", "LNK", "無論（什麼／多麼／在哪裡）", "No matter + wh-疑問詞 + S + V", "No matter how busy you are, try to review five sentences.", "無論你多忙，試著每天複習五個句子。"],
+    [/\bnot\s+(?:only|just)\b/i, "not only / not just ... (but also)", "LNK", "不僅…而且…（遞進強調結構）", "not only A, but also B", "It's not just about speed; it's about accuracy too.", "這不只是速度的問題，也關乎準確度。"],
+    [/\bfrom\s+[^,.?!]{2,35}\s+to\s+/i, "from A to B", "LNK", "從 A 到 B（涵蓋流程起點到終點，簡報架構神器！）", "from + A (N/V-ing) + to + B (N/V-ing)", "Our system covers everything from data intake to final reports.", "我們的系統涵蓋從資料匯入到最終報表的一切流程。"],
+    [/\ba\s+lot\s+of\b|\blots\s+of\b/i, "a lot of / lots of", "LNK", "許多的、大量的（可數與不可數名詞皆可用！）", "a lot of + 可數複數／不可數名詞", "We learned a lot of practical phrases today.", "我們今天學到了很多實用的片語。"],
+    [/\ba\s+bit\s+of\b|\ba\s+bit\b/i, "a bit (of)", "IDM", "一點點、稍微（英美口語最自然的程度副詞！）", "a bit + Adj / a bit of + 不可數名詞", "Slow down a bit so every consonant sounds crisp.", "放慢一點點，讓每個子音都發得清脆。"],
+    [/\ba\s+few\b|\ba\s+couple\s+of\b/i, "a few / a couple of", "LNK", "幾個、兩三個（後接可數複數名詞）", "a few / a couple of + 複數名詞", "Give me a couple of minutes to check the numbers.", "給我幾分鐘確認一下數字。"],
+    [/\bone\s+of\s+the\b/i, "one of the + 複數名詞", "LNK", "…其中之一（後面名詞一定要加 s，動詞用單數！）", "one of the + (最高級) + 複數名詞", "This is one of the most useful patterns in meetings.", "這是會議中最實用的句型之一。"],
+    [/\bkind\s+of\b|\bsort\s+of\b/i, "kind of / sort of", "IDM", "有點、算是、某種（口語緩衝語氣，常縮讀成 kinda / sorta）", "kind of + Adj / a kind of + N", "It's kind of tricky at first, but gets easier quickly.", "一開始有點棘手，但很快就會變輕鬆。"],
+    [/\b(?:what|how|where|when)\s+to\s+[a-z]+\b/i, "what / how / where to + V", "LNK", "該做什麼／該怎麼做（疑問詞＋不定詞萬用名詞片語！）", "know / decide + what / how to + V", "Now I know exactly what to say in English meetings.", "現在我完全知道在英文會議裡該怎麼說了。"],
+    [/\bhave\s+(?:something|nothing|anything|a\s+lot|much|little)\s+to\s+do\s+with\b|\bto\s+do\s+with\b/i, "have to do with", "LNK", "與…有關（have nothing to do with 與…無關）", "have (something / nothing) to do with + N", "Fluency has a lot to do with muscle memory.", "口說流暢度跟口腔肌肉記憶有很大關係。"],
+    [/\beach\s+other\b|\bone\s+another\b/i, "each other / one another", "LNK", "彼此、互相", "help / support + each other", "Our teams support each other during peak season.", "旺季時我們各團隊都會互相支援。"],
+    [/\b(?:first|most|above)\s+of\s+all\b/i, "first of all / above all", "LNK", "首先／最重要的是（簡報條理分明開場詞）", "First of all, + 第一重點", "First of all, thank you all for joining today.", "首先，感謝各位今天的參與。"],
+
+    // ===== 3. Time, Frequency & High-Frequency Prepositional Idioms =====
+    [/\bat\s+the\s+moment\b/i, "at the moment", "IDM", "目前、此時此刻（= right now，英美商務超高頻）", "句子 + at the moment", "She's away from her desk at the moment.", "她目前正好離開座位。"],
+    [/\bat\s+the\s+same\s+time\b/i, "at the same time", "LNK", "同時；與此同時", "at the same time", "We boosted speed and reduced errors at the same time.", "我們同時提升了速度並降低了錯誤率。"],
+    [/\bat\s+the\s+end\s+of\b|\bat\s+the\s+end\b/i, "at the end (of)", "LNK", "在…的尾聲／結束時（區分 in the end 最後終於）", "at the end of + 時間／活動", "We'll have a Q&A session at the end of the talk.", "演講最後我們會安排問答時間。"],
+    [/\bin\s+the\s+end\b/i, "in the end", "LNK", "最後、終於、歸根究柢（= finally / eventually）", "In the end, + 結果句", "In the end, all the preparation really paid off.", "最後，所有的準備都真正獲得了回報。"],
+    [/\bat\s+a\s+time\b/i, "at a time", "IDM", "一次、每次（one step at a time 一步一步來）", "one + N + at a time", "Master one sentence at a time — no rush!", "一次練熟一句，不用著急！"],
+    [/\ball\s+the\s+time\b/i, "all the time", "IDM", "總是、無時無刻、一直以來", "句子 + all the time", "Native speakers use these linking patterns all the time.", "母語者一直都在使用這些連讀規則。"],
+    [/\ball\s+the\s+way\b/i, "all the way", "IDM", "一路到底、全程、全力以赴", "go all the way / all the way to + 地點", "We're committed to supporting this project all the way.", "我們承諾全力支持這個專案到底。"],
+    [/\bfor\s+a\s+while\b/i, "for a while", "IDM", "一會兒、一段時間", "V + for a while", "Let's pause and reflect on this for a while.", "我們停下來思考這件事一會兒。"],
+    [/\bin\s+the\s+middle\s+of\b/i, "in the middle of", "IDM", "正在…當中、在…正中間", "be in the middle of + N / V-ing", "Sorry, I'm right in the middle of a client call.", "不好意思，我正講到客戶電話一半。"],
+    [/\bin\s+the\s+past\b|\bover\s+the\s+past\b/i, "in / over the past", "LNK", "在過去（這段時間以來，over the past 經典搭現在完成式！）", "Over the past + 時間, S + have/has + V-pp", "Over the past year, we've automated 12 core reports.", "過去這一年來，我們已自動化了 12 份核心報表。"],
+    [/\bin\s+the\s+future\b/i, "in the future", "LNK", "在未來、將來", "in the future", "In the future, we plan to expand this to other regions.", "未來我們計畫將這套做法擴展到其他區域。"],
+    [/\bin\s+the\s+long\s+run\b/i, "in the long run", "BIZ", "從長遠來看（策略簡報超加分片語）", "In the long run, + 效益句", "In the long run, automation saves hundreds of hours.", "從長遠來看，自動化能省下數百小時。"],
+    [/\bin\s+a\s+way\b/i, "in a way", "IDM", "在某種程度上、某方面來說", "In a way, + 句子", "In a way, singing English songs is the best shadow practice.", "在某種程度上，唱英文歌是最棒的跟讀練習。"],
+    [/\bat\s+work\b/i, "at work", "BIZ", "在職場上、在上班時（固定不加 the！）", "at work (in the office)", "Using natural English at work boosts your confidence.", "在職場上使用自然道地的英文能大幅提升自信。"],
+    [/\bon\s+the\s+phone\b/i, "on the phone", "BIZ", "正在講電話、透過電話", "be on the phone (with + 人)", "He's on the phone with our overseas supplier.", "他正在跟海外供應商通電話。"],
+    [/\bon\s+time\b/i, "on time", "SIT", "準時（精準不遲到，區分 in time 來得及）", "arrive / finish + on time", "The flight departed right on time.", "這班飛機非常準時起飛。"],
+    [/\bin\s+time\b/i, "in time", "SIT", "來得及、趕得上；假以時日", "in time (for + N / to V)", "We arrived at the boarding gate just in time.", "我們剛好及時趕到登機門。"],
+    [/\bin\s+advance\b/i, "in advance", "BIZ", "提前、事先（商務預約與感謝信超常用）", "book / notify / thank you + in advance", "Thank you in advance for your quick support!", "先提前感謝您的迅速支援！"],
+    [/\bin\s+charge\s+of\b/i, "in charge of", "BIZ", "負責、掌管某業務或團隊", "be in charge of + 部門／專案", "Who is in charge of the weekly CPR update?", "誰負責每週的 CPR 進度更新？"],
+    [/\bin\s+detail\b/i, "in detail", "BIZ", "詳細地、深入細緻地", "explain / discuss + in detail", "Let's discuss the rollout plan in detail.", "我們來詳細討論上線計畫。"],
+    [/\bin\s+person\b/i, "in person", "BIZ", "親自、當面（相對於線上視訊）", "meet / attend + in person", "It's wonderful to finally meet you in person!", "終於能當面見到您真是太棒了！"],
+    [/\bin\s+general\b/i, "in general", "LNK", "一般來說、整體而言", "In general, + 句子", "In general, short daily sessions beat rare cramming.", "一般來說，每天短時間練習勝過偶爾臨時抱佛腳。"],
+    [/\bin\s+particular\b/i, "in particular", "LNK", "尤其、特別是", "in particular", "Is there any section in particular you'd like to review?", "你有沒有特別想複習哪一個章節？"],
+    [/\bin\s+place\b/i, "in place", "BIZ", "已就定位、機制已建立妥當", "put / have a system in place", "We now have automated checks in place.", "我們現在已經建立妥當的自動化檢查機制。"],
+    [/\bso\s+far\b/i, "so far", "BIZ", "到目前為止（常搭配現在完成式！）", "So far, + S + have/has + V-pp", "So far, everything is running smoothly.", "到目前為止，一切都非常順利。"],
+    [/\bright\s+now\b/i, "right now", "IDM", "就在此刻、馬上", "句子 + right now", "I'm reviewing my presentation slides right now.", "我現在正在複習簡報投影片。"],
+    [/\bright\s+away\b/i, "right away", "BIZ", "立刻、馬上（= immediately，職場回覆超加分）", "V + right away", "I'll send over the revised document right away.", "我馬上把修訂好的文件寄過去。"],
+    [/\bat\s+least\b/i, "at least", "LNK", "至少、起碼", "at least + 數量／句子", "Try to listen to each clip at least twice.", "試著每段音檔至少聽兩遍。"],
+    [/\bat\s+first\b/i, "at first", "LNK", "起初、一開始（暗示後來有轉變）", "At first, + 句子", "At first, linking sounded fast, but now it's crystal clear.", "起初連讀聽起來很快，但現在已經一清二楚了。"],
+    [/\bat\s+all\b/i, "at all", "IDM", "根本、完全（多用於否定句或疑問句加強語氣）", "not ... at all / Not at all!", "It wasn't difficult at all once I learned the pattern.", "一旦學會句型公式，就一點也不難了。"],
+    [/\bafter\s+all\b/i, "after all", "LNK", "畢竟、終究", "After all, + 理由句", "Don't stress too much — after all, practice makes perfect.", "別壓力太大，畢竟熟能生巧。"],
+    [/\bby\s+the\s+way\b/i, "by the way", "IDM", "順帶一提（自然轉換話題必備）", "By the way, + 補充話題", "By the way, did you see the new phrase panel?", "順帶一提，你看到新的片語面板了嗎？"],
+    [/\bof\s+course\b/i, "of course", "IDM", "當然、沒問題", "Of course! / of course + 句子", "Of course, I'd be happy to help you with that.", "當然沒問題，我很樂意幫忙！"],
+    [/\bfor\s+sure\b/i, "for sure", "IDM", "肯定地、毫無疑問", "for sure / That's for sure!", "You'll notice your pronunciation improving for sure.", "你一定會明顯感受到自己的發音進步了。"],
+    [/\bon\s+track\b/i, "on track", "BIZ", "按計畫進行中、步上軌道", "be / stay on track (to V / for N)", "Our automation project is right on track for Q4.", "我們的自動化專案正照計畫朝第四季邁進。"],
+    [/\bup\s+to\s+date\b/i, "up to date", "BIZ", "最新的、與時俱進的", "keep + N + up to date", "This tool keeps all our reports up to date automatically.", "這個工具會自動讓所有報表維持最新狀態。"],
+    [/\bup\s+to\s+(?:you|us|me|them|him|her|\d+)\b/i, "up to (someone / 數量)", "IDM", "由某人決定（It's up to you）；多達某數量", "It's up to you. / up to + 數字", "This shortcut saves up to 80% of our prep time.", "這個捷徑最多可省下我們 80% 的準備時間。"],
+    [/\bout\s+of\s+(?:the\s+)?(?:question|order|stock|date|control|hand|touch|work|time)\b/i, "out of + 狀態名詞", "IDM", "脫離某狀態（out of order 故障／out of stock 缺貨／out of control 失控）", "be out of + N", "The printer is out of order today.", "這台印表機今天故障了。"],
+    [/\bunder\s+(?:pressure|control|way|construction)\b/i, "under + 狀態名詞", "BIZ", "處於某狀態下（under pressure 承受壓力／under control 掌控中）", "be under + pressure / control", "She stays calm even under tight deadline pressure.", "即使面對緊迫截稿壓力，她依然保持冷靜。"],
+    [/\bfrom\s+time\s+to\s+time\b/i, "from time to time", "IDM", "偶爾、不時地", "from time to time", "We review old bookmarks from time to time.", "我們偶爾會回頭複習之前收藏的佳句。"],
+    [/\bover\s+and\s+over\b/i, "over and over (again)", "IDM", "一遍又一遍、反覆地", "V + over and over (again)", "Shadow the same sentence over and over until it feels natural.", "同一句反覆跟讀，直到脫口而出都很自然。"],
+    [/\bstep\s+by\s+step\b/i, "step by step", "IDM", "一步一步地、循序漸進", "V + step by step", "Let's walk through the process step by step.", "我們一步一步來走過整個流程。"],
+    [/\bface\s+to\s+face\b/i, "face to face", "IDM", "面對面地", "talk / meet + face to face", "Sometimes it's easier to align face to face.", "有時候面對面溝通更容易達成共識。"],
+    [/\bmore\s+and\s+more\b/i, "more and more", "LNK", "越來越多、越來越…", "more and more + N / Adj", "More and more teams are adopting AI workflows.", "越來越多團隊正在導入 AI 工作流。"],
+    [/\bfrom\s+scratch\b/i, "from scratch", "BIZ", "從零開始、白手起家", "build / start + from scratch", "We don't have to rebuild the template from scratch.", "我們不需要從零開始重做這份範本。"],
+    [/\bno\s+longer\b|\bno\s+more\b/i, "no longer / no more", "LNK", "不再…（比 not ... anymore 更精練有力）", "S + no longer + V / search no more", "We no longer need to copy data manually.", "我們不再需要手動複製資料了。"],
+    [/\bon\s+(?:my|your|our|his|her|their)\s+own\b/i, "on one's own", "IDM", "獨自一人、靠自己的力量（= by oneself）", "do something on one's own", "Soon you'll be able to present on your own with zero notes.", "很快你就能完全靠自己脫稿簡報了。"],
+    [/\bahead\s+of\b/i, "ahead of", "BIZ", "領先於、提前於（ahead of schedule 進度超前）", "ahead of + 時間／進度／競爭者", "We finished the upgrade two weeks ahead of schedule.", "我們比原訂進度提前兩週完成了升級。"],
+    [/\balong\s+with\b/i, "along with", "LNK", "連同…一起、與…一併", "A along with B", "I sent the report along with the summary slides.", "我把報告連同摘要投影片一併寄出了。"],
+
+    // ===== 4. Essential Modal, Adjective & Spoken Expressions =====
+    [/\b(?:be|am|is|are|was|were|been|'m|'re|'s)\s+(?:not\s+)?able\s+to\b/i, "be able to", "LNK", "能夠、有能力做…（可搭配各種時態，如 will be able to）", "be able to + 原形動詞 V", "Soon you'll be able to present without notes!", "很快你就能脫稿流利簡報了！"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s|ain't)\s+(?:not\s+)?worth\s+(?:it|[a-z]+(?:ing|in'))(?=\s|[.,?!;:]|$)|\bworth\s+(?:it|trying|tryin'|fighting|fightin'|dying|dyin')(?=\s|[.,?!;:]|$)/i, "be worth + V-ing / it", "IDM", "值得做某事（主動形式表被動意義，超高頻！）", "be worth + V-ing / N", "This classic song is definitely worth practicing!", "這首經典歌曲絕對值得好好練習！"],
+    [/\bcan't\s+help\s+(?:it|[a-z]+ing)\b|\bcannot\s+help\b/i, "can't help it / can't help + V-ing", "IDM", "情不自禁、忍不住、控制不了", "I can't help it. / can't help + V-ing", "I can't help humming this melody all day.", "我一整天都忍不住一直哼這首旋律。"],
+    [/\b(?:would|'d)\s+like\s+to\b/i, "would like to", "BIZ", "想要…（比 want to 更有禮貌、簡報開場必備！）", "would like to + 原形動詞 V", "Today, I'd like to share our key achievements.", "今天我想和大家分享我們的核心成果。"],
+    [/\bused\s+to\s+[a-z]+\b/i, "used to + V", "LNK", "過去曾經（習慣）…，但現在已經不再如此", "S + used to + 原形動詞 V", "This report used to take three full hours.", "這份報告過去曾需要花上整整三小時。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+supposed\s+to\b/i, "be supposed to", "IDM", "應該、照理說要、原本預定要", "be supposed to + V", "The shipment was supposed to arrive yesterday.", "這批貨照理說昨天就該到了。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+likely\s+to\b/i, "be likely to", "BIZ", "很有可能會…（客觀預測必用）", "be likely to + V", "Demand is likely to rise in the fourth quarter.", "第四季需求很有可能會上升。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+(?:very\s+|so\s+)?(?:grateful|thankful)\s+for\b/i, "be grateful / thankful for", "IDM", "對…心懷感激（感恩與職場致謝金句）", "be grateful / thankful for + N", "I'm truly grateful for everyone's hard work.", "我由衷感謝大家的辛勤付出。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+(?:responsible|accountable)\s+for\b/i, "be responsible for", "BIZ", "負責…、為…承擔責任", "be responsible for + N / V-ing", "Our team is responsible for vendor coordination.", "我們團隊負責供應商協調工作。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+aware\s+of\b/i, "be aware of", "BIZ", "意識到、了解某狀況", "be aware of + N / that 子句", "We're fully aware of the potential risks.", "我們充分了解潛在的風險。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+interested\s+in\b/i, "be interested in", "IDM", "對…感興趣", "be interested in + N / V-ing", "Are you interested in trying the new memory mode?", "你有興趣試試看新的背句模式嗎？"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+familiar\s+with\b/i, "be familiar with", "BIZ", "熟悉、了解（某工具／流程）", "be familiar with + N", "Are you familiar with the new reporting template?", "你熟悉新的報表範本嗎？"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+(?:ready|willing|happy|pleased|glad|afraid)\s+to\b/i, "be ready / happy / afraid to + V", "IDM", "準備好／樂意／害怕去做某事", "be + 情感形容詞 + to V", "We're ready to launch whenever you give the green light.", "只要你點頭放行，我們隨時準備上線。"],
+    [/\b(?:be|am|is|are|was|were|'m|'re|'s)\s+going\s+to\b|\bgonna\b/i, "be going to / gonna", "IDM", "即將、打算做…（口語常縮讀成 gonna）", "be going to + V", "We're going to review three airport announcements today.", "我們今天要複習三段機場廣播。"],
+    [/\b(?:have|has|'ve)\s+got\s+to\b|\bgotta\b/i, "have got to / gotta", "IDM", "必須、一定要（口語與歌曲常縮讀成 gotta）", "have got to + V", "You've gotta hear how natural this sounds!", "你一定要聽聽這唸起來有多自然！"],
+    [/\bwanna\b/i, "wanna (= want to)", "IDM", "想要（母語者日常口語與流行歌高頻縮讀）", "wanna + V（正式寫作仍寫 want to）", "Do you wanna practice one more song?", "你想再多練一首歌嗎？"],
+    [/\bwelcome\s+to\b/i, "welcome to", "IDM", "歡迎來到…（Podcast、會議與活動標準開場！）", "Welcome to + 節目／會議／城市", "Welcome to today's weekly progress review!", "歡迎來到今天的每週進度檢討會！"],
+    [/\bfeel\s+free\s+to\b/i, "feel free to", "BIZ", "請隨時、別客氣儘管…（外商最親切結尾句！）", "Feel free to + 原形動詞 V", "Feel free to jump in if you have any questions.", "如果有任何問題，請隨時打斷發問。"],
+    [/\blet\s+me\s+know\b/i, "let me know", "BIZ", "請告訴我、讓我知道（萬用職場收尾語）", "Let me know + if / when / what...", "Please let me know if this time works for you.", "這個時間如果可以的話請告訴我。"],
+    [/\bto\s+be\s+honest\b|\bhonestly\s+speaking\b/i, "to be honest", "IDM", "老實說、說真的（自然表達個人真實看法）", "To be honest, + 句子", "To be honest, chunking made memorizing twice as fast.", "老實說，意群拆解法讓背句速度快了一倍。"],
+    [/\bi\s+mean\b/i, "I mean", "IDM", "我是說、我的意思是（口語補充說明與修正語氣神器！）", "I mean, + 補充解釋", "I mean, practicing ten minutes a day is totally doable.", "我是說，每天練習十分鐘完全做得到。"],
+    [/\byou\s+know\b/i, "you know", "IDM", "你知道的、就是那個…（母語者最常用口語連接填充詞）", "..., you know, ...", "Shadowing helps you catch the rhythm, you know?", "跟讀能幫你抓到語調的節奏，你懂那種感覺吧？"],
+    [/\bi\s+see\b/i, "I see", "IDM", "我懂了、原來如此（回應對方說明最道地的說法）", "Oh, I see! / I see what you mean.", "Oh, I see what you mean — that makes sense!", "喔，我懂你的意思了，這很有道理！"],
+    [/\bno\s+problem\b|\bno\s+worries\b/i, "no problem / no worries", "IDM", "沒問題、別客氣、別擔心", "No problem! / No worries at all.", "No worries, I can cover that part of the deck.", "沒關係，簡報那一部分我可以幫忙負責。"],
+    [/\bexcuse\s+me\b/i, "excuse me", "IDM", "不好意思、請問一下（禮貌打斷或尋求協助）", "Excuse me, could you tell me...?", "Excuse me, which way is Gate 27?", "不好意思，請問 27 號登機門往哪邊走？"],
+    [/\bwhat\s+if\b/i, "What if...?", "LNK", "如果…會怎樣？（引發聽眾想像與假設討論）", "What if + S + V?", "What if we could automate the entire weekly report?", "如果我們能把整份週報自動化會怎麼樣？"],
+    [/\bhow\s+about\b|\bwhat\s+about\b/i, "How about / What about...?", "IDM", "…怎麼樣？提出建議或反問對方意見", "How about + N / V-ing?", "How about practicing this paragraph at 0.85x speed?", "用 0.85 倍速練習這一段怎麼樣？"],
+    [/\bwould\s+you\s+mind\b/i, "Would you mind...?", "BIZ", "您介意…嗎？（極高禮貌請求，注意後面加 V-ing！）", "Would you mind + V-ing?", "Would you mind repeating that gate number?", "您介意再重複一次那個登機門號碼嗎？"],
+    [/\bthank\s+you\s+for\b|\bthanks\s+for\b/i, "thank you for", "BIZ", "感謝您…（for 後面動詞記得加 -ing！）", "Thank you for + N / V-ing", "Thank you for your patience and understanding.", "感謝您的耐心與體諒。"],
+    [/\bregret\s+to\s+(?:announce|inform|say)\b/i, "regret to announce / inform", "SIT", "遺憾地通知／宣布（機場廣播與正式公告必備）", "regret to + 告知動詞 (announce/inform)", "We regret to announce that Flight 302 has been delayed.", "我們遺憾地宣布 302 號班機已延誤。"],
+    [/\bneed\s+to\s+[a-z]+\b/i, "need to + V", "BIZ", "需要去做…（委婉表達行動要求，比 must 更親切自然）", "S + need to + 原形動詞 V", "We need to verify the final numbers before noon.", "我們需要在中午前核對最終數字。"],
+    [/\bhave\s+to\s+[a-z]+\b|\bhas\s+to\s+[a-z]+\b|\bhad\s+to\s+[a-z]+\b/i, "have to + V", "LNK", "必須、不得不（強調客觀規定或外部需求）", "S + have / has / had to + 原形動詞 V", "All passengers have to go through security screening.", "所有旅客都必須通過安全檢查。"],
+    [/\bwant\s+to\s+[a-z]+\b|\bwants\s+to\s+[a-z]+\b/i, "want to + V", "IDM", "想要做…（口語常連讀成 wanna）", "S + want to + 原形動詞 V", "I want to make my English presentations more natural.", "我想讓我的英文簡報更自然流暢。"],
+    [/\btry\s+to\s+[a-z]+\b|\btries\s+to\s+[a-z]+\b|\btrying\s+to\s+[a-z]+\b|\btry\s+and\s+[a-z]+\b/i, "try to + V / try and + V", "IDM", "試著努力做…（英式口語常說 try and + V，意思等同 try to）", "try to + 原形動詞 V", "Try to shadow the speaker's rising and falling tones.", "試著模仿講者高低起伏的語調。"],
+    [/\bhelp\s+[^,.?!]{1,22}\s+[a-z]+\b/i, "help + O + (to) V", "BIZ", "幫助某人做某事（to 常省略，簡報說明專案效益最高頻！）", "help + 團隊／客戶 + 原形動詞 V", "This tool helps our team reduce manual effort.", "這個工具幫助我們團隊減少人工作業。"],
+
+    // ===== 5. Travel, Airport & Situational Phrases (旅遊與情境高頻片語) =====
+    [/\bbound\s+for\b|\bdeparting\s+for\b/i, "bound for / departing for", "SIT", "開往／飛往某目的地（機場與車站廣播必考）", "Flight + 編號 + bound for + 城市", "Flight BA245 bound for London is now boarding.", "飛往倫敦的 BA245 班機現在開始登機。"],
+    [/\bproceed\s+to\b/i, "proceed to", "SIT", "前往、行進至（比 go to 更正式的機場與引導用語）", "please proceed to + 地點 (Gate / Desk)", "Passengers should proceed directly to Gate 14.", "請旅客直接前往 14 號登機門。"],
+    [/\bboarding\s+pass\b/i, "boarding pass", "SIT", "登機證（出國機場必認關鍵片語）", "have your boarding pass ready", "Please have your passport and boarding pass ready.", "請提前準備好您的護照與登機證。"],
+    [/\bfinal\s+call\b|\blast\s+call\b/i, "final call / last call", "SIT", "最後登機廣播（聽到這句就要快跑去登機門了！）", "This is the final call for Flight...", "This is the final call for passengers on Flight 88.", "這是給 88 號班機旅客的最後登機廣播。"],
+    [/\bhave\s+[^,.?!]{2,35}\s+ready\b/i, "have ... ready", "SIT", "將某物提前準備好在手邊", "have + 物品 + ready", "Please have your ID ready at the security checkpoint.", "過安檢時請先將證件準備在手邊。"],
+    [/\boverhead\s+(?:bin|bins|compartment|locker)\b/i, "overhead bin / compartment", "SIT", "機艙頭頂行李置物櫃", "place your bag in the overhead compartment", "Please stow your carry-on in the overhead bin.", "請將隨身行李放置於頭頂置物櫃中。"],
+    [/\btrade\s+war\b/i, "trade war", "SIT", "貿易戰（國際財經新聞核心名詞片語）", "win / escalate / spark a trade war", "Economists are debating the impact of the trade war.", "經濟學家正在討論貿易戰帶來的衝擊。"],
+    [/\bsupply\s+chain\b/i, "supply chain", "BIZ", "供應鏈（跨國製造與科技業核心用語）", "global supply chain / supply chain disruption", "Automation gives us full visibility into our supply chain.", "自動化讓我們能全面掌握供應鏈動態。"],
+    [/\breal[- ]time\b/i, "in real time / real-time", "BIZ", "即時地、同步更新的（科技與數據簡報高頻詞）", "monitor in real time / real-time tracking", "The dashboard tracks order status in real time.", "儀表板會即時追蹤訂單狀態。"],
+    [/\bmanual\s+(?:effort|work|process|check|checks|entry|update|updates|task|tasks)\b/i, "manual effort / work / process", "BIZ", "人工作業、手動流程（自動化簡報痛點核心片語）", "reduce manual effort", "Our new workflow cuts manual effort by over 70%.", "我們的新流程減少了超過 70% 的人工作業。"]
+  ];
+
+  // Also extract contextual multi-word phrase hints embedded inside item.words values, e.g. "(wake up 睡醒)"
+  function extractWordsMapPhrases(wordsMap, existingLower) {
+    const out = [];
+    if (!wordsMap || typeof wordsMap !== "object") return out;
+    for (const [wKey, val] of Object.entries(wordsMap)) {
+      const sVal = String(val || "");
+      const m = sVal.match(/\(([a-zA-Z][a-zA-Z'-]*(?:\s+[a-zA-Z][a-zA-Z'/-]*){1,5})\s+([^\)/]+?)\)/);
+      if (m) {
+        const phr = m[1].trim();
+        const chi = m[2].trim();
+        const lowKey = phr.toLowerCase();
+        // Skip if already covered by an existing curated phrase (including prefix match like "be worth")
+        const dup = Array.from(existingLower).some(ek => ek.includes(lowKey) || lowKey.includes(ek));
+        if (!dup && !/^(past|present|future|plural|noun|verb)/i.test(lowKey) && !chi.startsWith("+") && chi.length >= 2) {
+          existingLower.add(lowKey);
+          out.push({
+            phrase: phr,
+            cat: CAT_META.SIT.label,
+            catCls: CAT_META.SIT.cls,
+            meaning: chi,
+            usage: `本課關鍵詞「${wKey}」延伸常用搭配片語`,
+            example: "",
+            exampleChi: ""
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  global.analyzeEnglishPhrases = function(engText, wordsMap) {
+    const clean = (engText || "").trim();
+    if (!clean) return [];
+
+    const matched = [];
+    const seen = new Set();
+
+    for (let i = 0; i < PHRASE_DB.length; i++) {
+      const entry = PHRASE_DB[i];
+      if (entry[0].test(clean)) {
+        const key = entry[1].toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          const meta = CAT_META[entry[2]] || CAT_META.PV;
+          matched.push({
+            phrase: entry[1],
+            cat: meta.label,
+            catCls: meta.cls,
+            meaning: entry[3],
+            usage: entry[4],
+            example: entry[5],
+            exampleChi: entry[6]
+          });
+          if (matched.length >= 5) break;
+        }
+      }
+    }
+
+    if (wordsMap && matched.length < 5) {
+      const extras = extractWordsMapPhrases(wordsMap, seen);
+      for (const ex of extras) {
+        matched.push(ex);
+        if (matched.length >= 5) break;
+      }
+    }
+
+    return matched;
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+    let isPhrasePanelExpanded = true;
+    let showPdfPhrase = true;
+    let phraseBankScope = 'chapter';
+    let phraseBankCat = 'ALL';
+
+    window.togglePhrasePanelExpand = function() {
+      isPhrasePanelExpanded = !isPhrasePanelExpanded;
+      const body = document.getElementById('s-phrase-body');
+      const btn = document.getElementById('btn-phrase-collapse');
+      if (body) body.style.display = isPhrasePanelExpanded ? 'block' : 'none';
+      if (btn) btn.textContent = isPhrasePanelExpanded ? '收合片語 ▲' : '展開片語 ▼';
+    };
+
+    window.toggleSavePhraseToVocab = function(btnEl) {
+      if (!btnEl) return;
+      const phr = btnEl.dataset.phrase || '';
+      const mean = btnEl.dataset.meaning || '';
+      const usage = btnEl.dataset.usage || '';
+      const engCtx = btnEl.dataset.engCtx || (currentSentence ? currentSentence.eng : '');
+      const chiCtx = btnEl.dataset.chiCtx || (currentSentence ? currentSentence.chi : '');
+      const sid = Number(btnEl.dataset.sid || (currentSentence ? currentSentence.id : 0));
+      if (!phr) return;
+
+      const idx = userVocab.findIndex(v => v.word.toLowerCase() === phr.toLowerCase());
+      if (idx !== -1) {
+        userVocab.splice(idx, 1);
+        btnEl.innerHTML = '<i class="far fa-star"></i> 收藏片語';
+      } else {
+        userVocab.push({
+          word: phr,
+          meaning: mean + (usage ? `｜用法：${usage}` : ''),
+          engContext: engCtx,
+          chiContext: chiCtx,
+          sentenceId: sid
+        });
+        btnEl.innerHTML = '<i class="fas fa-star" style="color:#f59e0b;"></i> 已收閃卡';
+      }
+      localStorage.setItem(STORAGE_KEY_VOCAB, JSON.stringify(userVocab));
+      if (typeof updateBadges === 'function') updateBadges();
+    };
+
+    window.renderPhraseUsagePanel = function(engText, wordsMap, targetElId) {
+      const el = document.getElementById(targetElId || 's-phrase-panel');
+      if (!el || typeof window.analyzeEnglishPhrases !== 'function') return;
+      const phrases = window.analyzeEnglishPhrases(engText || '', wordsMap);
+
+      if (phrases.length === 0) {
+        el.innerHTML = `
+          <div class="phrase-panel-hdr" style="margin-bottom: 0;">
+            <span class="phrase-panel-title" style="color: var(--text-muted); font-weight: 700;">
+              <i class="fas fa-book-bookmark"></i> 本句為精簡直述結構（無特殊慣用片語）
+            </span>
+            <button type="button" class="speed-btn" onclick="openPhraseBankModal('chapter')" style="font-size: 0.72rem; padding: 0.16rem 0.55rem;">
+              📖 本章片語總表
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHtml = phrases.map(p => {
+        const saved = userVocab.some(v => v.word.toLowerCase() === p.phrase.toLowerCase());
+        const sPhr = escapeSyntaxHtml(p.phrase);
+        const sMean = escapeSyntaxHtml(p.meaning);
+        const sUse = escapeSyntaxHtml(p.usage);
+        const sEx = escapeSyntaxHtml(p.example);
+        const sExChi = escapeSyntaxHtml(p.exampleChi);
+        const sEngCtx = escapeSyntaxHtml(engText || '');
+        const sChiCtx = escapeSyntaxHtml(currentSentence ? (currentSentence.chi || '') : '');
+        const sid = currentSentence ? currentSentence.id : 0;
+
+        const exBlock = p.example
+          ? `<div class="phrase-ex-box" data-chunk-text="${sEx}" onclick="speakSyntaxChunk(this.dataset.chunkText)" title="點擊朗讀實戰例句">
+              <div class="phrase-ex-eng">🗣️ 例句：${sEx} <i class="fas fa-volume-low" style="opacity:0.5; font-size:0.72rem;"></i></div>
+              ${p.exampleChi ? `<div class="phrase-ex-chi">${sExChi}</div>` : ''}
+            </div>`
+          : '';
+
+        return `
+          <div class="phrase-card">
+            <div class="phrase-card-top">
+              <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <button type="button" class="phrase-head-btn" data-chunk-text="${sPhr}" onclick="speakSyntaxChunk(this.dataset.chunkText)" title="點擊朗讀片語">
+                  <i class="fas fa-volume-high" style="font-size:0.78rem; color:#0d9488;"></i> ${sPhr}
+                </button>
+                <span class="phrase-cat-badge ${p.catCls}">${escapeSyntaxHtml(p.cat)}</span>
+              </div>
+              <button type="button" class="speed-btn" style="font-size:0.7rem; padding:0.12rem 0.45rem;"
+                data-phrase="${sPhr}" data-meaning="${sMean}" data-usage="${sUse}"
+                data-eng-ctx="${sEngCtx}" data-chi-ctx="${sChiCtx}" data-sid="${sid}"
+                onclick="toggleSavePhraseToVocab(this)">
+                ${saved ? '<i class="fas fa-star" style="color:#f59e0b;"></i> 已收閃卡' : '<i class="far fa-star"></i> 收藏片語'}
+              </button>
+            </div>
+            <div class="phrase-meaning">${sMean}</div>
+            ${p.usage ? `<div class="phrase-usage-pill">📐 用法：${sUse}</div>` : ''}
+            ${exBlock}
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="phrase-panel-hdr">
+          <span class="phrase-panel-title"><i class="fas fa-book-bookmark"></i> 📚 本句片語與慣用語法（命中 ${phrases.length} 組 · 點擊聽發音）</span>
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+            <button type="button" class="speed-btn" onclick="openPhraseBankModal('chapter')" style="font-size: 0.72rem; padding: 0.16rem 0.5rem;">
+              📖 本章片語總表
+            </button>
+            <button type="button" class="speed-btn" id="btn-phrase-collapse" onclick="togglePhrasePanelExpand()" style="font-size: 0.72rem; padding: 0.16rem 0.5rem;">
+              ${isPhrasePanelExpanded ? '收合片語 ▲' : '展開片語 ▼'}
+            </button>
+          </div>
+        </div>
+        <div id="s-phrase-body" style="display: ${isPhrasePanelExpanded ? 'block' : 'none'};">
+          <div class="phrase-cards-grid">${cardsHtml}</div>
+        </div>
+      `;
+    };
+
+    window.renderCompactPdfPhraseHtml = function(engText, wordsMap) {
+      if (!engText || typeof window.analyzeEnglishPhrases !== 'function') return '';
+      const phrases = window.analyzeEnglishPhrases(engText, wordsMap);
+      if (phrases.length === 0) return '';
+      const rows = phrases.map(p =>
+        `<div class="pdf-phrase-item">📚 <span class="pdf-phrase-term">${escapeSyntaxHtml(p.phrase)}</span>（${escapeSyntaxHtml(p.cat)}）：${escapeSyntaxHtml(p.meaning)} <span style="opacity:0.8;">[${escapeSyntaxHtml(p.usage)}]</span></div>`
+      ).join('');
+      return `<div class="pdf-phrase-box">${rows}</div>`;
+    };
+
+    window.renderCompactA4PhraseHtml = function(engText, wordsMap) {
+      if (!engText || typeof window.analyzeEnglishPhrases !== 'function') return '';
+      const phrases = window.analyzeEnglishPhrases(engText, wordsMap);
+      if (phrases.length === 0) return '';
+      const rows = phrases.map(p =>
+        `<div>📚 <strong>${escapeSyntaxHtml(p.phrase)}</strong>：${escapeSyntaxHtml(p.meaning)}（${escapeSyntaxHtml(p.usage)}）</div>`
+      ).join('');
+      return `<div class="phrline">${rows}</div>`;
+    };
+
+    window.togglePdfPhraseBreakdown = function() {
+      showPdfPhrase = !showPdfPhrase;
+      const btn = document.getElementById('btn-pdf-toggle-phrase');
+      if (btn) {
+        btn.classList.toggle('active', showPdfPhrase);
+        btn.textContent = showPdfPhrase ? '📚 片語用法：開' : '📚 片語用法：關';
+      }
+      if (currentPdfViewerMode === 'iframe') {
+        setPdfViewerMode('iframe');
+      } else {
+        renderPdfReaderContent();
+      }
+    };
+
+    // ====== Book & Chapter Phrase Bank Modal ======
+    window.openPhraseBankModal = function(scope) {
+      phraseBankScope = scope || 'chapter';
+      phraseBankCat = 'ALL';
+      const inp = document.getElementById('pb-search-input');
+      if (inp) inp.value = '';
+      document.getElementById('pb-scope-chap')?.classList.toggle('active', phraseBankScope === 'chapter');
+      document.getElementById('pb-scope-book')?.classList.toggle('active', phraseBankScope === 'book');
+      document.querySelectorAll('#pb-cat-filters button').forEach(b => {
+        b.classList.toggle('active', b.dataset.pcat === 'ALL');
+      });
+      document.getElementById('modal-phrase-bank')?.classList.add('open');
+      renderPhraseBankModal();
+    };
+
+    window.setPhraseBankScope = function(scope) {
+      phraseBankScope = scope;
+      document.getElementById('pb-scope-chap')?.classList.toggle('active', scope === 'chapter');
+      document.getElementById('pb-scope-book')?.classList.toggle('active', scope === 'book');
+      renderPhraseBankModal();
+    };
+
+    window.setPhraseBankCat = function(cat) {
+      phraseBankCat = cat;
+      document.querySelectorAll('#pb-cat-filters button').forEach(b => {
+        b.classList.toggle('active', b.dataset.pcat === cat);
+      });
+      renderPhraseBankModal();
+    };
+
+    window.jumpToPhraseSentence = function(chapKey, sentId) {
+      closeModals();
+      if (typeof switchTab === 'function') switchTab('practice');
+      if (chapKey && window.bookData && window.bookData[chapKey]) {
+        if (currentChapterKey !== chapKey) {
+          currentChapterKey = chapKey;
+          if (typeof renderChapters === 'function') renderChapters();
+          if (typeof renderSentenceList === 'function') renderSentenceList(false);
+        }
+        const sents = window.bookData[chapKey].sentences || [];
+        const idx = sents.findIndex(s => Number(s.id) === Number(sentId));
+        if (idx !== -1 && typeof selectSentence === 'function') {
+          selectSentence(sents[idx], idx);
+        }
+      }
+    };
+
+    window.renderPhraseBankModal = function() {
+      const listEl = document.getElementById('pb-list-container');
+      const sumEl = document.getElementById('pb-summary-bar');
+      const titleEl = document.getElementById('pb-modal-title');
+      if (!listEl || !window.bookData) return;
+
+      const keys = (phraseBankScope === 'chapter' && currentChapterKey && window.bookData[currentChapterKey])
+        ? [currentChapterKey]
+        : Object.keys(window.bookData);
+
+      if (titleEl) {
+        titleEl.textContent = phraseBankScope === 'chapter'
+          ? `📚 本章片語總表 — ${(window.bookData[currentChapterKey]?.title || '').slice(0, 34)}`
+          : `📚 全書片語總表（共 ${keys.length} 章節）`;
+      }
+
+      const map = new Map();
+      keys.forEach(k => {
+        const sents = window.bookData[k]?.sentences || [];
+        sents.forEach(s => {
+          const hitList = window.analyzeEnglishPhrases(s.eng || '', s.words);
+          hitList.forEach(p => {
+            const pk = p.phrase.toLowerCase();
+            if (!map.has(pk)) {
+              map.set(pk, { ...p, count: 1, firstChap: k, firstSent: s });
+            } else {
+              map.get(pk).count++;
+            }
+          });
+        });
+      });
+
+      const q = (document.getElementById('pb-search-input')?.value || '').trim().toLowerCase();
+      let items = Array.from(map.values());
+      if (phraseBankCat !== 'ALL') {
+        items = items.filter(it => it.cat === phraseBankCat);
+      }
+      if (q) {
+        items = items.filter(it =>
+          it.phrase.toLowerCase().includes(q) ||
+          it.meaning.toLowerCase().includes(q) ||
+          it.usage.toLowerCase().includes(q) ||
+          (it.example || '').toLowerCase().includes(q)
+        );
+      }
+      items.sort((a, b) => b.count - a.count);
+
+      if (sumEl) {
+        sumEl.textContent = `共收錄 ${items.length} 組精選片語（依書中出現頻率由高到低排序 · 點擊片語或例句即可朗讀）`;
+      }
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<div style="padding:1.5rem; text-align:center; color:var(--text-muted);">目前條件下尚無相符片語，試試切換「📚 全書片語」或清除搜尋條件！</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(p => {
+        const saved = userVocab.some(v => v.word.toLowerCase() === p.phrase.toLowerCase());
+        const sPhr = escapeSyntaxHtml(p.phrase);
+        const sMean = escapeSyntaxHtml(p.meaning);
+        const sUse = escapeSyntaxHtml(p.usage);
+        const sEx = escapeSyntaxHtml(p.example);
+        const sExChi = escapeSyntaxHtml(p.exampleChi);
+        const sCtxEng = escapeSyntaxHtml(p.firstSent?.eng || '');
+        const sCtxChi = escapeSyntaxHtml(p.firstSent?.chi || '');
+        const sChap = escapeSyntaxHtml(p.firstChap || '');
+        const sid = p.firstSent?.id || 0;
+
+        return `
+          <div class="phrase-card">
+            <div class="phrase-card-top">
+              <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <button type="button" class="phrase-head-btn" data-chunk-text="${sPhr}" onclick="speakSyntaxChunk(this.dataset.chunkText)">
+                  <i class="fas fa-volume-high" style="font-size:0.78rem; color:#0d9488;"></i> ${sPhr}
+                </button>
+                <span class="phrase-cat-badge ${p.catCls}">${escapeSyntaxHtml(p.cat)}</span>
+                <span style="font-size:0.7rem; color:var(--text-muted); font-weight:700;">出現 ${p.count} 次</span>
+              </div>
+              <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                <button type="button" class="speed-btn" style="font-size:0.7rem; padding:0.12rem 0.45rem;"
+                  data-phrase="${sPhr}" data-meaning="${sMean}" data-usage="${sUse}"
+                  data-eng-ctx="${sCtxEng}" data-chi-ctx="${sCtxChi}" data-sid="${sid}"
+                  onclick="toggleSavePhraseToVocab(this)">
+                  ${saved ? '<i class="fas fa-star" style="color:#f59e0b;"></i> 已收閃卡' : '<i class="far fa-star"></i> 收藏'}
+                </button>
+                <button type="button" class="speed-btn" style="font-size:0.7rem; padding:0.12rem 0.45rem;"
+                  data-chap="${sChap}" data-sid="${sid}"
+                  onclick="jumpToPhraseSentence(this.dataset.chap, this.dataset.sid)">
+                  ↪️ 原句 #${sid}
+                </button>
+              </div>
+            </div>
+            <div class="phrase-meaning">${sMean}</div>
+            ${p.usage ? `<div class="phrase-usage-pill">📐 用法：${sUse}</div>` : ''}
+            <div class="phrase-ex-box" data-chunk-text="${sCtxEng}" onclick="speakSyntaxChunk(this.dataset.chunkText)" title="點擊朗讀書中原句">
+              <div class="phrase-ex-eng">📖 書中原句：${sCtxEng} <i class="fas fa-volume-low" style="opacity:0.5; font-size:0.72rem;"></i></div>
+              ${sCtxChi ? `<div class="phrase-ex-chi">${sCtxChi}</div>` : ''}
+            </div>
+            ${p.example ? `<div class="phrase-ex-box" data-chunk-text="${sEx}" onclick="speakSyntaxChunk(this.dataset.chunkText)" title="點擊朗讀實戰例句">
+              <div class="phrase-ex-eng">🗣️ 延伸例句：${sEx} <i class="fas fa-volume-low" style="opacity:0.5; font-size:0.72rem;"></i></div>
+              ${p.exampleChi ? `<div class="phrase-ex-chi">${sExChi}</div>` : ''}
+            </div>` : ''}
+          </div>
+        `;
+      }).join('');
     };
 
     window.addEventListener('DOMContentLoaded', initApp);
