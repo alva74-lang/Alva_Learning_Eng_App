@@ -1678,6 +1678,262 @@
       margin: 0.9rem 0;
     }
 
+  
+    /* ====== Interactive Study Plan & Scene Reflex View ====== */
+    .plan-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.24);
+    }
+    .plan-hero h2 { margin: 0 0 0.32rem 0; font-size: 1.18rem; font-weight: 800; }
+    .plan-hero p { margin: 0; font-size: 0.84rem; opacity: 0.94; line-height: 1.5; }
+    .plan-countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+    .plan-cd-card {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 11px;
+      padding: 0.55rem 0.75rem;
+    }
+    .plan-cd-label { font-size: 0.75rem; opacity: 0.9; font-weight: 700; }
+    .plan-cd-days { font-size: 1.12rem; font-weight: 900; margin-top: 0.12rem; }
+    .plan-week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .plan-day-dot {
+      text-align: center;
+      background: rgba(255,255,255,0.14);
+      border-radius: 9px;
+      padding: 0.32rem 0.2rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .plan-day-dot.today { border: 1.5px solid #fde047; }
+    .plan-day-dot.done-full { background: rgba(16, 185, 129, 0.85); color: #fff; }
+    .plan-day-dot.done-part { background: rgba(250, 204, 21, 0.82); color: #1e293b; }
+    .plan-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .plan-mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .plan-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 99px;
+      padding: 0.3rem 0.78rem;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .plan-mode-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+    }
+    .plan-task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+    .plan-task-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid #0284c7;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .plan-task-card.work { border-left-color: #4f46e5; }
+    .plan-task-card.life { border-left-color: #d97706; }
+    .plan-task-card.reflex { border-left-color: #0d9488; }
+    .plan-task-card.pattern { border-left-color: #7c3aed; }
+    .plan-task-card.done {
+      opacity: 0.78;
+      border-left-color: #10b981;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--bg));
+    }
+    .plan-task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .plan-task-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      cursor: pointer;
+      flex: 1;
+      min-width: 200px;
+    }
+    .plan-chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.8rem;
+      background: var(--card-bg);
+    }
+    .plan-task-card.done .plan-chk-box {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+    .plan-task-title { font-size: 0.95rem; font-weight: 800; color: var(--text); }
+    .plan-task-card.done .plan-task-title { text-decoration: line-through; opacity: 0.78; }
+    .plan-task-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; margin-top: 0.15rem; }
+    .plan-task-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-left: 1.95rem;
+    }
+    .plan-go-btn {
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      border-radius: 99px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      text-decoration: none;
+    }
+    .plan-timer-btn {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 99px;
+      padding: 0.24rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .plan-timer-btn.running {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    /* Scene Reflex Flashcard */
+    .reflex-box {
+      background: linear-gradient(180deg, rgba(13,148,136,0.06), var(--card-bg));
+      border: 1.5px solid rgba(13,148,136,0.35);
+      border-radius: 15px;
+      padding: 1rem 1.1rem;
+      margin-top: 0.65rem;
+    }
+    .reflex-prompt-card {
+      background: var(--bg);
+      border: 1.5px dashed rgba(13,148,136,0.5);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      margin: 0.65rem 0;
+    }
+    .reflex-scene-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 0.35rem;
+    }
+    .reflex-scene-desc {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .reflex-hints {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-top: 0.55rem;
+    }
+    .reflex-hint-chip {
+      background: rgba(245,158,11,0.14);
+      color: #b45309;
+      border-radius: 99px;
+      padding: 0.16rem 0.58rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .reflex-answer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+    .reflex-line {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid #0d9488;
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+    }
+    .reflex-line-en {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.48;
+      margin-bottom: 0.2rem;
+    }
+    .reflex-line-zh {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .plan-milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+    }
+    .plan-ms-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      cursor: pointer;
+    }
+    .plan-ms-card.done {
+      border-color: rgba(16,185,129,0.55);
+      background: linear-gradient(180deg, rgba(16,185,129,0.06), var(--bg));
+    }
+
   </style>
 </head>
 <body>
@@ -1702,6 +1958,9 @@
         <a class="icon-btn" href="pronunciation_coach.html" style="text-decoration: none;" title="開啟英語發音嘴型與舌位教練 App">
           <i class="fas fa-lips"></i> 👄 發音教練
         </a>
+        <button class="icon-btn" id="btn-open-plan-nav" onclick="openStudyPlan()" style="background: linear-gradient(135deg, rgba(13,148,136,0.18), rgba(2,132,199,0.18)); border-color: rgba(13,148,136,0.4);" title="開啟每日 30-60 分鐘學習計畫打卡與 45 組日常作息×職場場景反射訓練">
+          <i class="fas fa-calendar-check"></i> 📅 學習計畫
+        </button>
         <button class="icon-btn" id="btn-open-patterns-nav" onclick="openCommonPatterns()" style="background: linear-gradient(135deg, rgba(79,70,229,0.16), rgba(13,148,136,0.16)); border-color: rgba(79,70,229,0.35);" title="開啟生活×職場常見 1,000 句型庫（含本 App 5,327 句真實雙語例句）">
           <i class="fas fa-puzzle-piece"></i> 🧩 1000句型
         </button>
@@ -1783,6 +2042,9 @@
     <div style="font-size: 0.92rem; font-weight: 800; margin: 0.5rem 0 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
       <span id="bookshelf-count-header">📚 點擊選擇要練習的主題（共 19 部教材 · 內容已解密）</span>
       <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
+        <button type="button" id="btn-open-plan-shelf" onclick="openStudyPlan()" style="background: linear-gradient(135deg, #0284c7, #0d9488); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(2,132,199,0.32);" title="每日 30-60 分鐘雙核心打卡清單 ＋ 45 組場景反射訓練！">
+          <i class="fas fa-calendar-check"></i> 📅 今日學習計畫 (30-60分)
+        </button>
         <button type="button" id="btn-open-patterns-shelf" onclick="openCommonPatterns()" style="background: linear-gradient(135deg, #0d9488, #4f46e5); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(13,148,136,0.32);" title="瀏覽生活與職場常見 1,000 英文句型，每組附本 App 內多個真實跨書櫃例句與一鍵跳轉跟讀！">
           <i class="fas fa-puzzle-piece"></i> 🧩 常見 1000 句型 (5,327例句)
         </button>
@@ -1809,6 +2071,9 @@
   <div class="main-tabs" id="main-tabs-bar" style="display: none;">
     <div class="tab-pill active" id="tab-practice" onclick="switchTab('practice')">
       <i class="fas fa-book-open-reader"></i> 課文跟讀
+    </div>
+    <div class="tab-pill" id="tab-plan" onclick="switchTab('plan')">
+      <i class="fas fa-calendar-check" style="color: #0284c7;"></i> 學習計畫 <span class="badge-count" id="plan-today-badge">0/4</span>
     </div>
     <div class="tab-pill" id="tab-patterns" onclick="switchTab('patterns')">
       <i class="fas fa-puzzle-piece" style="color: #7c3aed;"></i> 常見 1000 句型 <span class="badge-count">1000</span>
@@ -2023,6 +2288,74 @@
   </div>
 
   
+  
+  <!-- VIEW 6: Interactive Study Plan & Scene Reflex Trainer -->
+  <div class="container" id="view-plan" style="display: none; grid-template-columns: minmax(0, 1fr); gap: 0.9rem;">
+    <div class="plan-hero">
+      <div class="pat-hero-top">
+        <div>
+          <h2>📅 Alva 專屬英語學習計畫（30–60 分鐘雙核心實戰）</h2>
+          <p>50% 職場會議簡報必備 ＋ 50% 日常作息與旅遊場景反射，每天打卡累積連續天數，練出「看到場景 → 腦中自動浮現英文」的母語直覺！</p>
+        </div>
+        <div class="pat-stats-row" style="margin-top:0;">
+          <span class="pat-stat-chip" id="plan-streak-chip">🔥 連續打卡 0 天</span>
+          <span class="pat-stat-chip" id="plan-reflex-chip">⚡ 場景反射 0 / 45</span>
+          <span class="pat-stat-chip" id="plan-pat-chip">🧩 句型掌握 0 / 1,000</span>
+        </div>
+      </div>
+
+      <div class="plan-countdown-grid" id="plan-countdown-grid"></div>
+      <div class="plan-week-strip" id="plan-week-strip"></div>
+    </div>
+
+    <!-- Card 1: Daily Dual-Core Interactive Checklist -->
+    <div class="card" style="padding: 1rem 1.05rem;">
+      <div class="plan-section-head">
+        <div>
+          <h3 style="margin:0; font-size:1.05rem; font-weight:800;">✅ 今日學習打卡清單 <span id="plan-today-progress-txt" style="font-size:0.84rem; color:#0284c7; margin-left:0.35rem;"></span></h3>
+          <div style="font-size:0.79rem; color:var(--text-muted); margin-top:0.18rem;">點選任務內的「🚀 開始練習」直接跳轉至對應書櫃或 1,000 句型分類，也可啟用內建倒數計時器！</div>
+        </div>
+        <div class="plan-mode-switch">
+          <button type="button" class="plan-mode-btn active" id="plan-mode-30" onclick="setStudyPlanMode(30)">⚡ 30分鐘精實版</button>
+          <button type="button" class="plan-mode-btn" id="plan-mode-60" onclick="setStudyPlanMode(60)">🔥 60分鐘深度版</button>
+        </div>
+      </div>
+
+      <div style="height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 0.7rem;">
+        <div id="plan-today-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #10b981); transition: width 0.25s;"></div>
+      </div>
+
+      <div class="pat-pills-wrap" id="plan-day-tabs"></div>
+      <div class="plan-task-list" id="plan-task-list"></div>
+    </div>
+
+    <!-- Card 2: Scene-to-English Brain Reflex Trainer (45 Scenarios) -->
+    <div class="card" style="padding: 1rem 1.05rem;">
+      <div class="plan-section-head" style="margin-bottom:0.45rem;">
+        <div>
+          <h3 style="margin:0; font-size:1.05rem; font-weight:800;">⚡ 場景反射訓練：看到場景 → 腦中直接浮現英文會話</h3>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.18rem;">訓練秘訣：① 看中文生活／職場情境 → ② <strong>先自己開口試說 5 秒</strong> → ③ 揭曉道地說法並跟讀 2 遍！</div>
+        </div>
+        <div style="display:flex; gap:0.38rem; flex-wrap:wrap;">
+          <button type="button" class="pat-pill" id="reflex-unmastered-btn" onclick="toggleReflexUnmasteredOnly()">⬜ 只練未內化</button>
+          <button type="button" class="pat-pill active" onclick="pickRandomReflexScene()">🎲 隨機抽下一景</button>
+        </div>
+      </div>
+
+      <div class="pat-pills-wrap" id="reflex-cat-pills"></div>
+      <div class="reflex-box" id="reflex-stage"></div>
+    </div>
+
+    <!-- Card 3: 16-Week 4-Phase Milestones -->
+    <div class="card" style="padding: 1rem 1.05rem;">
+      <div class="plan-section-head" style="margin-bottom:0.25rem;">
+        <h3 style="margin:0; font-size:1.02rem; font-weight:800;">📆 16 週四階段達標里程碑（點擊即可勾選紀錄）</h3>
+        <span style="font-size:0.78rem; color:var(--text-muted);">對齊 12/9 會議 → 1/1 北海道 → 3/24 澳洲一個月</span>
+      </div>
+      <div class="plan-milestone-grid" id="plan-milestones-grid"></div>
+    </div>
+  </div>
+
   <!-- VIEW 5: Common 1,000 Sentence Patterns -->
   <div class="container" id="view-patterns" style="display: none; grid-template-columns: minmax(0, 1fr);">
     <div class="pat-hero">
@@ -2513,6 +2846,8 @@ window.ALL_BOOKS_DATA = {};
       if (pdfV) pdfV.style.display = 'none';
       const patV = document.getElementById('view-patterns');
       if (patV) patV.style.display = 'none';
+      const planV = document.getElementById('view-plan');
+      if (planV) planV.style.display = 'none';
       document.getElementById('bottom-dock-bar').style.display = 'none';
       document.getElementById('btn-back-bookshelf').style.display = 'none';
       document.getElementById('btn-yt-link').style.display = 'none';
@@ -4108,11 +4443,14 @@ window.ALL_BOOKS_DATA = {};
       if (pdfView) pdfView.style.display = tab === 'pdf' ? 'grid' : 'none';
       const patView = document.getElementById('view-patterns');
       if (patView) patView.style.display = tab === 'patterns' ? 'grid' : 'none';
+      const planView = document.getElementById('view-plan');
+      if (planView) planView.style.display = tab === 'plan' ? 'grid' : 'none';
 
       if (tab === 'vocab') renderVocabView();
       if (tab === 'bookmarks') renderBookmarksView();
       if (tab === 'pdf') initAndRenderPdfReader();
       if (tab === 'patterns') initAndRenderPatternsView();
+      if (tab === 'plan') initAndRenderStudyPlan();
     };
 
     window.openPdfReader = function(targetBookId) {
@@ -7147,6 +7485,547 @@ window.ALL_BOOKS_DATA = {};
     function initAndRenderPatternsView() {
       loadPatMastered();
       renderPatternsView();
+    }
+
+    
+    // ====== Interactive Study Plan & 45-Scene Reflex Trainer ======
+    const STORAGE_KEY_PLAN_STATE = 'agy_study_plan_v1';
+    const PLAN_SCENES_DATA = [{"id": "sc01", "cat": "morning", "title": "剛起床拉開窗簾、整理床鋪", "scene": "早上鬧鐘響了，你關掉鬧鐘、拉開窗簾透氣，順手把棉被和枕頭整理好。", "hints": ["turn off the alarm", "open the curtains", "make the bed"], "lines": [{"en": "I turned off my alarm clock, opened the curtains to let some fresh air in, and made the bed right away.", "zh": "我關掉鬧鐘、拉開窗簾讓新鮮空氣進來，接著立刻把床鋪整理好。"}, {"en": "Making the bed first thing in the morning helps me start the day on the right foot.", "zh": "一早先把床鋪好，能幫我用好狀態開啟這一天。"}], "bookId": "home_english", "chKey": "home_rooms_04", "patCat": "home_life"}, {"id": "sc02", "cat": "morning", "title": "進浴室刷牙洗臉與保養", "scene": "走進浴室，擠牙膏刷牙、用溫水洗臉，照鏡子梳頭髮並擦乳液。", "hints": ["squeeze toothpaste", "rinse my face", "brush my hair"], "lines": [{"en": "I squeezed some toothpaste onto my toothbrush, brushed my teeth, and rinsed my face with warm water.", "zh": "我把牙膏擠在牙刷上刷牙，再用溫水把臉沖乾淨。"}, {"en": "Then I put on some moisturizer and ran a comb through my hair in front of the mirror.", "zh": "接著我擦了一點保濕乳液，對著鏡子用梳子整理頭髮。"}], "bookId": "home_english", "chKey": "home_rooms_05", "patCat": "home_life"}, {"id": "sc03", "cat": "morning", "title": "準備早餐、烤吐司與沖咖啡", "scene": "到廚房用電熱水壺燒開水、烤兩片吐司，再泡一杯香濃的熱美式咖啡。", "hints": ["boil some water", "pop two slices in the toaster", "brew a cup of coffee"], "lines": [{"en": "I boiled some water in the kettle and popped two slices of bread into the toaster.", "zh": "我用電熱水壺燒了開水，並把兩片麵包放進烤麵包機裡烤。"}, {"en": "I can't really wake up until I brew myself a fresh cup of coffee.", "zh": "我一定要先幫自己沖一杯新鮮熱咖啡，頭腦才會真正醒過來。"}], "bookId": "home_english", "chKey": "home_rooms_08", "patCat": "home_life"}, {"id": "sc04", "cat": "morning", "title": "挑衣服與整理包包準備出門", "scene": "打開衣櫥挑今天要穿的衣服，檢查鑰匙、手機、耳機、雨傘和識別證有沒有帶齊。", "hints": ["pick out an outfit", "make sure I have", "grab my umbrella"], "lines": [{"en": "Let me pick out something comfortable to wear from the wardrobe before I head out.", "zh": "出門前我先從衣櫥裡挑一套穿起來舒服的衣服。"}, {"en": "I always double-check my backpack to make sure I have my keys, headphones, and umbrella.", "zh": "我出門前一定會再三檢查後背包，確定鑰匙、耳機和雨傘都有帶。"}], "bookId": "home_english", "chKey": "home_bbc_04", "patCat": "home_life"}, {"id": "sc05", "cat": "morning", "title": "玄關穿鞋、鎖門出發", "scene": "走到玄關鞋架拿鞋子穿上，提醒自己關掉客廳燈和冷氣，然後鎖上大門。", "hints": ["put on my shoes", "turn off the air conditioner", "lock the front door"], "lines": [{"en": "I grabbed my sneakers from the shoe rack and turned off the air conditioner before leaving.", "zh": "我從鞋架拿了運動鞋穿上，並在出門前關掉冷氣。"}, {"en": "Don't forget to lock the front door on your way out!", "zh": "出門時別忘了鎖上大門！"}], "bookId": "home_english", "chKey": "home_v1_ch02", "patCat": "home_life"}, {"id": "sc06", "cat": "morning", "title": "通勤路上戴耳機聽英文 Podcast", "scene": "搭捷運或開車通勤時，戴上耳機打開英文 Podcast 或金曲，趁零碎時間暖耳。", "hints": ["on my way to work", "put on my headphones", "listen to a podcast"], "lines": [{"en": "On my way to work, I usually put on my headphones and listen to an English podcast.", "zh": "上班通勤的路上，我通常會戴上耳機聽英文 Podcast。"}, {"en": "It's an easy way to turn my daily commute into a relaxing English routine.", "zh": "這是一個把每天通勤變成輕鬆英文習慣的好方法。"}], "bookId": "fluency_brain", "chKey": "", "patCat": "action_goal"}, {"id": "sc07", "cat": "morning", "title": "早起幫自己做正向心理打氣", "scene": "今天行程很滿有點緊張，你在心裡告訴自己「保持平靜、專注在能控制的事」。", "hints": ["grateful heart", "focus on what I can control", "brand new start"], "lines": [{"en": "Every day is a brand new start, and I'm going to focus on what is in my control.", "zh": "每一天都是嶄新的開始，我會專注在自己能掌控的事情上。"}, {"en": "Take a deep breath—I've got this, and I'm going to handle today one step at a time.", "zh": "深呼吸——我做得到，今天我就一步一步穩穩處理。"}], "bookId": "music_series", "chKey": "music_ep06_v1", "patCat": "emotion_rel"}, {"id": "sc08", "cat": "morning", "title": "進辦公室跟同事自然寒暄", "scene": "早上進公司遇到同事，親切打招呼問候昨晚或週末過得如何。", "hints": ["How's it going?", "Did you have a good weekend?", "grab a coffee"], "lines": [{"en": "Morning! How's it going? Did you have a good weekend?", "zh": "早安！最近過得怎麼樣？週末過得愉快嗎？"}, {"en": "I'm just about to grab a quick coffee before our ten o'clock meeting.", "zh": "我正準備在十點開會前先去買杯咖啡。"}], "bookId": "office_english", "chKey": "", "patCat": "daily_chat"}, {"id": "sc09", "cat": "morning", "title": "規劃今天的待辦事項與優先順序", "scene": "坐到書桌前打開筆電和行事曆，先列出今天最重要的三件優先工作。", "hints": ["check my calendar", "top priorities", "get started on"], "lines": [{"en": "First, let me check my calendar and list my top three priorities for the day.", "zh": "首先，讓我先看一下行事曆，列出今天最優先的三件事。"}, {"en": "Once I clear my inbox, I'll get started on the presentation slides.", "zh": "等我清完信箱，我就會開始著手整理簡報投影片。"}], "bookId": "home_english", "chKey": "home_rooms_07", "patCat": "work_meeting"}, {"id": "sc10", "cat": "work", "title": "1-on-1 會議俐落開場與議題切換", "scene": "跟主管一對一開會，先從第一個核心議題開始講起，講完再流暢切換到下一項。", "hints": ["Let me start with", "Just a quick update on", "Moving on to"], "lines": [{"en": "Let me start with a quick update on our current project status.", "zh": "讓我先從目前專案進度的簡短更新開始說起。"}, {"en": "Moving on to the next item on the agenda, I'd like to discuss our goals for next quarter.", "zh": "接下來進入議程的下一個項目，我想討論下一季的目標。"}], "bookId": "meeting_1117", "chKey": "m1209_ch1_perf_bonus", "patCat": "work_meeting"}, {"id": "sc11", "cat": "work", "title": "匯報團隊 KPI 與數據表現", "scene": "在會議上簡報目前某項指標維持在 96% 左右，並承諾會持續密切追蹤。", "hints": ["In terms of", "maintaining it at around", "monitor ... closely"], "lines": [{"en": "In terms of on-time performance, we're currently maintaining it at around 96%.", "zh": "就準時表現而言，我們目前維持在 96% 左右。"}, {"en": "We'll continue to monitor all open items closely to maintain this level of performance.", "zh": "我們會持續密切監控所有未結項目，努力維持這個水準。"}], "bookId": "meeting_1117", "chKey": "m1209_ch4_ots", "patCat": "data_compare"}, {"id": "sc12", "cat": "work", "title": "向上請益年度目標與優先順序", "scene": "你想詢問主管對下一年度核心目標的看法，並表示等他定案後會向下展開給團隊。", "hints": ["any thoughts on", "specific priorities", "cascade them down"], "lines": [{"en": "Do you have any thoughts on what our key objectives should be for next year?", "zh": "關於明年度我們的核心目標應該放在哪些面向，你有什麼想法嗎？"}, {"en": "Once you finalize your objectives, I can cascade them down to my team accordingly.", "zh": "一旦你敲定你的目標，我就可以據此向下展開傳達給我的團隊。"}], "bookId": "meeting_1117", "chKey": "m1209_ch3_fy27_obj", "patCat": "work_meeting"}, {"id": "sc13", "cat": "work", "title": "禮貌確認分工權責與資訊落差", "scene": "你不確定某位跨區同仁的考核由誰負責，想委婉確認並客觀說明你目前看到的資訊。", "hints": ["Regarding", "Based on what I can see", "it seems that"], "lines": [{"en": "Regarding the review discussion, the regional team will handle that directly, right?", "zh": "關於績效評估面談的部分，會由區域團隊那邊直接處理，對嗎？"}, {"en": "Based on what I can see right now, it seems that we might need a bit more clarification.", "zh": "根據我目前看到的資訊，我們似乎還需要再多一點釐清。"}], "bookId": "meeting_1117", "chKey": "m1209_ch1_perf_bonus", "patCat": "work_comm"}, {"id": "sc14", "cat": "work", "title": "提前知會休假與遠距工作安排", "scene": "你想先提前跟主管打招呼說明接下來的休假計畫，並詢問是否需要發信正式核准。", "hints": ["give you a heads-up", "take two weeks off", "get your approval"], "lines": [{"en": "I'd also like to give you a heads-up about my upcoming vacation plans.", "zh": "另外我也想先提前知會你一下我接下來的休假計畫。"}, {"en": "My plan is to take two weeks off and work remotely for the other two weeks. Should I send an email to get your approval?", "zh": "我的計畫是休假兩週，另外兩週遠距辦公。我需要寫一封信請你正式核准嗎？"}], "bookId": "meeting_1117", "chKey": "m1209_ch7_japan_vac", "patCat": "work_comm"}, {"id": "sc15", "cat": "work", "title": "讓主管放心的交接承諾與收尾確認", "scene": "提出休假或出差方案後，主動保證工作會提前安排好，並禮貌詢問主管是否安心。", "hints": ["taken care of in advance", "won't be affected", "comfortable with this arrangement"], "lines": [{"en": "Of course, I'll make sure all the work arrangements are taken care of in advance so our daily operations won't be affected.", "zh": "當然，我會確保所有工作交接都提前妥善處理好，不會影響日常營運。"}, {"en": "Would you be comfortable with this arrangement?", "zh": "請問你對這樣的安排覺得安心嗎？"}], "bookId": "meeting_1117", "chKey": "m1209_ch8_aus_plan", "patCat": "work_comm"}, {"id": "sc16", "cat": "work", "title": "簡報中強調自動化改善成效", "scene": "在專案簡報中說明這項工具如何減少人工錯誤、省下大量時間並提升效率。", "hints": ["reduce manual errors", "save a lot of time", "improve efficiency"], "lines": [{"en": "By automating this workflow, we can significantly reduce manual errors and save hours every week.", "zh": "透過自動化這個工作流程，我們能大幅減少人為錯誤，每週省下數小時。"}, {"en": "As a result, the team can focus on higher-value tasks instead of repetitive data entry.", "zh": "因此，團隊就能把心力放在更高價值的任務上，而不是重複輸入資料。"}], "bookId": "cpr_report", "chKey": "", "patCat": "work_meeting"}, {"id": "sc17", "cat": "work", "title": "聽不清楚或需要對方再確認細節", "scene": "跨國視訊會議中，你想禮貌確認自己是否正確理解對方的意思。", "hints": ["Just to make sure", "make sure we're on the same page", "Could you clarify"], "lines": [{"en": "Just to make sure we're on the same page, are we aiming to wrap this up by Friday?", "zh": "為了確保我們共識一致，我們的目標是在週五前完成這件事嗎？"}, {"en": "Could you clarify the timeline for the second phase so I can align with my team?", "zh": "可以請你說明一下第二階段的時程嗎？這樣我比較好跟團隊對齊。"}], "bookId": "office_english", "chKey": "", "patCat": "question_ask"}, {"id": "sc18", "cat": "work", "title": "會議結尾總結行動項目（Action Items）", "scene": "開完會前，你主動快速整理下一步分工，並說會把會議紀錄寄給大家。", "hints": ["To wrap up", "next steps", "follow up with an email"], "lines": [{"en": "To wrap up, let me quickly recap our key action items and next steps.", "zh": "最後做個總結，讓我快速重申一下我們的核心行動項目與下一步。"}, {"en": "I'll follow up with a short summary email right after this meeting.", "zh": "會後我會立刻補寄一封簡短的會議摘要信給大家。"}], "bookId": "office_english", "chKey": "", "patCat": "work_meeting"}, {"id": "sc19", "cat": "work", "title": "提議跨部門或實體團隊交流", "scene": "你想跟主管提案辦一場跨團隊凝聚活動，或定期面對面討論來增進默契。", "hints": ["good opportunity for", "in-person discussions", "Would that be okay"], "lines": [{"en": "It'll be a great opportunity for the two teams to spend some time together and build stronger rapport.", "zh": "這會是個很棒的機會，讓兩個團隊一起相處交流並建立更好的默契。"}, {"en": "I think it would be helpful to have regular in-person discussions. Would that be okay with you?", "zh": "我覺得定期進行實體面對面討論會很有幫助，你覺得這樣可以嗎？"}], "bookId": "meeting_1117", "chKey": "m1209_ch6_tainan_visit", "patCat": "work_comm"}, {"id": "sc20", "cat": "home", "title": "下班回家準備煮晚餐、開抽油煙機", "scene": "回到家開始備料做飯，拿出砧板切菜、提醒開抽油煙機，再把青菜放進平底鍋炒。", "hints": ["chopping board", "turn on the range hood", "frying pan"], "lines": [{"en": "Let me grab the chopping board to cut up the vegetables, and don't forget to turn on the range hood!", "zh": "我先拿砧板來切菜，別忘了把抽油煙機打開！"}, {"en": "I'll heat a little olive oil in the frying pan and stir-fry the garlic first.", "zh": "我先在平底鍋裡熱一點橄欖油，把蒜頭爆香。"}], "bookId": "home_english", "chKey": "home_rooms_08", "patCat": "home_life"}, {"id": "sc21", "cat": "home", "title": "晚餐後收拾餐桌與放洗碗機", "scene": "吃飽飯把剩菜放冰箱保存，把碗盤沖一下放進洗碗機，再把廚房流理台擦乾淨。", "hints": ["put away the leftovers", "load the dishwasher", "wipe down the counter"], "lines": [{"en": "Could you help me put away the leftovers in the fridge while I load the dishwasher?", "zh": "我把碗盤放進洗碗機的時候，可以幫我把剩菜收進冰箱嗎？"}, {"en": "I'll wipe down the kitchen counter and leave the pans on the dish rack to dry.", "zh": "我再把廚房流理台擦乾淨，把鍋子放在瀝水架上晾乾。"}], "bookId": "home_english", "chKey": "home_v1_ch01", "patCat": "home_life"}, {"id": "sc22", "cat": "home", "title": "洗衣服、曬衣服與燙襯衫", "scene": "週末把洗衣籃裡的髒衣服倒進洗衣機，再拿出燙衣板和熨斗把上班要穿的襯衫燙平。", "hints": ["laundry basket", "do the laundry", "ironing board"], "lines": [{"en": "The laundry basket is completely full, so I need to do a load of laundry tonight.", "zh": "洗衣籃已經全滿了，所以我今晚得洗一桶衣服。"}, {"en": "I'll set up the ironing board later and iron my shirt for tomorrow's meeting.", "zh": "等一下我再架起燙衣板，把明天開會要穿的襯衫燙平整。"}], "bookId": "home_english", "chKey": "home_rooms_06", "patCat": "home_life"}, {"id": "sc23", "cat": "home", "title": "週末打掃家裡：吸地、拖地與倒垃圾", "scene": "週末大掃除，用吸塵器吸客廳地毯、用掃把簸箕掃碎屑、拖地板，順便把垃圾拿去倒。", "hints": ["vacuum the carpet", "mop the floor", "take out the trash"], "lines": [{"en": "I'm going to vacuum the living room carpet and mop the hardwood floors this afternoon.", "zh": "我今天下午打算把客廳地毯吸一吸，再把木地板拖乾淨。"}, {"en": "Also, the trash bin is overflowing—let's take out the trash before dinner.", "zh": "還有垃圾桶快滿出來了——我們晚餐前先把垃圾拿去倒吧。"}], "bookId": "home_english", "chKey": "home_rooms_06", "patCat": "home_life"}, {"id": "sc24", "cat": "home", "title": "在客廳放鬆追劇、找遙控器", "scene": "忙碌一天後窩在沙發上，拿著抱枕蓋條小毯子，問家人電視遙控器放哪裡了。", "hints": ["relax on the sofa", "remote control", "turn up the volume"], "lines": [{"en": "It feels so good to finally sit back on the sofa with a soft cushion and unwind.", "zh": "終於可以靠在沙發上抱著軟抱枕好好放鬆，感覺真棒。"}, {"en": "Have you seen the remote control? I think it might be on the coffee table.", "zh": "你有看到電視遙控器嗎？我想它可能在茶几上。"}], "bookId": "home_english", "chKey": "home_rooms_03", "patCat": "home_life"}, {"id": "sc25", "cat": "home", "title": "發現家裡日用品快用完了要補貨", "scene": "洗澡時發現洗髮精、衛生紙和洗碗精快沒了，記下來明天去超市採買。", "hints": ["running out of", "toilet paper", "pick up some"], "lines": [{"en": "We're almost out of shampoo and toilet paper—let me add them to our shopping list.", "zh": "我們的洗髮精和衛生紙快用完了——我先把這些加進購物清單。"}, {"en": "I'll stop by the supermarket tomorrow evening to pick up a few household essentials.", "zh": "我明天傍晚下班會順路去超市補買一些居家日用品。"}], "bookId": "home_english", "chKey": "home_v1_ch03", "patCat": "home_life"}, {"id": "sc26", "cat": "home", "title": "洗熱水澡與吹乾頭髮", "scene": "晚上洗個舒服的熱水澡，踩在吸水腳踏墊上擦乾身體，再用吹風機把頭髮吹乾。", "hints": ["take a hot shower", "bath mat", "blow-dry my hair"], "lines": [{"en": "I'm going to take a quick hot shower to wash away all the stress from work.", "zh": "我去沖個舒服的熱水澡，把一整天工作的壓力洗掉。"}, {"en": "Step onto the bath mat so you don't slip, and pass me the hair dryer when you're done.", "zh": "記得踩在防滑腳踏墊上才不會滑倒，你用完吹風機再遞給我。"}], "bookId": "home_english", "chKey": "home_rooms_05", "patCat": "home_life"}, {"id": "sc27", "cat": "home", "title": "整理房間與收納換季衣物", "scene": "把洗好摺好的毛衣收進五斗櫃抽屜，大衣用衣架掛進衣櫥裡。", "hints": ["fold my clothes", "chest of drawers", "hang up on hangers"], "lines": [{"en": "I folded all my clean sweaters and put them neatly into the chest of drawers.", "zh": "我把洗乾淨的毛衣都摺好，整齊地收進五斗櫃的抽屜裡。"}, {"en": "I prefer to hang my jackets and shirts up on hangers in the closet so they don't get wrinkled.", "zh": "我習慣把外套和襯衫用衣架掛進衣櫥裡，這樣才不會變皺。"}], "bookId": "home_english", "chKey": "home_v1_ch04", "patCat": "home_life"}, {"id": "sc28", "cat": "home", "title": "跟朋友介紹自己家裡的格局", "scene": "朋友第一次來你家作客，你熱情帶他們參觀客廳、廚房、書房和陽台。", "hints": ["Come on in", "living room", "make yourself at home"], "lines": [{"en": "Come on in and make yourself at home! Let me show you around.", "zh": "快進來，別拘束當自己家！我帶你參觀一下。"}, {"en": "This is our living room, and right down the hallway are the study and the balcony.", "zh": "這邊是我們的客廳，順著走廊過去就是書房和陽台。"}], "bookId": "home_english", "chKey": "home_bbc_01", "patCat": "daily_chat"}, {"id": "sc29", "cat": "home", "title": "睡前關燈、設鬧鐘與感恩回顧", "scene": "躺上床拉起被子、關掉床頭燈，設定明早鬧鐘，心裡默念今天一件值得感謝的事。", "hints": ["turn off the bedside lamp", "set my alarm", "grateful for"], "lines": [{"en": "I've set my alarm for seven a.m. and I'm ready to turn off the bedside lamp.", "zh": "我已經把鬧鐘設在早上七點了，準備關掉床頭燈睡覺。"}, {"en": "Before I fall asleep, I'm grateful for everything I accomplished today. Good night!", "zh": "睡前我想感謝今天完成的一切。晚安！"}], "bookId": "music_series", "chKey": "music_ep02_v1", "patCat": "emotion_rel"}, {"id": "sc30", "cat": "travel", "title": "出發前打包行李箱與確認護照", "scene": "明天一早要搭飛機去日本或澳洲，正在打包行李箱並確認護照、信用卡和行動電源。", "hints": ["pack my suitcase", "double-check my passport", "carry-on bag"], "lines": [{"en": "Have you finished packing your suitcase for our early flight tomorrow morning?", "zh": "明天一早的班機，你的行李箱都打包好了嗎？"}, {"en": "Make sure your passport, credit card, and power bank are in your carry-on backpack.", "zh": "記得確認護照、信用卡和行動電源都放在隨身後背包裡。"}], "bookId": "home_english", "chKey": "home_bbc_04", "patCat": "travel_plan"}, {"id": "sc31", "cat": "travel", "title": "聽懂機場登機廣播與前往登機門", "scene": "在候機室聽到廣播說你的班機即將開始登機，提醒旅伴拿出登機證前往登機門。", "hints": ["proceed to Gate", "boarding pass", "now boarding"], "lines": [{"en": "Hey, they just announced that our flight is now boarding at Gate 27!", "zh": "嘿，剛才廣播說我們的班機現在正在 27 號登機門登機了！"}, {"en": "Let's grab our bags and have our boarding passes and passports ready.", "zh": "我們快拿好行李，把登機證和護照先準備在手上。"}], "bookId": "travel_series", "chKey": "", "patCat": "travel_plan"}, {"id": "sc32", "cat": "travel", "title": "遇到航班延誤或更改登機門", "scene": "突然廣播因為天候或飛機維修班機延誤 1 小時、登機門也換了，跟同伴說明狀況。", "hints": ["delayed due to", "gate change", "keep an eye on the screen"], "lines": [{"en": "Our flight has been delayed by an hour due to bad weather, and there's also been a gate change.", "zh": "因為天候不佳，我們的班機延誤了一小時，而且登機門也換了。"}, {"en": "Let's head over to the new gate and keep an eye on the departure screen for updates.", "zh": "我們先走到新的登機門，並隨時留意螢幕上的起飛動態更新。"}], "bookId": "travel_series", "chKey": "", "patCat": "travel_plan"}, {"id": "sc33", "cat": "travel", "title": "飯店辦理入住與詢問 Wi-Fi／早餐", "scene": "抵達北海道或澳洲的飯店櫃檯辦理入住，確認含不含早餐以及房間 Wi-Fi 密碼。", "hints": ["check in", "reservation under", "included in our stay"], "lines": [{"en": "Hi, I'd like to check in. I have a reservation under my name for three nights.", "zh": "你好，我想辦理入住。我有以我的名字預訂三晚的房間。"}, {"en": "Could you let me know what time breakfast is served and what the Wi-Fi password is?", "zh": "可以請問早餐供應時間是幾點，以及 Wi-Fi 密碼是什麼嗎？"}], "bookId": "travel_series", "chKey": "", "patCat": "travel_plan"}, {"id": "sc34", "cat": "travel", "title": "在咖啡廳或餐廳點餐與結帳", "scene": "在國外咖啡廳點一杯拿鐵配一份三明治，並詢問能不能刷信用卡。", "hints": ["Could I get", "for here or to go", "pay by credit card"], "lines": [{"en": "Hi there! Could I get a hot latte with oat milk and a ham sandwich, please?", "zh": "你好！請問可以給我一杯熱燕麥奶拿鐵和一份火腿三明治嗎？"}, {"en": "That'll be for here. Do you take credit cards?", "zh": "我要內用。請問這裡可以刷信用卡嗎？"}], "bookId": "home_english", "chKey": "home_bbc_04", "patCat": "daily_chat"}, {"id": "sc35", "cat": "travel", "title": "詢問路線與交通方式", "scene": "出國自由行想問路人或站務員，怎麼搭車去市中心或某個景點、大概要多久。", "hints": ["Excuse me", "how to get to", "How long does it take"], "lines": [{"en": "Excuse me, could you tell me the easiest way to get to the city center from here?", "zh": "不好意思，請問從這裡去市中心最方便的方法是什麼？"}, {"en": "How long does it take by train, and which platform should I go to?", "zh": "搭火車大概要花多久時間？我應該去哪一個月台？"}], "bookId": "travel_series", "chKey": "", "patCat": "question_ask"}, {"id": "sc36", "cat": "travel", "title": "國外購物詢問尺寸與退稅", "scene": "在店裡試穿一件外套很喜歡，想問店員有沒有大一號或別的顏色，以及是否提供退稅。", "hints": ["try this on", "in a larger size", "tax-free"], "lines": [{"en": "I really love this jacket—do you happen to have it in a slightly larger size?", "zh": "我好喜歡這件外套——請問剛好有稍微大一點的尺寸嗎？"}, {"en": "Also, do you offer tax-free shopping for international visitors?", "zh": "另外，請問這裡有提供外國旅客免稅／退稅服務嗎？"}], "bookId": "home_english", "chKey": "", "patCat": "question_ask"}, {"id": "sc37", "cat": "travel", "title": "請人幫忙拍旅遊紀念照", "scene": "在北海道雪景或澳洲海邊，想禮貌請旁邊的旅客幫你們拍張合照。", "hints": ["Would you mind", "taking a quick photo", "press this button"], "lines": [{"en": "Excuse me, would you mind taking a quick photo of us with the view in the background?", "zh": "不好意思，方便請你幫我們和後面的風景拍張合照嗎？"}, {"en": "Just tap this button here—thank you so much, that looks amazing!", "zh": "只要按這裡就可以了——非常謝謝你，拍得超棒的！"}], "bookId": "travel_series", "chKey": "", "patCat": "daily_chat"}, {"id": "sc38", "cat": "aus_mind", "title": "海外遠距辦公測試網路與熱點", "scene": "在澳洲遠距開線上會議，確認公司手機熱點訊號穩定，並跟大家確認聲音畫面清楚。", "hints": ["mobile hotspot", "hear me clearly", "time difference"], "lines": [{"en": "Hi everyone! Can you hear me clearly? I'm connecting via my mobile hotspot today.", "zh": "大家好！聽得清楚我的聲音嗎？我今天是用行動熱點連線。"}, {"en": "Thanks for being flexible with the time difference—let's dive right into our agenda.", "zh": "謝謝大家配合時差彈性調整——我們直接進入今天的議程吧。"}], "bookId": "meeting_1117", "chKey": "m1209_ch8_aus_plan", "patCat": "work_meeting"}, {"id": "sc39", "cat": "aus_mind", "title": "跟澳洲當地人聊生活與氣候話題", "scene": "在澳洲停留一個月，跟咖啡師或新認識的鄰居自然聊起當地的天氣、生活步調與美食。", "hints": ["staying here for about a month", "laid-back vibe", "any local recommendations"], "lines": [{"en": "I'm staying in Australia for about a month, and I already love the laid-back vibe here.", "zh": "我會在澳洲待大約一個月，我已經愛上這裡悠閒自在的氛圍了。"}, {"en": "Do you have any local recommendations for great coffee or weekend markets nearby?", "zh": "附近有沒有什麼在地人推薦的好喝咖啡店或週末市集？"}], "bookId": "bbc_australia", "chKey": "", "patCat": "daily_chat"}, {"id": "sc40", "cat": "aus_mind", "title": "面對難搞或控制欲強的人：啟動 Let Them", "scene": "遇到親友或同事情緒化或愛碎念時，提醒自己「隨他們去，但我守住自己的平靜」。", "hints": ["Let them", "can't control", "protect my peace"], "lines": [{"en": "I can't control how other people react—so I'm going to let them feel whatever they need to feel.", "zh": "我無法控制別人的反應——所以我選擇隨他們去感受自己的情緒。"}, {"en": "My job is to protect my own peace and decide how I want to show up.", "zh": "我的責任是守護好自己的內心平靜，並決定我自己要怎麼應對。"}], "bookId": "let_them_theory", "chKey": "ltt_ch03", "patCat": "emotion_rel"}, {"id": "sc41", "cat": "aus_mind", "title": "溫和而堅定地設立界線（Set Boundaries）", "scene": "有人不斷提出超出你負荷的要求，你要禮貌但堅定地說不，不委屈自己。", "hints": ["happy to help with", "won't be able to", "set a clear boundary"], "lines": [{"en": "I'm happy to help with this part, but I won't be able to take on anything extra this week.", "zh": "這部分我很樂意幫忙，但這週我沒辦法再多接其他額外事項了。"}, {"en": "Setting a clear boundary actually helps our relationship stay healthy in the long run.", "zh": "設下清楚的界線，長遠來看反而能讓彼此的關係更健康。"}], "bookId": "let_them_theory", "chKey": "ltt_ch06", "patCat": "emotion_rel"}, {"id": "sc42", "cat": "aus_mind", "title": "不再期待別人讀心：清楚說出自己的需求", "scene": "不要生悶氣覺得對方「應該要知道」，直接用平和的語氣說出你希望對方怎麼做。", "hints": ["Instead of expecting", "it would mean a lot if", "communicate clearly"], "lines": [{"en": "Instead of expecting people to read my mind, I'd rather communicate what I need clearly.", "zh": "與其期待別人會讀心術，我寧願把我的需求清楚說出來。"}, {"en": "It would really help me out if we could divide the chores before the weekend.", "zh": "如果我們能在週末前先分好家務，真的會幫我很大的忙。"}], "bookId": "let_them_theory", "chKey": "ltt_ch07", "patCat": "emotion_rel"}, {"id": "sc43", "cat": "aus_mind", "title": "表達支持但不替對方扛責任（Me / We / Them）", "scene": "想關心親近的人，但知道對方要自己準備好才會改變，表達支持同時不干涉控制。", "hints": ["here to support you", "when you're ready", "your own pace"], "lines": [{"en": "I care about you and I'm always here to support you whenever you're ready to talk.", "zh": "我很關心你，只要你準備好想聊聊，我隨時都在這裡支持你。"}, {"en": "I trust you to figure out your next step at your own pace.", "zh": "我相信你會照自己的步調，找出你的下一步。"}], "bookId": "let_them_theory", "chKey": "ltt_ch04", "patCat": "emotion_rel"}, {"id": "sc44", "cat": "aus_mind", "title": "不再害怕別人的眼光與評價", "scene": "想做一件讓自己開心或成長的事，但擔心別人怎麼看，用 Let Them 幫自己找回勇氣。", "hints": ["other people's opinions", "don't control me", "proud and confident"], "lines": [{"en": "Let them judge, let them misunderstand—other people's opinions don't control my life.", "zh": "隨他們評論、隨他們誤解——別人的看法無法主宰我的人生。"}, {"en": "I want to show up as the proud, confident version of myself every single day.", "zh": "我希望每一天都能活出那個為自己驕傲、充滿自信的自己。"}], "bookId": "let_them_theory", "chKey": "ltt_ch05", "patCat": "emotion_rel"}, {"id": "sc45", "cat": "aus_mind", "title": "聊國際新聞與澳洲社會觀點", "scene": "跟國外同事或朋友聊到生活成本、遠距工作趨勢或 AI 科技變化時發表自己的觀點。", "hints": ["On the one hand", "From my perspective", "at the end of the day"], "lines": [{"en": "From my perspective, flexible remote work has completely changed how people think about work-life balance.", "zh": "以我的觀點來看，彈性的遠距辦公已經徹底改變了人們對工作與生活平衡的想法。"}, {"en": "On the one hand it brings new challenges, but at the end of the day it opens up so many possibilities.", "zh": "一方面它帶來新挑戰，但說到底，它也開啟了許多全新的可能性。"}], "bookId": "bbc_australia", "chKey": "", "patCat": "opinion"}];
+
+    const REFLEX_CATS = [
+      { id: 'all', label: '🌟 全部 45 場景' },
+      { id: 'morning', label: '🌅 早晨起床與出門 (9)' },
+      { id: 'work', label: '💼 職場會議與簡報 (10)' },
+      { id: 'home', label: '🏠 回家做菜與睡前 (10)' },
+      { id: 'travel', label: '✈️ 機場與出國旅遊 (8)' },
+      { id: 'aus_mind', label: '🦘 澳洲生活與界線 (8)' }
+    ];
+
+    const PLAN_MILESTONES = [
+      { id: 'ms0', phase: '🔥 階段 0 (12/8–12/9)', title: '12/9 1-on-1 會議衝刺完成', desc: '8 大議程 32 句跟讀＋脫稿模擬，開場／數據／遠距協商流暢表達。' },
+      { id: 'ms1', phase: '✈️ 階段 1 (12/10–12/31)', title: '北海道出國暖身達標', desc: '7 大機場廣播 42 句盲聽 100% 過關 ＋ 掌握 250 組常見句型 ＋ 20 組日常場景反射。' },
+      { id: 'ms2', phase: '🏠 階段 2 (1/1–2/28)', title: '居家作息 × 職場英語雙軌升級', desc: '居家英語 8 大空間一字一例句全通關 ＋ BBC Office English 完食 ＋ 累計 750 組句型。' },
+      { id: 'ms3', phase: '🦘 階段 3 (3/1–3/24+)', title: '澳洲一個月旅遊與遠距實戰', desc: 'BBC 澳洲議題完食 ＋ 45 組場景反射全內化 ＋ 常見 1,000 句型全數破關！' }
+    ];
+
+    // Weekly 50% Workplace + 50% Daily Routine / Travel Plan (plus Sprint day)
+    const PLAN_WEEK_DAYS = [
+      { key: 'sprint', label: '🔥 12/9 會議衝刺' },
+      { key: '1', label: '週一' },
+      { key: '2', label: '週二' },
+      { key: '3', label: '週三' },
+      { key: '4', label: '週四' },
+      { key: '5', label: '週五' },
+      { key: '6', label: '週六' },
+      { key: '0', label: '週日' }
+    ];
+
+    const PLAN_SCHEDULES = {
+      'sprint': [
+        { id: 'sp1', type: 'work', tag: '💼 會議跟讀', title: '12/9 1-on-1 議程 1–8 全句跟讀', m30: 12, m60: 20, d30: '開啟常駐麥克風順讀 12/9 全部 32 句，抓穩重音與轉場語調。', d60: '12/9 全 32 句雙語精讀 1 遍 ＋ 遮中練讀 1 遍，每句達 85% 以上綠燈。', action: { kind: 'book', bookId: 'meeting_1117', chKey: 'm1209_ch1_perf_bonus', label: '🚀 開啟 12/9 會議書櫃' } },
+        { id: 'sp2', type: 'work', tag: '🧠 脫稿演練', title: '背句教練：重點議程脫稿輸出', m30: 8, m60: 18, d30: '用背句教練遮英看中，把目標設定與旅遊遠距重點句順暢說出。', d60: '8 大議程全套脫稿模擬演講 2 輪，練到完全不用看稿！', action: { kind: 'href', url: 'sentence_memory_coach.html', label: '🧠 開啟脫稿背句教練' } },
+        { id: 'sp3', type: 'reflex', tag: '⚡ 職場反射', title: '職場會議場景反射訓練', m30: 5, m60: 12, d30: '刷下方 3 組「💼 職場會議與簡報」場景卡，先開口說 5 秒再核對。', d60: '刷完下方全部 10 組職場會議場景卡，強化即時應對反應。', action: { kind: 'reflex', cat: 'work', label: '⚡ 跳至職場場景反射' } },
+        { id: 'sp4', type: 'pattern', tag: '👄 發音＋句型', title: '會議關鍵詞發音 & 轉場句型', m30: 5, m60: 10, d30: '在發音教練複習 cascade / finalize / remotely / comfortable。', d60: '發音教練練 10 字 ＋ 瀏覽常見 1000 句型「💼 會議簡報」前 10 組。', action: { kind: 'href', url: 'pronunciation_coach.html', label: '👄 開啟發音嘴型教練' } }
+      ],
+      '1': [
+        { id: 'd1_1', type: 'reflex', tag: '⚡ 作息反射 (25%)', title: '早晨起床與出門場景反射', m30: 7, m60: 15, d30: '刷 3 組「🌅 早晨起床與出門」場景卡，練出起床到出門的英文直覺。', d60: '刷 5 組早晨場景卡 ＋ 跟唱 EP 06《I Choose Happiness》1 段開嗓。', action: { kind: 'reflex', cat: 'morning', label: '⚡ 練早晨作息場景' } },
+        { id: 'd1_2', type: 'work', tag: '💼 職場 50%', title: '工作會議書櫃實戰演練', m30: 10, m60: 20, d30: '精練 Meetings with Kevin 10 句（常駐麥克風跟讀）。', d60: '精練 20 句並用背句教練把 5 句最常用匯報句練到脫稿。', action: { kind: 'book', bookId: 'meeting_1117', chKey: '', label: '🚀 開啟工作會議書櫃' } },
+        { id: 'd1_3', type: 'life', tag: '🏠 生活 50%', title: '居家英語：臥室與浴室作息', m30: 8, m60: 15, d30: '跟讀空間分區「臥室／浴室一字一例句」10 句（邊看邊想像家中畫面）。', d60: '跟讀 20 句 ＋ 在發音教練練 8 張居家單字發音卡。', action: { kind: 'book', bookId: 'home_english', chKey: 'home_rooms_04', label: '🚀 開啟居家空間例句' } },
+        { id: 'd1_4', type: 'pattern', tag: '🧩 1000 句型', title: '職場會議簡報核心句型', m30: 5, m60: 10, d30: '掌握「💼 會議簡報」5 組句型，挑 1 句點「去這句跟讀」。', d60: '掌握 10 組句型，並自己口頭套換 2 個今天工作相關的句子。', action: { kind: 'pattern', cat: 'work_meeting', label: '🧩 進「會議簡報」句型' } }
+      ],
+      '2': [
+        { id: 'd2_1', type: 'reflex', tag: '⚡ 旅遊反射 (25%)', title: '機場與出國情境反射', m30: 7, m60: 15, d30: '刷 3 組「✈️ 機場與出國旅遊」場景卡，先想中文情境再開口說英文。', d60: '刷 5 組旅遊場景卡 ＋ 複習昨日未內化的 2 組生活場景。', action: { kind: 'reflex', cat: 'travel', label: '⚡ 練機場旅遊場景' } },
+        { id: 'd2_2', type: 'work', tag: '💼 職場 50%', title: 'CPR 自動化簡報數據表達', m30: 10, m60: 20, d30: '跟讀 CPR 自動化簡報 10 句，練習數字、百分比與改善成效說法。', d60: '跟讀 20 句（盲聽 1 遍 → 遮中練讀 1 遍），累積簡報專業語感。', action: { kind: 'book', bookId: 'cpr_report', chKey: '', label: '🚀 開啟 CPR 簡報書櫃' } },
+        { id: 'd2_3', type: 'life', tag: '✈️ 旅遊 50%', title: '7 大機場廣播全攻略盲聽', m30: 8, m60: 15, d30: '練習 1–2 個機場廣播情境（先盲聽抓登機門／延誤資訊，再跟讀）。', d60: '練習 3 個機場情境（含完整廣播實戰）＋ 發音教練練旅遊字卡。', action: { kind: 'book', bookId: 'travel_series', chKey: '', label: '🚀 開啟旅遊機場廣播' } },
+        { id: 'd2_4', type: 'pattern', tag: '🧩 1000 句型', title: '數據比較 × 旅遊出差句型', m30: 5, m60: 10, d30: '掌握「✈️ 旅遊出差」5 組句型並朗讀高亮實戰例句。', d60: '掌握「✈️ 旅遊出差」5 組 ＋「📊 數據比較」5 組句型。', action: { kind: 'pattern', cat: 'travel_plan', label: '🧩 進「旅遊出差」句型' } }
+      ],
+      '3': [
+        { id: 'd3_1', type: 'reflex', tag: '⚡ 作息反射 (25%)', title: '回家做菜、家務與睡前場景', m30: 7, m60: 15, d30: '刷 3 組「🏠 回家做菜與睡前」場景卡，把晚上真實動作跟英文綁定。', d60: '刷 6 組回家家務場景卡，晚上做菜或收拾時順口唸出來！', action: { kind: 'reflex', cat: 'home', label: '⚡ 練回家家務場景' } },
+        { id: 'd3_2', type: 'work', tag: '💼 職場 50%', title: 'BBC Office English 職場對話', m30: 10, m60: 20, d30: '進 BBC Office English 跟讀 12 句（開 YouTube 原音模仿英美語調）。', d60: '推進 25 句（盲聽 → 雙語精讀 → 收藏 3 句超好用職場金句）。', action: { kind: 'book', bookId: 'office_english', chKey: '', label: '🚀 開啟 BBC 職場英語' } },
+        { id: 'd3_3', type: 'life', tag: '🏠 生活 50%', title: '居家英語：廚房廚具與洗衣間', m30: 8, m60: 15, d30: '跟讀空間分區「洗衣間／廚房家電一字一例句」10 句。', d60: '跟讀 20 句 ＋ 看 Vanessa 廚房實景導覽 10 句原音同步。', action: { kind: 'book', bookId: 'home_english', chKey: 'home_rooms_08', label: '🚀 開啟廚房廚具例句' } },
+        { id: 'd3_4', type: 'pattern', tag: '🧩 1000 句型', title: '職場溝通 × 居家生活句型', m30: 5, m60: 10, d30: '掌握「🤝 職場溝通」5 組高頻協作句型。', d60: '掌握「🤝 職場溝通」5 組 ＋「🏠 居家生活」5 組句型。', action: { kind: 'pattern', cat: 'work_comm', label: '🧩 進「職場溝通」句型' } }
+      ],
+      '4': [
+        { id: 'd4_1', type: 'reflex', tag: '⚡ 界線反射 (25%)', title: '澳洲生活、遠距與人際界線', m30: 7, m60: 15, d30: '刷 3 組「🦘 澳洲生活與界線」場景卡，練習溫和堅定的英文表達。', d60: '刷 5 組界線與遠距場景卡 ＋ 跟唱音樂系列 1 段放鬆。', action: { kind: 'reflex', cat: 'aus_mind', label: '⚡ 練遠距與界線場景' } },
+        { id: 'd4_2', type: 'work', tag: '💼 職場 50%', title: 'BBC English at Work 實境劇', m30: 10, m60: 20, d30: '完成 BBC English at Work 半集（約 15 句）情境聽讀。', d60: '完整攻破 1 集（約 35–45 句）＋ 標記 5 個職場片語。', action: { kind: 'book', bookId: 'eaw', chKey: '', label: '🚀 開啟 English at Work' } },
+        { id: 'd4_3', type: 'life', tag: '🕊️ 思辨口說', title: 'The Let Them Theory 原音精讀', m30: 8, m60: 15, d30: '跟讀 Mel Robbins 10 句（模仿美式自信斷句與語氣起伏）。', d60: '跟讀 20 句（盲聽 → 雙語跟讀），把 2 句金句收入佳句收藏。', action: { kind: 'book', bookId: 'let_them_theory', chKey: '', label: '🚀 開啟 Let Them 理論' } },
+        { id: 'd4_4', type: 'pattern', tag: '🧩 1000 句型', title: '萬用提問 × 情緒人際句型', m30: 5, m60: 10, d30: '掌握「🔍 萬用提問」5 組句型，開會與聊天提問更順暢。', d60: '掌握「🔍 萬用提問」5 組 ＋「❤️ 情緒人際」5 組句型。', action: { kind: 'pattern', cat: 'question_ask', label: '🧩 進「萬用提問」句型' } }
+      ],
+      '5': [
+        { id: 'd5_1', type: 'reflex', tag: '⚡ 綜合抽測 (25%)', title: '全場景隨機反射測驗', m30: 7, m60: 15, d30: '點「🎲 隨機抽下一景」連續挑戰 4 個生活與職場混搭場景！', d60: '連續挑戰 8 個跨領域場景，檢驗自己 5 秒內開口的流暢度！', action: { kind: 'reflex', cat: 'all', label: '🎲 隨機抽題測驗' } },
+        { id: 'd5_2', type: 'work', tag: '🧠 職場脫稿', title: '背句教練：本週職場金句脫稿', m30: 10, m60: 20, d30: '開背句教練選工作書櫃或全部收藏，脫稿練熟 5 句會議必備句。', d60: '脫稿練熟 10–12 句職場句，並用英文口頭總結本週工作亮點 1 分鐘。', action: { kind: 'href', url: 'sentence_memory_coach.html', label: '🧠 開啟脫稿背句教練' } },
+        { id: 'd5_3', type: 'life', tag: '🏠 生活實景', title: 'Vanessa 居家實景長片導覽', m30: 8, m60: 15, d30: '跟讀 Vanessa 居家 150 詞或進階導覽 10 句，吸收自然美式生活說法。', d60: '跟讀 20 句 ＋ 用發音教練複習本週 10 張易錯陷阱音字卡。', action: { kind: 'book', bookId: 'home_english', chKey: 'home_v1_ch01', label: '🚀 開啟 Vanessa 實景導覽' } },
+        { id: 'd5_4', type: 'pattern', tag: '🧩 1000 句型', title: '觀點評析 × 日常寒暄句型', m30: 5, m60: 10, d30: '掌握「💬 日常寒暄」5 組自然口語句型。', d60: '掌握「🧠 觀點評析」5 組 ＋「💬 日常寒暄」5 組句型。', action: { kind: 'pattern', cat: 'daily_chat', label: '🧩 進「日常寒暄」句型' } }
+      ],
+      '6': [
+        { id: 'd6_1', type: 'work', tag: '🦘 澳洲與國際', title: 'BBC 澳洲議題／國際新聞沉浸', m30: 10, m60: 22, d30: '聽讀 BBC World Questions 澳洲議題 15 句，提前適應澳式口音。', d60: '完成半段辯論（30 句），熟悉澳洲社會、生活與跨國時事話題。', action: { kind: 'book', bookId: 'bbc_australia', chKey: '', label: '🚀 開啟 BBC 澳洲議題' } },
+        { id: 'd6_2', type: 'life', tag: '⚡ 場景馬拉松', title: '生活作息場景反射複習', m30: 8, m60: 15, d30: '挑選 4 組尚未內化的早晨／居家／旅遊場景，全部練到順口！', d60: '挑選 8 組未內化場景集中突破，將日常動作徹底內化成英文反射。', action: { kind: 'reflex', cat: 'all', label: '⚡ 開始場景複習' } },
+        { id: 'd6_3', type: 'pattern', tag: '👄 發音特訓', title: '發音嘴型教練：精修台灣人陷阱音', m30: 6, m60: 13, d30: '在發音教練針對 /θ/、/æ/、/r/ 練習 8 張字卡。', d60: '系統練習 15–20 張字卡（居家＋職場），讓開口更像母語者。', action: { kind: 'href', url: 'pronunciation_coach.html', label: '👄 開啟發音嘴型教練' } },
+        { id: 'd6_4', type: 'pattern', tag: '🧩 1000 句型', title: '因果邏輯 × 高頻片語動詞', m30: 6, m60: 10, d30: '掌握「🔥 高頻片語」6 組萬用動詞片語。', d60: '掌握「⚡ 因果邏輯」5 組 ＋「🔥 高頻片語」5 組句型。', action: { kind: 'pattern', cat: 'phrasal_core', label: '🧩 進「高頻片語」句型' } }
+      ],
+      '0': [
+        { id: 'd0_1', type: 'life', tag: '🎵 快樂跟唱', title: '英文金曲跟唱練連讀語感', m30: 10, m60: 18, d30: '選 1 首最愛的金曲（EP 01–06）跟著 YouTube 唱完並注意連讀！', d60: '跟唱 2 首金曲（如 EP 05 Perfect + EP 06 I Choose Happiness）放鬆收尾。', action: { kind: 'book', bookId: 'music_series', chKey: 'music_ep06_v1', label: '🎵 開啟音樂系列金曲' } },
+        { id: 'd0_2', type: 'work', tag: '🔖 佳句回顧', title: '複習本週收藏佳句與生字閃卡', m30: 8, m60: 16, d30: '進「🔖 佳句收藏」朗讀本週收藏金句，溫故知新。', d60: '完成「🔖 佳句收藏」＋「⭐ 生字閃卡」總複習，清空本週生字。', action: { kind: 'tab', tab: 'bookmarks', label: '🔖 開啟佳句收藏' } },
+        { id: 'd0_3', type: 'pattern', tag: '🎲 隨機檢核', title: '常見 1000 句型隨機抽 10 題', m30: 7, m60: 16, d30: '點「🎲 隨機抽 10 句型練功」，檢視本週學過的句型是否秒懂秒說。', d60: '隨機抽 2 輪共 20 組句型，並針對「⬜ 未掌握」做快速補漏。', action: { kind: 'pattern_random', label: '🎲 隨機抽 10 句型' } },
+        { id: 'd0_4', type: 'life', tag: '🎧 睡前泛聽', title: '有聲書放鬆泛聽（Self-Talk / Let Them）', m30: 5, m60: 10, d30: '輕鬆盲聽 5 分鐘自我對話力量或隨他去理論，培養英文耳朵。', d60: '輕鬆盲聽 10 分鐘並檢視下方 16 週里程碑勾選進度。', action: { kind: 'book', bookId: 'selftalk', chKey: '', label: '🎧 開啟自我對話力量' } }
+      ]
+    };
+
+    let planState = {
+      mode: 30,
+      selectedDay: null,
+      checksByDate: {},
+      reflexMastered: {},
+      milestonesDone: {},
+      reflexCat: 'all',
+      reflexUnmasteredOnly: false,
+      reflexIdx: 0,
+      reflexRevealed: false,
+      reflexShowHints: false
+    };
+
+    let planTimer = { taskId: null, remaining: 0, interval: null };
+
+    function getTodayDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadPlanState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PLAN_STATE) || '{}');
+        if (saved.mode === 30 || saved.mode === 60) planState.mode = saved.mode;
+        if (saved.checksByDate) planState.checksByDate = saved.checksByDate;
+        if (saved.reflexMastered) planState.reflexMastered = saved.reflexMastered;
+        if (saved.milestonesDone) planState.milestonesDone = saved.milestonesDone;
+      } catch (e) {}
+      if (!planState.selectedDay) {
+        const todayKey = getTodayDateKey();
+        if (todayKey === '2026-12-08' || todayKey === '2026-12-09') {
+          planState.selectedDay = 'sprint';
+        } else {
+          planState.selectedDay = String(new Date().getDay());
+        }
+      }
+    }
+
+    function savePlanState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PLAN_STATE, JSON.stringify({
+          mode: planState.mode,
+          checksByDate: planState.checksByDate,
+          reflexMastered: planState.reflexMastered,
+          milestonesDone: planState.milestonesDone
+        }));
+      } catch (e) {}
+    }
+
+    function calcPlanStreak() {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+        const k = `${y}-${m}-${day}`;
+        const rec = planState.checksByDate[k];
+        const hasDone = rec && Object.values(rec).some(Boolean);
+        if (hasDone) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    window.openStudyPlan = function() {
+      stopAllAudio();
+      const shelf = document.getElementById('view-bookshelf');
+      if (shelf && shelf.style.display !== 'none') {
+        shelf.style.display = 'none';
+        document.getElementById('main-tabs-bar').style.display = 'flex';
+        document.getElementById('btn-back-bookshelf').style.display = 'inline-flex';
+        document.getElementById('bottom-dock-bar').style.display = 'none';
+        document.getElementById('btn-yt-link').style.display = 'none';
+        document.getElementById('btn-open-add').style.display = 'none';
+        document.getElementById('app-header-title').textContent = '📅 Alva 每日英語學習計畫';
+      }
+      switchTab('plan');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setStudyPlanMode = function(mins) {
+      planState.mode = mins === 60 ? 60 : 30;
+      savePlanState();
+      renderStudyPlanView();
+    };
+
+    window.selectStudyPlanDay = function(dayKey) {
+      planState.selectedDay = dayKey;
+      renderStudyPlanView();
+    };
+
+    window.togglePlanTaskDone = function(taskId) {
+      const todayKey = getTodayDateKey();
+      if (!planState.checksByDate[todayKey]) planState.checksByDate[todayKey] = {};
+      planState.checksByDate[todayKey][taskId] = !planState.checksByDate[todayKey][taskId];
+      savePlanState();
+      renderStudyPlanView();
+    };
+
+    window.togglePlanMilestone = function(msId) {
+      planState.milestonesDone[msId] = !planState.milestonesDone[msId];
+      savePlanState();
+      renderStudyPlanView();
+    };
+
+    window.togglePlanTaskTimer = function(taskId, mins) {
+      if (planTimer.taskId === taskId && planTimer.interval) {
+        clearInterval(planTimer.interval);
+        planTimer.interval = null;
+        planTimer.taskId = null;
+        renderStudyPlanView();
+        return;
+      }
+      if (planTimer.interval) clearInterval(planTimer.interval);
+      planTimer.taskId = taskId;
+      planTimer.remaining = mins * 60;
+      planTimer.interval = setInterval(() => {
+        planTimer.remaining--;
+        const el = document.getElementById(`plan-timer-${taskId}`);
+        if (planTimer.remaining <= 0) {
+          clearInterval(planTimer.interval);
+          planTimer.interval = null;
+          planTimer.taskId = null;
+          if (el) el.textContent = '🎉 時間到！';
+          try { speakPatternExample('Great job! Time is up.'); } catch (e) {}
+          return;
+        }
+        if (el) {
+          const mm = String(Math.floor(planTimer.remaining / 60)).padStart(2, '0');
+          const ss = String(planTimer.remaining % 60).padStart(2, '0');
+          el.textContent = `⏱️ ${mm}:${ss} (點擊暫停)`;
+        }
+      }, 1000);
+      renderStudyPlanView();
+    };
+
+    window.runPlanTaskById = function(dayKey, taskId) {
+      const list = PLAN_SCHEDULES[dayKey] || [];
+      const t = list.find(x => x.id === taskId);
+      if (t && t.action) runPlanTaskAction(t.action);
+    };
+
+    window.runPlanTaskAction = function(actionObj) {
+      if (!actionObj) return;
+      if (actionObj.kind === 'book') {
+        if (!window.ALL_BOOKS_DATA || !window.ALL_BOOKS_DATA[actionObj.bookId]) return;
+        openBook(actionObj.bookId);
+        if (actionObj.chKey && window.bookData && window.bookData[actionObj.chKey]) {
+          currentChapterKey = actionObj.chKey;
+          renderChapters();
+          renderSentenceList(false);
+        }
+        switchTab('practice');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (actionObj.kind === 'pattern') {
+        switchTab('patterns');
+        if (typeof setPatternCat === 'function') setPatternCat(actionObj.cat || 'all');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (actionObj.kind === 'pattern_random') {
+        switchTab('patterns');
+        if (typeof startRandomPatternsQuiz === 'function') startRandomPatternsQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (actionObj.kind === 'tab') {
+        if (!window.bookData || Object.keys(window.bookData).length === 0) {
+          if (BOOK_CATALOG && BOOK_CATALOG[0]) openBook(BOOK_CATALOG[0].id);
+        }
+        switchTab(actionObj.tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (actionObj.kind === 'reflex') {
+        setReflexCat(actionObj.cat || 'all');
+        const box = document.getElementById('reflex-stage');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (actionObj.kind === 'href') {
+        window.location.href = actionObj.url;
+      }
+    };
+
+    function getFilteredReflexScenes() {
+      return PLAN_SCENES_DATA.filter(sc => {
+        if (planState.reflexCat !== 'all' && sc.cat !== planState.reflexCat) return false;
+        if (planState.reflexUnmasteredOnly && planState.reflexMastered[sc.id]) return false;
+        return true;
+      });
+    }
+
+    window.setReflexCat = function(catId) {
+      planState.reflexCat = catId;
+      planState.reflexIdx = 0;
+      planState.reflexRevealed = false;
+      planState.reflexShowHints = false;
+      renderReflexStage();
+    };
+
+    window.toggleReflexUnmasteredOnly = function() {
+      planState.reflexUnmasteredOnly = !planState.reflexUnmasteredOnly;
+      planState.reflexIdx = 0;
+      planState.reflexRevealed = false;
+      planState.reflexShowHints = false;
+      const btn = document.getElementById('reflex-unmastered-btn');
+      if (btn) {
+        btn.classList.toggle('active', planState.reflexUnmasteredOnly);
+        btn.textContent = planState.reflexUnmasteredOnly ? '☑️ 只練未內化' : '⬜ 只練未內化';
+      }
+      renderReflexStage();
+    };
+
+    window.pickRandomReflexScene = function() {
+      const list = getFilteredReflexScenes();
+      if (!list.length) return;
+      if (list.length === 1) {
+        planState.reflexIdx = 0;
+      } else {
+        let next = Math.floor(Math.random() * list.length);
+        if (next === planState.reflexIdx) next = (next + 1) % list.length;
+        planState.reflexIdx = next;
+      }
+      planState.reflexRevealed = false;
+      planState.reflexShowHints = false;
+      renderReflexStage();
+    };
+
+    window.stepReflexScene = function(delta) {
+      const list = getFilteredReflexScenes();
+      if (!list.length) return;
+      planState.reflexIdx = (planState.reflexIdx + delta + list.length) % list.length;
+      planState.reflexRevealed = false;
+      planState.reflexShowHints = false;
+      renderReflexStage();
+    };
+
+    window.revealReflexHints = function() {
+      planState.reflexShowHints = !planState.reflexShowHints;
+      renderReflexStage();
+    };
+
+    window.revealReflexAnswer = function() {
+      planState.reflexRevealed = !planState.reflexRevealed;
+      renderReflexStage();
+    };
+
+    window.toggleReflexMastered = function(scId) {
+      if (planState.reflexMastered[scId]) delete planState.reflexMastered[scId];
+      else planState.reflexMastered[scId] = true;
+      savePlanState();
+      renderStudyPlanStats();
+      renderReflexStage();
+    };
+
+    function renderReflexStage() {
+      const pillsWrap = document.getElementById('reflex-cat-pills');
+      if (pillsWrap) {
+        pillsWrap.innerHTML = REFLEX_CATS.map(c =>
+          `<button type="button" class="pat-pill ${planState.reflexCat === c.id ? 'active' : ''}" onclick="setReflexCat('${c.id}')">${c.label}</button>`
+        ).join('');
+      }
+      const box = document.getElementById('reflex-stage');
+      if (!box) return;
+      const list = getFilteredReflexScenes();
+      if (!list.length) {
+        box.innerHTML = '<div style="text-align:center; padding:1.2rem; color:var(--text-muted);">🎉 這個分類的場景您已全部內化完成！請切換其他分類或關閉「只練未內化」。</div>';
+        return;
+      }
+      if (planState.reflexIdx >= list.length) planState.reflexIdx = 0;
+      const sc = list[planState.reflexIdx];
+      const isM = !!planState.reflexMastered[sc.id];
+      const fullEng = sc.lines.map(l => l.en).join(' ');
+
+      const hintsHtml = planState.reflexShowHints
+        ? `<div class="reflex-hints">${sc.hints.map(h => `<span class="reflex-hint-chip">💡 ${escapePatHtml(h)}</span>`).join('')}</div>`
+        : '';
+
+      const ansHtml = planState.reflexRevealed
+        ? `
+          <div class="reflex-answer">
+            ${sc.lines.map(l => `
+              <div class="reflex-line">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+                  <div class="reflex-line-en">${escapePatHtml(l.en)}</div>
+                  <button type="button" class="pat-mini-btn" data-txt="${escapePatHtml(l.en)}" onclick="speakPatternExample(this.dataset.txt)">🔊 朗讀</button>
+                </div>
+                <div class="reflex-line-zh">${escapePatHtml(l.zh)}</div>
+              </div>
+            `).join('')}
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.2rem;">
+              <button type="button" class="plan-go-btn" data-txt="${escapePatHtml(fullEng)}" onclick="speakPatternExample(this.dataset.txt)">🔊 整段連貫朗讀</button>
+              <button type="button" class="pat-mini-btn jump" onclick="runPlanTaskAction({kind:'book',bookId:'${sc.bookId}',chKey:'${sc.chKey}'})">🎯 去原書櫃深練</button>
+              <button type="button" class="pat-mini-btn" onclick="runPlanTaskAction({kind:'pattern',cat:'${sc.patCat}'})">🧩 看相關常見句型</button>
+            </div>
+          </div>
+        `
+        : '';
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+          <span style="font-size:0.78rem; font-weight:800; color:#0f766e;">場景 ${planState.reflexIdx + 1} / ${list.length} ${isM ? '· ✅ 已內化反射' : '· 🔥 練習中'}</span>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="pat-mini-btn" onclick="stepReflexScene(-1)">◀ 上一景</button>
+            <button type="button" class="pat-mini-btn" onclick="stepReflexScene(1)">下一景 ▶</button>
+          </div>
+        </div>
+        <div class="reflex-prompt-card">
+          <div class="reflex-scene-title">🎬 ${escapePatHtml(sc.title)}</div>
+          <div class="reflex-scene-desc">${escapePatHtml(sc.scene)}</div>
+          ${hintsHtml}
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="pat-pill" onclick="revealReflexHints()">${planState.reflexShowHints ? '🙈 隱藏提示詞' : '💡 偷看英文關鍵詞'}</button>
+          <button type="button" class="plan-go-btn" style="background:linear-gradient(135deg,#0d9488,#0284c7);" onclick="revealReflexAnswer()">${planState.reflexRevealed ? '🙈 隱藏道地英文' : '👀 揭曉道地英文會話'}</button>
+          <button type="button" class="pat-pill ${isM ? 'active' : ''}" onclick="toggleReflexMastered('${sc.id}')">${isM ? '✅ 已內化直覺說出' : '⬜ 標記為已內化'}</button>
+        </div>
+        ${ansHtml}
+      `;
+    }
+
+    function renderStudyPlanStats() {
+      const streak = calcPlanStreak();
+      const reflexCnt = Object.keys(planState.reflexMastered).length;
+      let patMasteredCnt = 0;
+      try { patMasteredCnt = Object.keys(JSON.parse(localStorage.getItem(STORAGE_KEY_PAT_MASTERED) || '{}')).length; } catch (e) {}
+      const stEl = document.getElementById('plan-streak-chip');
+      const rfEl = document.getElementById('plan-reflex-chip');
+      const ptEl = document.getElementById('plan-pat-chip');
+      if (stEl) stEl.textContent = `🔥 連續打卡 ${streak} 天`;
+      if (rfEl) rfEl.textContent = `⚡ 場景反射 ${reflexCnt} / ${PLAN_SCENES_DATA.length}`;
+      if (ptEl) ptEl.textContent = `🧩 句型掌握 ${patMasteredCnt} / 1,000`;
+
+      // Countdown milestones
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const targets = [
+        { icon: '💼', label: '12/9 1-on-1 實戰會議', date: new Date(2026, 11, 9) },
+        { icon: '✈️', label: '1/1 日本北海道旅行', date: new Date(2027, 0, 1) },
+        { icon: '🦘', label: '3/24 澳洲 1 個月（旅遊＋遠距）', date: new Date(2027, 2, 24) }
+      ];
+      const cdGrid = document.getElementById('plan-countdown-grid');
+      if (cdGrid) {
+        cdGrid.innerHTML = targets.map(t => {
+          const diff = Math.round((t.date.getTime() - startToday) / 86400000);
+          const txt = diff > 0 ? `倒數 ${diff} 天` : (diff === 0 ? '🔥 就是今天！' : '✅ 里程碑已達成');
+          return `<div class="plan-cd-card"><div class="plan-cd-label">${t.icon} ${t.label}</div><div class="plan-cd-days">${txt}</div></div>`;
+        }).join('');
+      }
+
+      // 7-day rolling check-in strip
+      const strip = document.getElementById('plan-week-strip');
+      if (strip) {
+        const dayNames = ['日', '一', '二', '三', '四', '五', '六'];
+        let html = '';
+        for (let offset = -6; offset <= 0; offset++) {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+          const k = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+          const rec = planState.checksByDate[k] || {};
+          const cnt = Object.values(rec).filter(Boolean).length;
+          const cls = (offset === 0 ? 'today ' : '') + (cnt >= 4 ? 'done-full' : (cnt > 0 ? 'done-part' : ''));
+          const mark = cnt >= 4 ? '⭐' : (cnt > 0 ? `${cnt}/4` : '—');
+          html += `<div class="plan-day-dot ${cls}"><div>週${dayNames[dt.getDay()]} ${dt.getMonth()+1}/${dt.getDate()}</div><div style="margin-top:2px;">${mark}</div></div>`;
+        }
+        strip.innerHTML = html;
+      }
+    }
+
+    function renderStudyPlanView() {
+      renderStudyPlanStats();
+      const b30 = document.getElementById('plan-mode-30');
+      const b60 = document.getElementById('plan-mode-60');
+      if (b30) b30.classList.toggle('active', planState.mode === 30);
+      if (b60) b60.classList.toggle('active', planState.mode === 60);
+
+      // Day tabs
+      const dtWrap = document.getElementById('plan-day-tabs');
+      if (dtWrap) {
+        dtWrap.innerHTML = PLAN_WEEK_DAYS.map(d =>
+          `<button type="button" class="pat-pill ${planState.selectedDay === d.key ? 'active' : ''}" onclick="selectStudyPlanDay('${d.key}')">${d.label}</button>`
+        ).join('');
+      }
+
+      // Tasks for selected day
+      const tasks = PLAN_SCHEDULES[planState.selectedDay] || PLAN_SCHEDULES['1'];
+      const todayKey = getTodayDateKey();
+      const todayChecks = planState.checksByDate[todayKey] || {};
+      const doneCnt = tasks.filter(t => !!todayChecks[t.id]).length;
+      const pct = Math.round((doneCnt / tasks.length) * 100);
+      const totalMins = tasks.reduce((s, t) => s + (planState.mode === 60 ? t.m60 : t.m30), 0);
+
+      const progTxt = document.getElementById('plan-today-progress-txt');
+      const progBar = document.getElementById('plan-today-bar');
+      const badgeEl = document.getElementById('plan-today-badge');
+      if (progTxt) progTxt.textContent = `已完成 ${doneCnt}/${tasks.length} 項（共 ${totalMins} 分鐘 · ${pct}%）`;
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (badgeEl) badgeEl.textContent = `${doneCnt}/${tasks.length}`;
+
+      const listEl = document.getElementById('plan-task-list');
+      if (listEl) {
+        listEl.innerHTML = tasks.map(t => {
+          const isDone = !!todayChecks[t.id];
+          const mins = planState.mode === 60 ? t.m60 : t.m30;
+          const desc = planState.mode === 60 ? t.d60 : t.d30;
+          const isRunning = planTimer.taskId === t.id && !!planTimer.interval;
+          const timerTxt = isRunning
+            ? `⏱️ ${String(Math.floor(planTimer.remaining/60)).padStart(2,'0')}:${String(planTimer.remaining%60).padStart(2,'0')} (點擊暫停)`
+            : `⏱️ 倒數 ${mins} 分鐘`;
+          return `
+            <div class="plan-task-card ${t.type} ${isDone ? 'done' : ''}">
+              <div class="plan-task-top">
+                <div class="plan-task-check" onclick="togglePlanTaskDone('${t.id}')">
+                  <span class="plan-chk-box">${isDone ? '✓' : ''}</span>
+                  <div>
+                    <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap; margin-bottom:0.15rem;">
+                      <span class="pat-cat-badge">${t.tag}</span>
+                      <span class="pat-dom-badge">⏱️ ${mins} 分鐘</span>
+                    </div>
+                    <div class="plan-task-title">${escapePatHtml(t.title)}</div>
+                    <div class="plan-task-desc">${escapePatHtml(desc)}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="plan-task-actions">
+                <button type="button" class="plan-go-btn" onclick="runPlanTaskById('${planState.selectedDay}', '${t.id}')">${t.action.label}</button>
+                <button type="button" class="plan-timer-btn ${isRunning ? 'running' : ''}" id="plan-timer-${t.id}" onclick="togglePlanTaskTimer('${t.id}', ${mins})">${timerTxt}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderReflexStage();
+
+      // Milestones
+      const msGrid = document.getElementById('plan-milestones-grid');
+      if (msGrid) {
+        msGrid.innerHTML = PLAN_MILESTONES.map(m => {
+          const isD = !!planState.milestonesDone[m.id];
+          return `
+            <div class="plan-ms-card ${isD ? 'done' : ''}" onclick="togglePlanMilestone('${m.id}')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                <span class="pat-num">${m.phase}</span>
+                <span style="font-size:0.82rem; font-weight:800; color:${isD ? '#10b981' : 'var(--text-muted)'};">${isD ? '✅ 已達成' : '⬜ 進行中'}</span>
+              </div>
+              <div style="font-size:0.9rem; font-weight:800; color:var(--text); margin-bottom:0.2rem;">${m.title}</div>
+              <div style="font-size:0.79rem; color:var(--text-muted); line-height:1.45;">${m.desc}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function initAndRenderStudyPlan() {
+      loadPlanState();
+      renderStudyPlanView();
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
