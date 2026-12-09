@@ -1934,6 +1934,271 @@
       background: linear-gradient(180deg, rgba(16,185,129,0.06), var(--bg));
     }
 
+    /* ====== Daily 20-Min Confidence Speaking Hub & 30-Sec Improvisation Studio ====== */
+    .cc-hub-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(79, 70, 229, 0.25);
+      border-radius: 20px;
+      padding: 1rem 1.05rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .cc-hub-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+    .cc-hub-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .cc-badge-row {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cc-pill-stat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.18rem 0.58rem;
+      border-radius: 99px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(79, 70, 229, 0.22);
+    }
+    .cc-pill-stat.fire {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+    .cc-pill-stat.mic {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    body.dark-mode .cc-pill-stat.fire { background: rgba(234, 88, 12, 0.2); color: #fdba74; border-color: rgba(251, 146, 60, 0.4); }
+    body.dark-mode .cc-pill-stat.mic { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.4); }
+
+    .cc-track-row {
+      display: flex;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.7rem;
+    }
+    .cc-track-btn {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 99px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cc-track-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #0d9488);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .cc-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.55rem;
+    }
+    .cc-step-tile {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.65rem 0.72rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      transition: all 0.16s;
+    }
+    .cc-step-tile.done {
+      border-color: #10b981;
+      background: var(--success-bg);
+    }
+    .cc-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .cc-step-chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-color);
+      background: var(--card-bg);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cc-step-tile.done .cc-step-chk {
+      background: #10b981;
+      border-color: #10b981;
+    }
+    .cc-step-name {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .cc-step-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .cc-go-btn {
+      width: 100%;
+      padding: 0.36rem 0.55rem;
+      border-radius: 9px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      text-decoration: none;
+    }
+    .cc-go-btn.teal { background: #0d9488; }
+    .cc-go-btn.rose { background: linear-gradient(135deg, #db2777, #7c3aed); }
+
+    .cc-picks-box {
+      margin-top: 0.65rem;
+      padding: 0.62rem 0.75rem;
+      border-radius: 13px;
+      background: var(--bg-color);
+      border: 1px dashed var(--border-color);
+    }
+    .cc-pick-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.5rem;
+      border-radius: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      margin-top: 0.38rem;
+      cursor: pointer;
+      transition: border-color 0.14s;
+    }
+    .cc-pick-row:hover { border-color: var(--primary); }
+
+    /* 30-Sec Improvised Speaking Studio inside #view-plan */
+    .cc-studio-prompt {
+      background: linear-gradient(135deg, rgba(79,70,229,0.08), rgba(13,148,136,0.08));
+      border: 1.5px solid rgba(79,70,229,0.28);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
+      margin: 0.6rem 0;
+    }
+    .cc-formula-banner {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: var(--card-bg);
+      color: var(--primary);
+      border: 1.5px solid rgba(79,70,229,0.32);
+      padding: 0.25rem 0.65rem;
+      border-radius: 9px;
+      margin-bottom: 0.45rem;
+    }
+    .cc-kw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 99px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cc-kw-chip:hover { border-color: #0d9488; color: #0d9488; }
+    .cc-rec-panel {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.8rem 0.9rem;
+      margin-top: 0.6rem;
+    }
+    .cc-rec-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 0.62rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .cc-rec-btn.recording {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+    }
+    .cc-star-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .cc-star-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    body.dark-mode .cc-star-btn.active {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+    .cc-log-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #10b981;
+      border-radius: 9px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
   </style>
 </head>
 <body>
@@ -2038,6 +2303,10 @@
         <div class="stat-label">🔖 累計收藏金句</div>
       </div>
     </div>
+
+    <!-- Daily 20-Min Confidence Speaking Coach Hub -->
+    <div class="cc-hub-card" id="confidence-hub-card"></div>
+
 
     <div style="font-size: 0.92rem; font-weight: 800; margin: 0.5rem 0 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
       <span id="bookshelf-count-header">📚 點擊選擇要練習的主題（共 19 部教材 · 內容已解密）</span>
@@ -2327,6 +2596,23 @@
 
       <div class="pat-pills-wrap" id="plan-day-tabs"></div>
       <div class="plan-task-list" id="plan-task-list"></div>
+    </div>
+
+    <!-- Card 1.5: Confidence Speaking Studio (30-Sec Improvised Pattern Output & Self-Recording) -->
+    <div class="card" id="confidence-studio-card" style="padding: 1rem 1.05rem;">
+      <div class="plan-section-head" style="margin-bottom: 0.45rem;">
+        <div>
+          <h3 style="margin:0; font-size:1.05rem; font-weight:800; color:var(--primary);">🎙️ 自信開口實戰室：30 秒即興換字造句錄音挑戰</h3>
+          <div style="font-size:0.79rem; color:var(--text-muted); margin-top:0.18rem;">建立真正開口自信的臨門一腳：選 1 個萬用句型公式 ➔ <strong>套入您今天工作／生活真實發生的事</strong> ➔ 錄下 30 秒自己的英文並回放聽進步！</div>
+        </div>
+        <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+          <button type="button" class="cc-track-btn active" id="cc-studio-cat-all" onclick="setStudioPromptCat('all')">🌐 全部 (30題)</button>
+          <button type="button" class="cc-track-btn" id="cc-studio-cat-work" onclick="setStudioPromptCat('work')">💼 職場簡報</button>
+          <button type="button" class="cc-track-btn" id="cc-studio-cat-life" onclick="setStudioPromptCat('life')">🏠 日常思考</button>
+          <button type="button" class="cc-track-btn" id="cc-studio-cat-travel" onclick="setStudioPromptCat('travel')">✈️ 旅遊澳洲</button>
+        </div>
+      </div>
+      <div id="confidence-studio-body"></div>
     </div>
 
     <!-- Card 2: Scene-to-English Brain Reflex Trainer (45 Scenarios) -->
@@ -2833,6 +3119,7 @@ window.ALL_BOOKS_DATA = {};
       document.getElementById('shelf-total-mastered').textContent = sumM;
       document.getElementById('shelf-total-vocab').textContent = sumV;
       document.getElementById('shelf-total-bookmarks').textContent = sumB;
+      if (typeof renderConfidenceHub === 'function') renderConfidenceHub();
     }
 
     window.showBookshelf = function() {
@@ -8002,6 +8289,7 @@ window.ALL_BOOKS_DATA = {};
         }).join('');
       }
 
+      if (typeof renderConfidenceStudio === 'function') renderConfidenceStudio();
       renderReflexStage();
 
       // Milestones
@@ -8027,6 +8315,618 @@ window.ALL_BOOKS_DATA = {};
       loadPlanState();
       renderStudyPlanView();
     }
+
+    
+    // ====== Daily 20-Min Confidence Speaking Hub & 30-Sec Improvisation Studio ======
+    const STORAGE_KEY_CC = 'agy_confidence_coach_v1';
+
+    const CC_TRACKS = {
+      work: {
+        id: 'work',
+        label: '💼 職場簡報與開會衝刺',
+        desc: '主攻 CPR 報告、1-on-1 會議與外商辦公室實戰，練出專業沉穩語氣！',
+        books: ['meeting_1117', 'cpr_report', 'office_english', 'eaw', 'cpr_video']
+      },
+      life: {
+        id: 'life',
+        label: '🏠 日常英文思考與流暢對談',
+        desc: '主攻居家英語、自我對話與 Let Them 心法，打通「直接用英文想」的開關！',
+        books: ['home_english', 'selftalk', 'let_them_theory', 'fluency_brain', 'sae']
+      },
+      travel: {
+        id: 'travel',
+        label: '✈️ 旅遊與澳洲實戰特訓',
+        desc: '主攻機場廣播、BBC 澳洲議題與經典金曲，為北海道與澳洲長旅暖身！',
+        books: ['travel_series', 'bbc_australia', 'music_series', 'home_english']
+      }
+    };
+
+    const CC_PRON_WARMUPS = [
+      { focus: '無聲／有聲咬舌音 /θ/ vs /ð/', tip: '舌尖輕輕伸出上下門齒之間吹氣（think, worth, the, this）', sample: 'I think this is worth trying.' },
+      { focus: '捲舌 /r/ vs 清晰與暗 L /l, ɫ/', tip: '/r/ 舌尖往後捲不碰上顎；字尾 Dark L 舌尖一定要頂住上齒齦（world, soul, rule）', sample: 'Really clear rule for the whole world.' },
+      { focus: '上齒輕咬下唇 /v/ vs /f/', tip: '發 /v/ 時上門齒輕觸下唇並讓聲帶震動，不要唸成 /w/（very, value, improve）', sample: 'We improved visibility very fast.' },
+      { focus: '長音 /iː/ vs 放鬆短音 /ɪ/', tip: '/iː/ 嘴角用力往兩側微笑；/ɪ/ 嘴唇放鬆短促（leave vs live, sheet vs sit）', sample: 'Please sit and review this sheet.' },
+      { focus: '蝴蝶音 /æ/ vs /ɛ/', tip: '/æ/ 下巴張開約兩指寬、嘴角橫拉（bad, track, plan vs bed, check, pen）', sample: 'Our backup plan is right on track.' },
+      { focus: '美式彈舌音 Flap T /t̬/', tip: '兩個母音之間的 t 輕輕彈一下上齒齦，像輕快的 d（automation, data, better, waiting）', sample: 'Better data makes automation faster.' },
+      { focus: '圓唇雙母音 /oʊ/ 滑順收口', tip: '嘴巴從打開滑向往前嘟緊小圓孔，不要唸成單調中文「歐」（go, know, focus, goal）', sample: 'Focus on our core goal and go slow.' },
+      { focus: '字尾鼻音 /m/ /n/ /ŋ/', tip: '/m/ 結尾務必雙唇緊閉（time, team）；/n/ 舌尖頂上齒齦（plan）；/ŋ/ 舌根後抬（working）', sample: 'Our team is working on the time plan.' },
+      { focus: '子音連母音自然連讀 (Linking)', tip: '前字子音滑進後字母音，把詞塊當一個字唸（look at ➔ loo-kat, find out ➔ fin-dout）', sample: 'Let me find out and look into it.' },
+      { focus: '口語弱讀與縮讀 (Wanna / Gonna)', tip: '功能詞 (to, for, of, can) 輕聲弱讀，重音只落在核心名詞與動詞上，語氣立刻變道地！', sample: 'I am going to share a quick update.' },
+      { focus: '氣音 /h/ 與 /w/ 圓唇起音', tip: '發 /w/ 先嘟圓嘴再張開（work, would, worth），音量故意放大 20% 更有底氣！', sample: 'We would love to work with you.' },
+      { focus: '句尾語調與意群停頓 (Chunking)', tip: '長句用「意群」換氣，逗號微上揚、句點果斷下降，展現專業自信！', sample: 'In terms of accuracy, we hit ninety-nine percent.' }
+    ];
+
+    const CC_SPEAK_PROMPTS = [
+      // WORK (12)
+      { id: 'w1', cat: 'work', formula: "Today, I'd like to share [主題] regarding [專案].", task: '假裝今天 1-on-1 開場，用這句公式向主管簡介你這週最重要的一項工作進度，再補 1 句原因或目前狀態！', keywords: ['a quick update', 'our automation progress', 'the timeline'], sample: "Today, I'd like to share a quick update regarding our automation progress. Everything is right on track for Friday." },
+      { id: 'w2', cat: 'work', formula: "In terms of [面向], [結論／數據].", task: '從「效率、準確度、時間成本」挑 1～2 個面向，用這句評量你最近完成的一項任務！', keywords: ['efficiency', 'data accuracy', 'manual effort'], sample: "In terms of efficiency, this new workflow saves our team over three hours every single week." },
+      { id: 'w3', cat: 'work', formula: "Instead of [舊做法 V-ing], we can [新做法].", task: '提出一個改善提案：對比「原本手動／耗時的做法」與「更聰明的新做法」，語氣要堅定！', keywords: ['copying data manually', 'waiting for emails', 'automate the check'], sample: "Instead of checking every spreadsheet manually, we can use a script to flag issues automatically." },
+      { id: 'w4', cat: 'work', formula: "Over the past [時間], I've [已完成成果].", task: '練習向老闆或同事匯報這幾週的累積成果（注意搭配現在完成式 have + V-pp）！', keywords: ['few weeks', 'streamlined the process', 'reduced errors'], sample: "Over the past few weeks, I've streamlined our weekly reporting process and cut manual work in half." },
+      { id: 'w5', cat: 'work', formula: "This helps our team [動詞原形] + [具體效益].", task: '說明你做的工具、報表或協調工作，具體幫團隊帶來什麼好處！', keywords: ['keep track of', 'respond faster', 'avoid bottlenecks'], sample: "This dashboard helps our team keep track of urgent orders in real time and avoid bottlenecks." },
+      { id: 'w6', cat: 'work', formula: "Just to make sure we're aligned, [確認事項]?", task: '會議快結束前，用這句展現高階職場溝通力：複述並確認下一步負責人與截止日！', keywords: ['the next step', 'by Friday afternoon', 'on the same page'], sample: "Just to make sure we're aligned, I'll send the revised summary by Friday afternoon, right?" },
+      { id: 'w7', cat: 'work', formula: "As a result, [正向成果或影響].", task: '先說 1 句你採取的行動，接著用 As a result 漂亮收尾，強調帶來的改變！', keywords: ['response time dropped', 'much smoother', 'higher confidence'], sample: "We reorganized our shared folder. As a result, everyone can find the latest file in seconds." },
+      { id: 'w8', cat: 'work', formula: "What if we [假設提案], so that [好處]?", task: '在討論卡關時，用 What if 拋出一個建設性點子，邀請對方一起思考！', keywords: ['set up a template', 'review it weekly', 'save everyone time'], sample: "What if we set up a shared template, so that no one has to rebuild the report from scratch?" },
+      { id: 'w9', cat: 'work', formula: "One challenge we ran into was [問題], so we [解法].", task: '誠實又專業地報告遇到的阻礙＋你已經想好的解法（展現主動解決問題的自信）！', keywords: ['a formatting delay', 'missing data', 'sorted it out'], sample: "One challenge we ran into was inconsistent file naming, so we added an automatic validation rule." },
+      { id: 'w10', cat: 'work', formula: "I'll follow up with [對象] and get back to you by [時間].", task: '當對方問了一個你需要再確認的問題，不慌張、用這句自信接球並給出明確回覆時間！', keywords: ['the vendor', 'end of the day', 'double-check the numbers'], sample: "Let me double-check those numbers. I'll follow up with the vendor and get back to you by tomorrow noon." },
+      { id: 'w11', cat: 'work', formula: "From [起點 V-ing] to [終點 V-ing], [整體涵蓋範圍].", task: '用「從 A 到 B」一句話漂亮總結你負責的專案全貌！', keywords: ['receiving raw files', 'monitoring final output', 'end-to-end'], sample: "From receiving raw files to monitoring final output, our system now handles the whole workflow end-to-end." },
+      { id: 'w12', cat: 'work', formula: "Feel free to [動作] if [條件].", task: '用最自然親切的外商句型為簡報或討論收尾，開放對方提問！', keywords: ['jump in', 'reach out anytime', 'have any questions'], sample: "That wraps up my part. Feel free to jump in if you have any questions or feedback!" },
+
+      // LIFE (10)
+      { id: 'l1', cat: 'life', formula: "I wake up feeling [情緒/狀態] because [理由].", task: '聊聊你今天早上的心情或最近讓你覺得很感恩、很充實的一件小事！', keywords: ['grateful', 'energized', 'a peaceful morning'], sample: "I woke up feeling really grateful today because I had a peaceful morning and a great cup of coffee." },
+      { id: 'l2', cat: 'life', formula: "Lately, I've been focusing on [習慣/目標].", task: '跟朋友聊近況：分享你最近正在培養的新習慣（例如每天練 20 分鐘英文或運動）！', keywords: ['speaking English aloud', 'staying consistent', 'taking better care'], sample: "Lately, I've been focusing on speaking English aloud for twenty minutes a day, and it's getting much easier." },
+      { id: 'l3', cat: 'life', formula: "To be honest, at first [起初感覺], but now [現在改變].", task: '分享一件你「一開始覺得很難、但現在越來越順手」的事情！', keywords: ['a bit nervous', 'much more comfortable', 'paid off'], sample: "To be honest, at first I felt a bit nervous hearing my own voice, but now I feel much more comfortable." },
+      { id: 'l4', cat: 'life', formula: "Let them [別人的選擇], and let me [我能掌控的事].", task: '套用 Let Them 理論：說一件你決定不再為別人內耗、要把專注力拉回自己的事！', keywords: ['have their opinion', 'protect my peace', 'focus on what matters'], sample: "If someone disagrees, let them have their opinion. Let me protect my peace and focus on what matters." },
+      { id: 'l5', cat: 'life', formula: "In the middle of [忙碌日常], I like to [放鬆方式].", task: '描述你在忙碌生活中，怎麼幫自己喘口氣、重新充電！', keywords: ['a busy week', 'listen to music', 'take a short walk'], sample: "In the middle of a busy week, I like to put on my favorite song and take a short walk outside." },
+      { id: 'l6', cat: 'life', formula: "I can't help [V-ing] whenever [情境].", task: '用超道地的 I can\'t help + V-ing 講一件你「每次遇到就忍不住…」的有趣習慣！', keywords: ['smiling', 'humming along', 'checking my list'], sample: "I can't help humming along whenever Ed Sheeran or Bryan Adams comes on the playlist." },
+      { id: 'l7', cat: 'life', formula: "Right now, I'm in the middle of [正在做的事].", task: '練習英文自言自語 (Self-Talk)：直接描述你眼前此刻正在做的事與等一下的計畫！', keywords: ['practicing my speaking', 'wrapping up dinner', 'getting ready for bed'], sample: "Right now, I'm practicing my English speaking at my desk, and after this I'm going to relax with some tea." },
+      { id: 'l8', cat: 'life', formula: "It really makes a difference when [好習慣/好行為].", task: '說一個你親身體驗過「做了之後真的差很多」的生活或學習小秘訣！', keywords: ['practice step by step', 'speak louder', 'sleep early'], sample: "It really makes a huge difference when you slow down and pronounce every ending sound clearly." },
+      { id: 'l9', cat: 'life', formula: "I'm really looking forward to [期待的事 V-ing / N]!", task: '分享一件你接下來最期待的旅行、聚餐或個人里程碑（注意 to 後接 V-ing 或名詞）！', keywords: ['visiting Hokkaido', 'spending a month in Australia', 'trying local food'], sample: "I'm really looking forward to visiting Hokkaido in January and trying all the fresh local food!" },
+      { id: 'l10', cat: 'life', formula: "Step by step, I'm getting used to [新技能 V-ing].", task: '給自己一句充滿力量的肯定句：說說你正在一步步適應的新能力！', keywords: ['thinking in English', 'presenting with confidence', 'shadowing native audio'], sample: "Step by step, I'm getting used to thinking directly in English without translating every single word." },
+
+      // TRAVEL & AUSTRALIA (8)
+      { id: 't1', cat: 'travel', formula: "Excuse me, could you confirm [機場/登機問題]?", task: '情境模擬：你在機場聽到廣播不太確定登機門有沒有改，禮貌且自信地向地勤人員確認！', keywords: ['the departure gate', 'boarding time', 'Flight 155'], sample: "Excuse me, could you confirm whether the departure gate for Flight 155 has changed?" },
+      { id: 't2', cat: 'travel', formula: "I'd like to [餐廳/飯店需求], please. Would it be possible to [額外請求]?", task: '情境模擬：在北海道飯店 Check-in 或澳洲咖啡廳點餐，禮貌提出一個小請求（靠窗位、少冰、延遲退房）！', keywords: ['check in', 'a table by the window', 'oat milk instead'], sample: "I'd like to order a flat white, please. Would it be possible to have oat milk instead of regular milk?" },
+      { id: 't3', cat: 'travel', formula: "Could you recommend [推薦項目] around here?", task: '情境模擬：跟澳洲或日本當地人聊天，請對方推薦附近最道地的美食或私房景點！', keywords: ['a great coffee spot', 'local dishes', 'within walking distance'], sample: "Hi! It's my first time in town — could you recommend a great local coffee spot within walking distance?" },
+      { id: 't4', cat: 'travel', formula: "I'm here for [停留時間] — partly for [目的1] and partly for [目的2].", task: '情境模擬：澳洲海關或新認識的朋友問你來做什麼，自然流暢介紹你的「旅遊＋遠距工作」行程！', keywords: ['about a month', 'remote work', 'exploring the coast'], sample: "I'm staying in Australia for about a month — partly for remote work and partly for exploring the coast." },
+      { id: 't5', cat: 'travel', formula: "Sorry, I didn't quite catch that. Could you [請對方放慢/重複]?", task: '情境模擬：遇到語速很快的澳洲口音沒聽清楚時，不慌張、大方用這句優雅請對方再說一次！', keywords: ['say that again a bit slower', 'write it down', 'repeat the platform number'], sample: "Sorry, I didn't quite catch that. Could you say that again a bit slower, please?" },
+      { id: 't6', cat: 'travel', formula: "What I love most about [城市/文化] is [原因].", task: '情境模擬：跟外國朋友閒聊時，分享你最喜歡某個地方（台灣、日本或澳洲）的特色！', keywords: ['the relaxed vibe', 'friendly people', 'beautiful scenery'], sample: "What I love most about traveling is meeting friendly people and experiencing the relaxed local vibe." },
+      { id: 't7', cat: 'travel', formula: "I have a quick question about [交通/票券/行李].", task: '情境模擬：在車站或租車櫃檯，清楚禮貌地詢問轉乘方式或行李寄放規定！', keywords: ['the airport train', 'luggage storage', 'transferring at the next stop'], sample: "Hi there, I have a quick question about the airport train — do I need to transfer at the next stop?" },
+      { id: 't8', cat: 'travel', formula: "Thank you so much for [對方的幫忙]! Have a [祝福語]!", task: '情境模擬：獲得店員、司機或同事幫助後，用溫暖燦爛的英文道謝收尾（微笑＋放大音量）！', keywords: ['your help', 'being so patient', 'wonderful rest of your day'], sample: "Thank you so much for being so patient and helpful! Have a wonderful rest of your day!" }
+    ];
+
+    let ccState = {
+      track: 'work',
+      hubExpanded: true,
+      pickSeed: 0,
+      studioCat: 'all',
+      studioIdx: 0,
+      showStudioSample: false,
+      selectedStars: 4,
+      checksByDate: {}, // { 'YYYY-MM-DD': { s1:bool, s2:bool, s3:bool, s4:bool } }
+      totalSpeakCount: 0,
+      logs: [] // [{ date, formula, stars, transcript }]
+    };
+
+    let ccMediaRec = null;
+    let ccRecChunks = [];
+    let ccRecUrl = null;
+    let ccRecTimer = null;
+    let ccRecSecLeft = 30;
+    let ccIsRecording = false;
+    let ccLiveRecog = null;
+    let ccLiveTranscript = '';
+
+    function loadCcState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CC);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          ccState = Object.assign({}, ccState, parsed);
+          if (!ccState.checksByDate) ccState.checksByDate = {};
+          if (!Array.isArray(ccState.logs)) ccState.logs = [];
+        }
+      } catch (e) {}
+    }
+
+    function saveCcState() {
+      try { localStorage.setItem(STORAGE_KEY_CC, JSON.stringify(ccState)); } catch (e) {}
+    }
+
+    function getCcTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getCcDayIndex() {
+      const d = new Date();
+      return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
+    }
+
+    function calcCcStreak() {
+      const now = new Date();
+      let streak = 0;
+      for (let off = 0; off < 365; off++) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - off);
+        const k = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        const rec = ccState.checksByDate[k] || {};
+        const doneAny = Object.values(rec).some(Boolean);
+        // Also count Study Plan check-ins so streaks stay encouraging & unified!
+        const planRec = (typeof planState !== 'undefined' && planState.checksByDate && planState.checksByDate[k]) ? planState.checksByDate[k] : {};
+        const planAny = Object.values(planRec).some(Boolean);
+        if (doneAny || planAny) {
+          streak++;
+        } else if (off === 0) {
+          continue; // Today hasn't been checked in yet; don't break yesterday's streak
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function getDaily3SentencePicks() {
+      const track = CC_TRACKS[ccState.track] || CC_TRACKS.work;
+      const picks = [];
+      if (!window.ALL_BOOKS_DATA || !BOOK_CATALOG) return picks;
+
+      const daySeed = getCcDayIndex() + (ccState.pickSeed || 0);
+      const candidates = [];
+
+      track.books.forEach(bid => {
+        const meta = BOOK_CATALOG.find(b => b.id === bid);
+        const bookObj = window.ALL_BOOKS_DATA[bid];
+        if (!meta || !bookObj) return;
+        const prog = JSON.parse(localStorage.getItem(meta.keys.progress) || '{"mastered":{}}');
+        const mastered = prog.mastered || {};
+        Object.entries(bookObj).forEach(([chKey, ch]) => {
+          (ch.sentences || []).forEach(s => {
+            if (!mastered[s.id] && s.eng && s.eng.trim().split(/\s+/).length >= 5) {
+              candidates.push({ bookId: bid, bookShort: meta.shortTitle, chKey, sent: s });
+            }
+          });
+        });
+      });
+
+      if (candidates.length === 0) return picks;
+      const start = (daySeed * 3) % candidates.length;
+      for (let i = 0; i < Math.min(3, candidates.length); i++) {
+        picks.push(candidates[(start + i) % candidates.length]);
+      }
+      return picks;
+    }
+
+    window.setConfidenceTrack = function(trackId) {
+      if (!CC_TRACKS[trackId]) return;
+      ccState.track = trackId;
+      ccState.pickSeed = 0;
+      saveCcState();
+      renderConfidenceHub();
+    };
+
+    window.shuffleDaily3Picks = function() {
+      ccState.pickSeed = (ccState.pickSeed || 0) + 1;
+      saveCcState();
+      renderConfidenceHub();
+    };
+
+    window.toggleCcHubExpand = function() {
+      ccState.hubExpanded = !ccState.hubExpanded;
+      saveCcState();
+      renderConfidenceHub();
+    };
+
+    window.toggleCcStepDone = function(stepKey) {
+      const tk = getCcTodayKey();
+      if (!ccState.checksByDate[tk]) ccState.checksByDate[tk] = {};
+      ccState.checksByDate[tk][stepKey] = !ccState.checksByDate[tk][stepKey];
+      saveCcState();
+      renderConfidenceHub();
+    };
+
+    window.jumpToDailyPick = function(bookId, chKey, sentId) {
+      if (!window.ALL_BOOKS_DATA || !window.ALL_BOOKS_DATA[bookId]) return;
+      openBook(bookId);
+      if (chKey && window.bookData && window.bookData[chKey]) {
+        currentChapterKey = chKey;
+        renderChapters();
+        renderSentenceList(false);
+        const sents = window.bookData[chKey].sentences || [];
+        const idx = sents.findIndex(s => Number(s.id) === Number(sentId));
+        if (idx !== -1) selectSentence(sents[idx], idx);
+      }
+      switchTab('practice');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openConfidenceStudio = function(preferredCat) {
+      if (preferredCat) ccState.studioCat = preferredCat;
+      else if (ccState.track) ccState.studioCat = ccState.track;
+      saveCcState();
+      if (typeof openStudyPlan === 'function') openStudyPlan();
+      renderConfidenceStudio();
+      setTimeout(() => {
+        const el = document.getElementById('confidence-studio-card');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    };
+
+    window.renderConfidenceHub = function() {
+      const card = document.getElementById('confidence-hub-card');
+      if (!card) return;
+      const tk = getCcTodayKey();
+      const checks = ccState.checksByDate[tk] || {};
+      const doneCnt = ['s1', 's2', 's3', 's4'].filter(k => !!checks[k]).length;
+      const pct = Math.round((doneCnt / 4) * 100);
+      const streak = calcCcStreak();
+      const warmup = CC_PRON_WARMUPS[getCcDayIndex() % CC_PRON_WARMUPS.length];
+      const picks = getDaily3SentencePicks();
+      const track = CC_TRACKS[ccState.track] || CC_TRACKS.work;
+
+      const firstPickAction = picks.length > 0
+        ? `jumpToDailyPick('${picks[0].bookId}', '${escapeSyntaxHtml(picks[0].chKey)}', ${picks[0].sent.id})`
+        : `openBook('${track.books[0]}')`;
+
+      const picksListHtml = picks.length > 0
+        ? picks.map((pk, idx) => `
+            <div class="cc-pick-row" onclick="jumpToDailyPick('${pk.bookId}', '${escapeSyntaxHtml(pk.chKey)}', ${pk.sent.id})">
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-size: 0.7rem; font-weight: 800; color: var(--primary);">第 ${idx + 1} 句 · ${escapeSyntaxHtml(pk.bookShort)} (#${pk.sent.id})</div>
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeSyntaxHtml(pk.sent.eng)}</div>
+                ${pk.sent.chi ? `<div style="font-size: 0.73rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeSyntaxHtml(pk.sent.chi)}</div>` : ''}
+              </div>
+              <span style="font-size: 0.74rem; font-weight: 800; color: var(--primary); white-space: nowrap;">開練 ➔</span>
+            </div>
+          `).join('')
+        : '<div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.35rem;">🎉 這條路徑的句子您都練得超熟了！試試切換其他路徑或進即興開口實戰室！</div>';
+
+      card.innerHTML = `
+        <div class="cc-hub-hdr">
+          <div>
+            <h3 class="cc-hub-title">
+              <span>🎯 今日 20 分鐘自信開口閉環</span>
+              <span style="font-size: 0.75rem; color: #10b981; font-weight: 800;">${doneCnt}/4 關 (${pct}%)</span>
+            </h3>
+            <div style="font-size: 0.77rem; color: var(--text-muted); margin-top: 0.18rem;">不用煩惱 19 本書從哪開始！每天照這 4 步驟練透 3 句＋即興開口 30 秒，穩定養出開口底氣：</div>
+          </div>
+          <div class="cc-badge-row">
+            <span class="cc-pill-stat fire">🔥 連續 ${streak} 天</span>
+            <span class="cc-pill-stat mic">🎙️ 即興開口 ${ccState.totalSpeakCount || 0} 次</span>
+            <button type="button" class="speed-btn" onclick="toggleCcHubExpand()" style="font-size: 0.72rem; padding: 0.18rem 0.52rem;">
+              ${ccState.hubExpanded ? '收合 ▲' : '展開導航 ▼'}
+            </button>
+          </div>
+        </div>
+
+        <div style="height: 6px; background: var(--border-color); border-radius: 99px; overflow: hidden; margin-bottom: ${ccState.hubExpanded ? '0.65rem' : '0'};">
+          <div style="height: 100%; width: ${pct}%; background: linear-gradient(90deg, #4f46e5, #0d9488, #10b981); transition: width 0.25s;"></div>
+        </div>
+
+        <div style="display: ${ccState.hubExpanded ? 'block' : 'none'};">
+          <div class="cc-track-row">
+            ${Object.values(CC_TRACKS).map(tr => `
+              <button type="button" class="cc-track-btn ${ccState.track === tr.id ? 'active' : ''}" onclick="setConfidenceTrack('${tr.id}')">${tr.label}</button>
+            `).join('')}
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: -0.35rem; margin-bottom: 0.5rem;">🧭 <strong>當前主戰場：</strong>${track.desc}</div>
+
+          <div class="cc-steps-grid">
+            <div class="cc-step-tile ${checks.s1 ? 'done' : ''}">
+              <div>
+                <div class="cc-step-top">
+                  <span style="font-size:0.7rem; font-weight:800; color:#4f46e5;">STEP 1 · 3 分鐘</span>
+                  <button type="button" class="cc-step-chk" onclick="toggleCcStepDone('s1')" title="標記已完成">${checks.s1 ? '✓' : ''}</button>
+                </div>
+                <div class="cc-step-name" style="margin-top:0.2rem;">👄 口腔暖機</div>
+                <div class="cc-step-desc" style="margin-top:0.18rem;">今日焦點：<strong>${escapeSyntaxHtml(warmup.focus)}</strong><br>${escapeSyntaxHtml(warmup.tip)}</div>
+              </div>
+              <div style="display:flex; gap:0.3rem;">
+                <button type="button" class="speed-btn" style="padding:0.25rem 0.45rem; font-size:0.72rem;" data-chunk-text="${escapeSyntaxHtml(warmup.sample)}" onclick="speakSyntaxChunk(this.dataset.chunkText)" title="聽今日暖身示範句">🔊</button>
+                <a class="cc-go-btn" href="pronunciation_coach.html" onclick="if(!ccState.checksByDate[getCcTodayKey()]?.s1) toggleCcStepDone('s1');">發音教練 ➔</a>
+              </div>
+            </div>
+
+            <div class="cc-step-tile ${checks.s2 ? 'done' : ''}">
+              <div>
+                <div class="cc-step-top">
+                  <span style="font-size:0.7rem; font-weight:800; color:#0d9488;">STEP 2 · 6 分鐘</span>
+                  <button type="button" class="cc-step-chk" onclick="toggleCcStepDone('s2')" title="標記已完成">${checks.s2 ? '✓' : ''}</button>
+                </div>
+                <div class="cc-step-name" style="margin-top:0.2rem;">🔬 3 句跟讀＋片語</div>
+                <div class="cc-step-desc" style="margin-top:0.18rem;">聽原音 2 遍 ➔ 看句型骨架與片語 ➔ 大聲跟讀達 85 分！</div>
+              </div>
+              <button type="button" class="cc-go-btn teal" onclick="${firstPickAction}">開練今日第 1 句 ➔</button>
+            </div>
+
+            <div class="cc-step-tile ${checks.s3 ? 'done' : ''}">
+              <div>
+                <div class="cc-step-top">
+                  <span style="font-size:0.7rem; font-weight:800; color:#0284c7;">STEP 3 · 6 分鐘</span>
+                  <button type="button" class="cc-step-chk" onclick="toggleCcStepDone('s3')" title="標記已完成">${checks.s3 ? '✓' : ''}</button>
+                </div>
+                <div class="cc-step-name" style="margin-top:0.2rem;">🧠 脫稿盲背固化</div>
+                <div class="cc-step-desc" style="margin-top:0.18rem;">跑完四階梯消字（Step 1➔4 盲背點亮）＋刷今日 SRS 複習！</div>
+              </div>
+              <a class="cc-go-btn" style="background:#0284c7;" href="sentence_memory_coach.html" onclick="if(!ccState.checksByDate[getCcTodayKey()]?.s3) toggleCcStepDone('s3');">背句教練 ➔</a>
+            </div>
+
+            <div class="cc-step-tile ${checks.s4 ? 'done' : ''}">
+              <div>
+                <div class="cc-step-top">
+                  <span style="font-size:0.7rem; font-weight:800; color:#be185d;">STEP 4 · 5 分鐘</span>
+                  <button type="button" class="cc-step-chk" onclick="toggleCcStepDone('s4')" title="標記已完成">${checks.s4 ? '✓' : ''}</button>
+                </div>
+                <div class="cc-step-name" style="margin-top:0.2rem;">🎙️ 30 秒即興開口</div>
+                <div class="cc-step-desc" style="margin-top:0.18rem;">抽 1 個萬用公式，換成<strong>您自己今天的事</strong>，錄音回放練自信！</div>
+              </div>
+              <button type="button" class="cc-go-btn rose" onclick="openConfidenceStudio()">開始即興錄音 ➔</button>
+            </div>
+          </div>
+
+          <div class="cc-picks-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+              <span style="font-size:0.78rem; font-weight:800; color:var(--text-main);">📌 今日推薦精練 3 句（點任一句直接進場跟讀＋看句型與片語）：</span>
+              <button type="button" class="speed-btn" onclick="shuffleDaily3Picks()" style="font-size:0.71rem; padding:0.14rem 0.5rem;">🔄 換 3 句</button>
+            </div>
+            ${picksListHtml}
+          </div>
+        </div>
+      `;
+    };
+
+    // ====== 30-Sec Improvised Speaking Studio Logic ======
+    function getFilteredStudioPrompts() {
+      if (ccState.studioCat === 'all') return CC_SPEAK_PROMPTS;
+      return CC_SPEAK_PROMPTS.filter(p => p.cat === ccState.studioCat);
+    }
+
+    window.setStudioPromptCat = function(cat) {
+      ccState.studioCat = cat;
+      ccState.studioIdx = 0;
+      ccState.showStudioSample = false;
+      saveCcState();
+      renderConfidenceStudio();
+    };
+
+    window.stepStudioPrompt = function(delta) {
+      const list = getFilteredStudioPrompts();
+      if (!list.length) return;
+      ccState.studioIdx = (ccState.studioIdx + delta + list.length) % list.length;
+      ccState.showStudioSample = false;
+      ccLiveTranscript = '';
+      renderConfidenceStudio();
+    };
+
+    window.pickRandomStudioPrompt = function() {
+      const list = getFilteredStudioPrompts();
+      if (list.length <= 1) return;
+      let next = Math.floor(Math.random() * list.length);
+      if (next === ccState.studioIdx) next = (next + 1) % list.length;
+      ccState.studioIdx = next;
+      ccState.showStudioSample = false;
+      ccLiveTranscript = '';
+      renderConfidenceStudio();
+    };
+
+    window.toggleStudioSample = function() {
+      ccState.showStudioSample = !ccState.showStudioSample;
+      renderConfidenceStudio();
+    };
+
+    window.setStudioConfidenceStars = function(n) {
+      ccState.selectedStars = n;
+      saveCcState();
+      renderConfidenceStudio();
+    };
+
+    window.toggleStudioRecording = async function() {
+      if (ccIsRecording) {
+        stopStudioRecording();
+        return;
+      }
+      stopAllAudio();
+      ccRecChunks = [];
+      ccLiveTranscript = '';
+      ccRecSecLeft = 30;
+
+      // Start MediaRecorder for real self-voice playback
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+          ccMediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+          ccMediaRec.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) ccRecChunks.push(ev.data);
+          };
+          ccMediaRec.onstop = () => {
+            try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            if (ccRecChunks.length > 0) {
+              if (ccRecUrl) { try { URL.revokeObjectURL(ccRecUrl); } catch (e) {} }
+              const blob = new Blob(ccRecChunks, { type: ccMediaRec.mimeType || 'audio/webm' });
+              ccRecUrl = URL.createObjectURL(blob);
+            }
+            renderConfidenceStudio();
+          };
+          ccMediaRec.start();
+        } catch (err) {
+          alert('⚠️ 無法取得麥克風權限，請在瀏覽器網址列允許麥克風存取，或改用「常駐麥克風」後再試！');
+          return;
+        }
+      } else {
+        alert('⚠️ 此瀏覽器不支援直接錄音，請使用 Chrome / Edge / Safari 開啟！');
+        return;
+      }
+
+      // Optional parallel SpeechRecognition for live English transcript
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          ccLiveRecog = new SR();
+          ccLiveRecog.lang = 'en-US';
+          ccLiveRecog.continuous = true;
+          ccLiveRecog.interimResults = true;
+          ccLiveRecog.onresult = (ev) => {
+            let txt = '';
+            for (let i = 0; i < ev.results.length; i++) {
+              txt += ev.results[i][0].transcript + ' ';
+            }
+            ccLiveTranscript = txt.trim();
+            const trEl = document.getElementById('cc-live-transcript');
+            if (trEl) trEl.textContent = ccLiveTranscript || '🎙️ 正在聆聽您的英文...';
+          };
+          ccLiveRecog.onerror = () => {};
+          ccLiveRecog.start();
+        } catch (e) {}
+      }
+
+      ccIsRecording = true;
+      renderConfidenceStudio();
+
+      ccRecTimer = setInterval(() => {
+        ccRecSecLeft--;
+        const tEl = document.getElementById('cc-rec-countdown');
+        const bEl = document.getElementById('cc-rec-bar');
+        if (tEl) tEl.textContent = `🔴 錄音中 · 剩餘 ${ccRecSecLeft} 秒（大聲自然說，不用怕小錯！）`;
+        if (bEl) bEl.style.width = `${Math.round(((30 - ccRecSecLeft) / 30) * 100)}%`;
+        if (ccRecSecLeft <= 0) {
+          stopStudioRecording();
+        }
+      }, 1000);
+    };
+
+    function stopStudioRecording() {
+      ccIsRecording = false;
+      if (ccRecTimer) { clearInterval(ccRecTimer); ccRecTimer = null; }
+      if (ccLiveRecog) { try { ccLiveRecog.stop(); } catch (e) {} ccLiveRecog = null; }
+      if (ccMediaRec && ccMediaRec.state !== 'inactive') {
+        try { ccMediaRec.stop(); } catch (e) {}
+      } else {
+        renderConfidenceStudio();
+      }
+    }
+
+    window.completeStudioSpeakingCheckin = function() {
+      const list = getFilteredStudioPrompts();
+      const prompt = list[ccState.studioIdx] || CC_SPEAK_PROMPTS[0];
+      const tk = getCcTodayKey();
+      if (!ccState.checksByDate[tk]) ccState.checksByDate[tk] = {};
+      ccState.checksByDate[tk].s4 = true;
+      ccState.totalSpeakCount = (ccState.totalSpeakCount || 0) + 1;
+      ccState.logs.unshift({
+        date: tk,
+        formula: prompt.formula,
+        stars: ccState.selectedStars || 4,
+        transcript: ccLiveTranscript ? ccLiveTranscript.slice(0, 140) : '（已完成語音開口練習與回放）'
+      });
+      if (ccState.logs.length > 15) ccState.logs = ccState.logs.slice(0, 15);
+      saveCcState();
+      renderConfidenceHub();
+      renderConfidenceStudio();
+      try { speakSyntaxChunk('Awesome job! Your English confidence is growing every single day.'); } catch (e) {}
+    };
+
+    window.renderConfidenceStudio = function() {
+      const body = document.getElementById('confidence-studio-body');
+      if (!body) return;
+      ['all', 'work', 'life', 'travel'].forEach(c => {
+        const b = document.getElementById(`cc-studio-cat-${c}`);
+        if (b) b.classList.toggle('active', ccState.studioCat === c);
+      });
+
+      const list = getFilteredStudioPrompts();
+      if (!list.length) return;
+      if (ccState.studioIdx >= list.length) ccState.studioIdx = 0;
+      const p = list[ccState.studioIdx];
+      const catLabel = p.cat === 'work' ? '💼 職場簡報' : (p.cat === 'life' ? '🏠 日常思考' : '✈️ 旅遊澳洲');
+
+      const sampleHtml = ccState.showStudioSample
+        ? `<div style="margin-top:0.55rem; padding:0.5rem 0.68rem; border-radius:10px; background:var(--card-bg); border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <div style="font-size:0.84rem; font-weight:700; color:var(--text-main);">🗣️ 參考示範：${escapeSyntaxHtml(p.sample)}</div>
+            <button type="button" class="speed-btn" data-chunk-text="${escapeSyntaxHtml(p.sample)}" onclick="speakSyntaxChunk(this.dataset.chunkText)">🔊 聽示範發音</button>
+          </div>`
+        : '';
+
+      const audioHtml = ccRecUrl && !ccIsRecording
+        ? `<div style="margin-top:0.55rem; padding:0.55rem 0.7rem; border-radius:10px; background:var(--card-bg); border:1.5px solid #10b981;">
+            <div style="font-size:0.77rem; font-weight:800; color:#059669; margin-bottom:0.35rem;">🎧 剛剛的錄音已就緒！按下播放聽聽看自己開口說英文的自信聲音：</div>
+            <audio controls src="${ccRecUrl}" style="width:100%; height:36px;"></audio>
+          </div>`
+        : '';
+
+      const recentLogsHtml = (ccState.logs && ccState.logs.length > 0)
+        ? `<div style="margin-top:0.75rem;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--text-muted); margin-bottom:0.35rem;">🏆 最近自信開口紀錄（已累計 ${ccState.totalSpeakCount || 0} 次實戰輸出）：</div>
+            <div style="display:flex; flex-direction:column; gap:0.35rem;">
+              ${ccState.logs.slice(0, 4).map(lg => `
+                <div class="cc-log-item">
+                  <div style="display:flex; justify-content:space-between; gap:0.4rem; flex-wrap:wrap;">
+                    <strong style="color:var(--primary);">${escapeSyntaxHtml(lg.formula)}</strong>
+                    <span style="color:#d97706; font-weight:800;">${'⭐'.repeat(lg.stars || 4)} · ${escapeSyntaxHtml(lg.date)}</span>
+                  </div>
+                  <div style="color:var(--text-muted); margin-top:0.12rem;">${escapeSyntaxHtml(lg.transcript)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`
+        : '';
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+          <span style="font-size:0.78rem; font-weight:800; color:#0d9488;">${catLabel} · 第 ${ccState.studioIdx + 1} / ${list.length} 題 · 累計完成 ${ccState.totalSpeakCount || 0} 次即興開口</span>
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+            <button type="button" class="speed-btn" onclick="stepStudioPrompt(-1)">◀ 上一題</button>
+            <button type="button" class="speed-btn" onclick="stepStudioPrompt(1)">下一題 ▶</button>
+            <button type="button" class="speed-btn active" onclick="pickRandomStudioPrompt()">🎲 隨機換一題</button>
+          </div>
+        </div>
+
+        <div class="cc-studio-prompt">
+          <div style="font-size:0.72rem; font-weight:800; color:var(--primary); margin-bottom:0.25rem;">📐 今日萬用開口公式（點擊下方關鍵字積木可先聽發音）：</div>
+          <div class="cc-formula-banner">${escapeSyntaxHtml(p.formula)}</div>
+          <div style="font-size:0.87rem; font-weight:700; color:var(--text-main); line-height:1.5;">🎯 任務：${escapeSyntaxHtml(p.task)}</div>
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.5rem;">
+            ${p.keywords.map(kw => `<button type="button" class="cc-kw-chip" data-chunk-text="${escapeSyntaxHtml(kw)}" onclick="speakSyntaxChunk(this.dataset.chunkText)">🔊 ${escapeSyntaxHtml(kw)}</button>`).join('')}
+            <button type="button" class="speed-btn" onclick="toggleStudioSample()" style="font-size:0.74rem;">${ccState.showStudioSample ? '🙈 隱藏參考示範' : '👀 偷看母語示範句'}</button>
+          </div>
+          ${sampleHtml}
+        </div>
+
+        <div class="cc-rec-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.55rem;">
+            <button type="button" class="cc-rec-btn ${ccIsRecording ? 'recording' : ''}" onclick="toggleStudioRecording()">
+              <i class="fas ${ccIsRecording ? 'fa-stop' : 'fa-microphone'}"></i>
+              <span>${ccIsRecording ? '⏹️ 停止錄音並試聽' : '🎙️ 開始 30 秒開口錄音挑戰'}</span>
+            </button>
+            <div id="cc-rec-countdown" style="font-size:0.8rem; font-weight:800; color:${ccIsRecording ? '#dc2626' : 'var(--text-muted)'};">
+              ${ccIsRecording ? `🔴 錄音中 · 剩餘 ${ccRecSecLeft} 秒（大聲自然說，不用怕小錯！）` : '💡 心法：音量故意放大 20%、語速放慢，把公式換成您自己的故事連講 2～3 句！'}
+            </div>
+          </div>
+
+          <div style="height:6px; background:var(--border-color); border-radius:99px; overflow:hidden; margin-top:0.55rem;">
+            <div id="cc-rec-bar" style="height:100%; width:${ccIsRecording ? Math.round(((30 - ccRecSecLeft) / 30) * 100) : 0}%; background:linear-gradient(90deg, #10b981, #ef4444); transition:width 0.3s;"></div>
+          </div>
+
+          <div id="cc-live-transcript" style="margin-top:0.5rem; padding:0.45rem 0.6rem; border-radius:8px; background:var(--card-bg); border:1px dashed var(--border-color); font-size:0.8rem; color:var(--text-main); min-height:2rem;">
+            ${ccLiveTranscript ? `📝 即時語音辨識：${escapeSyntaxHtml(ccLiveTranscript)}` : (ccIsRecording ? '🎙️ 正在聆聽您的英文，請放膽開口說...' : '📝 按下錄音後，這裡會即時顯示您說出的英文（方便事後檢視流暢度）')}
+          </div>
+
+          ${audioHtml}
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.6rem; padding-top:0.55rem; border-top:1px dashed var(--border-color);">
+            <div style="display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap;">
+              <span style="font-size:0.76rem; font-weight:800; color:var(--text-muted);">這次開口自信度：</span>
+              ${[1,2,3,4,5].map(n => `<button type="button" class="cc-star-btn ${ccState.selectedStars === n ? 'active' : ''}" onclick="setStudioConfidenceStars(${n})">${n}⭐</button>`).join('')}
+            </div>
+            <button type="button" class="cc-go-btn rose" style="width:auto; padding:0.46rem 0.95rem; font-size:0.8rem;" onclick="completeStudioSpeakingCheckin()">
+              ✅ 完成本次開口挑戰並打卡
+            </button>
+          </div>
+        </div>
+
+        ${recentLogsHtml}
+      `;
+    };
+
+    loadCcState();
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
