@@ -2199,6 +2199,178 @@
       line-height: 1.45;
     }
 
+    /* ====== Fill-in-the-Blank Pattern Substitution Lab (#view-cloze) ====== */
+    .clz-hero {
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 52%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .clz-hero h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .clz-hero p { margin: 0.3rem 0 0; font-size: 0.82rem; color: #e0e7ff; line-height: 1.5; }
+    .clz-stage-box {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.06), rgba(13, 148, 136, 0.06));
+      border: 2px solid rgba(124, 58, 237, 0.28);
+      border-radius: 16px;
+      padding: 1.05rem 1.1rem;
+      margin: 0.7rem 0;
+    }
+    .clz-eng-stage {
+      font-size: 1.26rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.75;
+      word-break: break-word;
+    }
+    .clz-blank-slot {
+      display: inline-block;
+      padding: 0.06rem 0.62rem;
+      margin: 0.1rem 0.16rem;
+      border-radius: 10px;
+      border: 2px dashed #7c3aed;
+      background: rgba(124, 58, 237, 0.11);
+      color: #6d28d9;
+      font-size: 0.96rem;
+      font-weight: 800;
+      transition: all 0.18s;
+      vertical-align: baseline;
+    }
+    body.dark-mode .clz-blank-slot {
+      background: rgba(167, 139, 250, 0.18);
+      border-color: #a78bfa;
+      color: #ddd6fe;
+    }
+    .clz-blank-slot.filled {
+      border-style: solid;
+      border-color: #059669;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.18);
+    }
+    body.dark-mode .clz-blank-slot.filled {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+    .clz-zh-stage {
+      margin-top: 0.55rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .clz-meta-tip {
+      margin-top: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .clz-subs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+    .clz-sub-card {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-left: 4px solid #7c3aed;
+      border-radius: 13px;
+      padding: 0.68rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      text-align: left;
+    }
+    .clz-sub-card:hover {
+      border-color: #7c3aed;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);
+    }
+    .clz-sub-card.active {
+      background: var(--success-bg);
+      border-color: #10b981;
+      border-left-color: #059669;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.2);
+    }
+    .clz-sub-card.wrong {
+      background: var(--danger-bg);
+      border-color: #ef4444;
+      border-left-color: #dc2626;
+    }
+    .clz-sub-fills {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+    .clz-sub-meaning {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .clz-sub-fullzh {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      padding-top: 0.2rem;
+      border-top: 1px dashed var(--border-color);
+    }
+    .clz-custom-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 13px;
+      background: var(--bg-color);
+      border: 1.5px dashed #0d9488;
+    }
+    .clz-custom-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+      align-items: center;
+    }
+    .clz-custom-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.48rem 0.7rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      outline: none;
+    }
+    .clz-custom-input:focus { border-color: #0d9488; }
+    .clz-table-wrap {
+      margin-top: 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .clz-table-row {
+      padding: 0.58rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--card-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .clz-table-row:last-child { border-bottom: none; }
+    .clz-table-row:nth-child(even) { background: var(--bg-color); }
+
   </style>
 </head>
 <body>
@@ -2228,6 +2400,9 @@
         </button>
         <button class="icon-btn" id="btn-open-patterns-nav" onclick="openCommonPatterns()" style="background: linear-gradient(135deg, rgba(79,70,229,0.16), rgba(13,148,136,0.16)); border-color: rgba(79,70,229,0.35);" title="開啟生活×職場常見 1,000 句型庫（含本 App 5,327 句真實雙語例句）">
           <i class="fas fa-puzzle-piece"></i> 🧩 1000句型
+        </button>
+        <button class="icon-btn" id="btn-open-cloze-nav" onclick="openClozePractice()" style="background: linear-gradient(135deg, rgba(124,58,237,0.22), rgba(219,39,119,0.2)); border-color: rgba(167,139,250,0.45);" title="常用固定句型挖空練習：看可替換文字、意思解析、自由造句與測驗">
+          <i class="fas fa-pen-to-square"></i> ✍️ 挖空替換
         </button>
         <a class="icon-btn" href="sentence_memory_coach.html" style="text-decoration: none;" title="開啟英文句子脫稿記憶與簡報教練 App">
           <i class="fas fa-brain"></i> 🧠 背句教練
@@ -2317,6 +2492,9 @@
         <button type="button" id="btn-open-patterns-shelf" onclick="openCommonPatterns()" style="background: linear-gradient(135deg, #0d9488, #4f46e5); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(13,148,136,0.32);" title="瀏覽生活與職場常見 1,000 英文句型，每組附本 App 內多個真實跨書櫃例句與一鍵跳轉跟讀！">
           <i class="fas fa-puzzle-piece"></i> 🧩 常見 1000 句型 (5,327例句)
         </button>
+        <button type="button" id="btn-open-cloze-shelf" onclick="openClozePractice()" style="background: linear-gradient(135deg, #7c3aed, #db2777); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(124,58,237,0.32);" title="固定句型挖空替換練功：40 組高頻句型 × 160 組可替換文字與語意解析！">
+          <i class="fas fa-pen-to-square"></i> ✍️ 挖空句型替換 (40組×4例)
+        </button>
         <button type="button" onclick="openGeminiAddModal(true)" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 6px rgba(79,70,229,0.28);" title="直接貼上手機 Gemini 產出的 YouTube 音樂、文章或工作講稿 JSON，立即新增到書櫃！">
           <i class="fas fa-wand-magic-sparkles"></i> 手機 Gemini 新增教材
         </button>
@@ -2346,6 +2524,9 @@
     </div>
     <div class="tab-pill" id="tab-patterns" onclick="switchTab('patterns')">
       <i class="fas fa-puzzle-piece" style="color: #7c3aed;"></i> 常見 1000 句型 <span class="badge-count">1000</span>
+    </div>
+    <div class="tab-pill" id="tab-cloze" onclick="switchTab('cloze')">
+      <i class="fas fa-pen-to-square" style="color: #db2777;"></i> 挖空替換 <span class="badge-count" id="cloze-mastered-badge">0/40</span>
     </div>
     <div class="tab-pill" id="tab-pdf" onclick="switchTab('pdf')">
       <i class="fas fa-file-pdf" style="color: #dc2626;"></i> PDF 雙語講義
@@ -2558,6 +2739,56 @@
 
   
   
+  <!-- VIEW 7: Fill-in-the-Blank Fixed Pattern Substitution Lab -->
+  <div class="container" id="view-cloze" style="display: none; grid-template-columns: minmax(0, 1fr); gap: 0.9rem;">
+    <div class="clz-hero">
+      <div class="pat-hero-top">
+        <div>
+          <h2>✍️ 常用固定句型・挖空替換實戰練功房 (40 組高頻骨架 × 160 組替換例句)</h2>
+          <p>死背一整句容易忘，學會「<strong>固定骨架 ＋ 挖空換字</strong>」就能舉一反三！點擊任一可替換文字立刻套入空格、看語意變化與發音，還能自己輸入替換詞或挑戰挖空測驗！</p>
+        </div>
+        <button type="button" onclick="pickRandomClozePattern()" style="background: rgba(255,255,255,0.22); color: #fff; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 99px; padding: 0.45rem 0.95rem; font-size: 0.84rem; font-weight: 800; cursor: pointer; white-space: nowrap;">
+          🎲 隨機抽一組句型
+        </button>
+      </div>
+      <div class="pat-stats-row">
+        <span class="pat-stat-chip" id="clz-stat-mastered">✅ 已掌握 0 / 40 組句型</span>
+        <span class="pat-stat-chip" id="clz-stat-streak">🔥 測驗連勝 0 題</span>
+        <span class="pat-stat-chip" id="clz-stat-showing">📚 目前篩選：40 組</span>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 1rem 1.05rem;">
+      <!-- Category Pills + Search + Mode Switch -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+        <div class="cc-track-row" style="margin-bottom:0;" id="clz-cat-pills">
+          <button type="button" class="cc-track-btn active" data-ccat="all" onclick="setClozeCat('all')">🌐 全部 (40)</button>
+          <button type="button" class="cc-track-btn" data-ccat="work_pres" onclick="setClozeCat('work_pres')">💼 職場簡報 (10)</button>
+          <button type="button" class="cc-track-btn" data-ccat="work_meet" onclick="setClozeCat('work_meet')">🗣️ 會議溝通 (8)</button>
+          <button type="button" class="cc-track-btn" data-ccat="life_feel" onclick="setClozeCat('life_feel')">🏠 日常情緒 (8)</button>
+          <button type="button" class="cc-track-btn" data-ccat="travel" onclick="setClozeCat('travel')">✈️ 旅遊點餐 (8)</button>
+          <button type="button" class="cc-track-btn" data-ccat="chat" onclick="setClozeCat('chat')">💬 聊天觀點 (6)</button>
+        </div>
+        <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+          <button type="button" class="speed-btn active" id="clz-mode-explore" onclick="setClozeMode('explore')">🔄 自由替換學用法</button>
+          <button type="button" class="speed-btn" id="clz-mode-quiz" onclick="setClozeMode('quiz')">🧠 挖空選擇測驗</button>
+          <button type="button" class="speed-btn" id="clz-btn-unmastered" onclick="toggleClozeUnmastered()">⬜ 只看未掌握</button>
+        </div>
+      </div>
+
+      <!-- Search + Quick Pattern Selector + Prev/Next -->
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; margin-bottom:0.55rem;">
+        <input type="text" id="clz-search-input" class="search-input" placeholder="🔍 搜尋固定句型、替換詞或中文（例：Instead of、looking forward、登機門）..." oninput="onClozeSearchChange()" style="flex:1; min-width:210px;">
+        <button type="button" class="speed-btn" onclick="stepClozePattern(-1)">◀ 上一組</button>
+        <select id="clz-pattern-select" class="filter-select" onchange="selectClozeById(this.value)" style="max-width:300px; font-weight:700;"></select>
+        <button type="button" class="speed-btn" onclick="stepClozePattern(1)">下一組 ▶</button>
+      </div>
+
+      <!-- Main Interactive Workbench -->
+      <div id="clz-workbench-body"></div>
+    </div>
+  </div>
+
   <!-- VIEW 6: Interactive Study Plan & Scene Reflex Trainer -->
   <div class="container" id="view-plan" style="display: none; grid-template-columns: minmax(0, 1fr); gap: 0.9rem;">
     <div class="plan-hero">
@@ -3135,6 +3366,8 @@ window.ALL_BOOKS_DATA = {};
       if (patV) patV.style.display = 'none';
       const planV = document.getElementById('view-plan');
       if (planV) planV.style.display = 'none';
+      const clzV = document.getElementById('view-cloze');
+      if (clzV) clzV.style.display = 'none';
       document.getElementById('bottom-dock-bar').style.display = 'none';
       document.getElementById('btn-back-bookshelf').style.display = 'none';
       document.getElementById('btn-yt-link').style.display = 'none';
@@ -4733,12 +4966,15 @@ window.ALL_BOOKS_DATA = {};
       if (patView) patView.style.display = tab === 'patterns' ? 'grid' : 'none';
       const planView = document.getElementById('view-plan');
       if (planView) planView.style.display = tab === 'plan' ? 'grid' : 'none';
+      const clzView = document.getElementById('view-cloze');
+      if (clzView) clzView.style.display = tab === 'cloze' ? 'grid' : 'none';
 
       if (tab === 'vocab') renderVocabView();
       if (tab === 'bookmarks') renderBookmarksView();
       if (tab === 'pdf') initAndRenderPdfReader();
       if (tab === 'patterns') initAndRenderPatternsView();
       if (tab === 'plan') initAndRenderStudyPlan();
+      if (tab === 'cloze') initAndRenderClozeView();
     };
 
     window.openPdfReader = function(targetBookId) {
@@ -8928,6 +9164,536 @@ window.ALL_BOOKS_DATA = {};
     };
 
     loadCcState();
+
+    
+    // ====== Fill-in-the-Blank Fixed Pattern Substitution Lab (40 Patterns x 4 Substitutions) ======
+    const STORAGE_KEY_CLOZE_MASTERED = 'agy_cloze_mastered_v1';
+    const CLOZE_PATTERNS_DB = [{"id": "clz_01", "cat": "work_pres", "formula": "Today, I'd like to share [ ___ ] regarding [ ___ ].", "parts": ["Today, I'd like to share ", 0, " regarding ", 1, "."], "slotHints": ["要分享的內容 (名詞片語)", "相關主題或專案 (名詞)"], "zhPattern": "「今天我想分享關於 [B] 的 [A]。」（專業簡報開場萬用句）", "tip": "I'd like to = I would like to（比 I want to 更禮貌專業）；regarding = about（商務正式用語，意為「關於」）。", "subs": [{"tag": "📊 進度報告", "fills": ["a quick update", "our CPR automation project"], "fillMeaning": "a quick update（簡短進度更新）＋ our CPR automation project（我們的 CPR 自動化專案）", "fullZh": "今天我想分享關於我們 CPR 自動化專案的簡短進度更新。"}, {"tag": "💡 數據洞察", "fills": ["three key insights", "last quarter's customer feedback"], "fillMeaning": "three key insights（三個核心洞察）＋ last quarter's customer feedback（上季客戶回饋）", "fullZh": "今天我想分享關於上季客戶回饋的三個核心洞察。"}, {"tag": "🚀 改善提案", "fills": ["a new workflow proposal", "our weekly reporting process"], "fillMeaning": "a new workflow proposal（新的流程提案）＋ our weekly reporting process（我們的每週報表流程）", "fullZh": "今天我想分享關於我們每週報表流程的新流程提案。"}, {"tag": "⚠️ 風險預警", "fills": ["a few potential risks", "the upcoming delivery schedule"], "fillMeaning": "a few potential risks（幾個潛在風險）＋ the upcoming delivery schedule（即將到來的交付時程）", "fullZh": "今天我想分享關於即將到來交付時程的幾個潛在風險。"}]}, {"id": "clz_02", "cat": "work_pres", "formula": "In terms of [ ___ ], we've seen [ ___ ].", "parts": ["In terms of ", 0, ", we've seen ", 1, "."], "slotHints": ["評估面向 (名詞，如效率／成本)", "觀察到的成果或變化 (名詞片語)"], "zhPattern": "「就 [A] 而言，我們已經看到 [B]。」（分面向彙報神器）", "tip": "in terms of 後面固定接「名詞或動名詞」；we've seen（現在完成式）強調截至目前累積的成果。", "subs": [{"tag": "⚡ 效率提升", "fills": ["efficiency", "a 60% reduction in manual work"], "fillMeaning": "efficiency（效率）＋ a 60% reduction in manual work（人工作業減少 60%）", "fullZh": "就效率而言，我們已經看到人工作業減少了 60%。"}, {"tag": "🎯 資料品質", "fills": ["data accuracy", "far fewer input errors this month"], "fillMeaning": "data accuracy（資料準確度）＋ far fewer input errors this month（這個月輸入錯誤大幅減少）", "fullZh": "就資料準確度而言，我們這個月看到的輸入錯誤大幅減少。"}, {"tag": "💰 成本控管", "fills": ["budget", "steady savings across all teams"], "fillMeaning": "budget（預算）＋ steady savings across all teams（各團隊穩定的成本節省）", "fullZh": "就預算而言，我們已經看到各團隊穩定的成本節省。"}, {"tag": "🗣️ 英文進步", "fills": ["speaking fluency", "real progress in just four weeks"], "fillMeaning": "speaking fluency（口說流暢度）＋ real progress in just four weeks（短短四週內有感的進步）", "fullZh": "就口說流暢度而言，我們在短短四週內就看到實質進步。"}]}, {"id": "clz_03", "cat": "work_pres", "formula": "Instead of [ ___ ], we can [ ___ ].", "parts": ["Instead of ", 0, ", we can ", 1, "."], "slotHints": ["原本想取代的做法 (V-ing / 名詞)", "更好的新做法 (原形動詞 V)"], "zhPattern": "「與其做 [A]，不如我們可以 [B]。」（提出改善方案第一名句型）", "tip": "關鍵文法：instead of 是介系詞片語，後面動詞「務必加 -ing」；而 can 後面一律接「原形動詞」！", "subs": [{"tag": "🤖 自動化提案", "fills": ["copying spreadsheets manually", "run one automated script"], "fillMeaning": "copying spreadsheets manually（手動複製試算表）➔ run one automated script（跑一支自動化腳本）", "fullZh": "與其手動複製試算表，我們可以執行一支自動化腳本。"}, {"tag": "📧 溝通效率", "fills": ["sending ten separate emails", "put everything on one shared dashboard"], "fillMeaning": "sending ten separate emails（寄十封零散信件）➔ put everything on one shared dashboard（全部放上同一個共享儀表板）", "fullZh": "與其寄十封零散的信，我們可以把所有資訊放到同一個共享儀表板上。"}, {"tag": "📅 會議優化", "fills": ["having a one-hour meeting", "align quickly in fifteen minutes"], "fillMeaning": "having a one-hour meeting（開一小時長會）➔ align quickly in fifteen minutes（十五分鐘內快速對齊）", "fullZh": "與其開一小時的會，我們可以在十五分鐘內快速對齊共識。"}, {"tag": "🧠 學習方法", "fills": ["memorizing isolated words", "practice whole useful phrases aloud"], "fillMeaning": "memorizing isolated words（死背零散單字）➔ practice whole useful phrases aloud（大聲練習整組實用片語）", "fullZh": "與其死背零散單字，我們可以大聲練習整組實用片語。"}]}, {"id": "clz_04", "cat": "work_pres", "formula": "This helps our team [ ___ ].", "parts": ["This helps our team ", 0, "."], "slotHints": ["具體帶來的動作效益 (原形動詞 V 開頭)"], "zhPattern": "「這幫助我們團隊 [A]。」（簡報凸顯個人貢獻必備句）", "tip": "help + 受詞 + (to) 原形動詞：在現代口語與美式簡報中，to 幾乎都省略，直接接原形動詞更俐落有力！", "subs": [{"tag": "⏱️ 省時減壓", "fills": ["save at least three hours every week"], "fillMeaning": "save at least three hours every week（每週至少省下三小時）", "fullZh": "這幫助我們團隊每週至少省下三個小時。"}, {"tag": "🔍 掌握動態", "fills": ["keep track of urgent orders in real time"], "fillMeaning": "keep track of urgent orders in real time（即時追蹤掌握緊急訂單）", "fullZh": "這幫助我們團隊即時掌握每一筆緊急訂單。"}, {"tag": "🛡️ 降低失誤", "fills": ["catch formatting mistakes before sending reports"], "fillMeaning": "catch formatting mistakes before sending reports（在寄出報告前就抓出格式錯誤）", "fullZh": "這幫助我們團隊在寄出報告前就先抓出格式錯誤。"}, {"tag": "🤝 跨部協作", "fills": ["make faster decisions with clear data"], "fillMeaning": "make faster decisions with clear data（根據清晰數據更快做出決策）", "fullZh": "這幫助我們團隊依據清晰數據更快做出決策。"}]}, {"id": "clz_05", "cat": "work_pres", "formula": "Over the past [ ___ ], I've [ ___ ].", "parts": ["Over the past ", 0, ", I've ", 1, "."], "slotHints": ["一段過去至今的時間 (如 few weeks)", "已累積完成的成果 (過去分詞 V-pp)"], "zhPattern": "「在過去這 [A] 以來，我已經 [B]。」（績效匯報黃金時態）", "tip": "只要開頭看到 Over the past + 時間，後方主句經典搭配「現在完成式 (have/has + V-pp)」，展現持續至今的成績！", "subs": [{"tag": "💻 工具開發", "fills": ["six months", "built three tools to automate weekly checks"], "fillMeaning": "six months（六個月）＋ built three tools to automate weekly checks（打造了三個自動化每週檢查的工具）", "fullZh": "在過去六個月以來，我已經打造了三個自動化每週檢查的工具。"}, {"tag": "📈 專案推進", "fills": ["two weeks", "aligned all requirements with the vendor"], "fillMeaning": "two weeks（兩週）＋ aligned all requirements with the vendor（和供應商對齊了所有需求）", "fullZh": "在過去兩週以來，我已經和供應商對齊了所有需求。"}, {"tag": "🎤 英文養成", "fills": ["month", "practiced speaking English aloud every single day"], "fillMeaning": "month（一個月）＋ practiced speaking English aloud every single day（每天大聲練習說英文）", "fullZh": "在過去一個月以來，我每天都有大聲練習說英文。"}, {"tag": "📊 流程改善", "fills": ["few quarters", "cut our reporting lead time in half"], "fillMeaning": "few quarters（幾季）＋ cut our reporting lead time in half（把我們的報表產出時間縮短一半）", "fullZh": "在過去幾季以來，我已經把我們的報表產出時間縮短了一半。"}]}, {"id": "clz_06", "cat": "work_pres", "formula": "Due to [ ___ ], we need to [ ___ ].", "parts": ["Due to ", 0, ", we need to ", 1, "."], "slotHints": ["造成狀況的原因 (名詞片語，不可接完整子句)", "相應採取的行動 (原形動詞 V)"], "zhPattern": "「由於 [A]，我們需要 [B]。」（正式交代原因與對策）", "tip": "due to 後面「只能接名詞或名詞片語」（若要接完整主詞+動詞子句，要改用 because）。", "subs": [{"tag": "📅 時程調整", "fills": ["a tight holiday schedule", "finalize the numbers by Wednesday"], "fillMeaning": "a tight holiday schedule（緊湊的假期時程）➔ finalize the numbers by Wednesday（在週三前敲定數字）", "fullZh": "由於假期時程緊湊，我們需要在週三前敲定數字。"}, {"tag": "✈️ 班機異動", "fills": ["severe weather conditions", "delay our departure by one hour"], "fillMeaning": "severe weather conditions（惡劣天候）➔ delay our departure by one hour（將起飛延後一小時）", "fullZh": "由於惡劣天候，我們需要將出發時間延後一小時。"}, {"tag": "📦 供應鏈", "fills": ["unexpected customs delays", "update the customer immediately"], "fillMeaning": "unexpected customs delays（突發海關延誤）➔ update the customer immediately（立刻通知客戶最新狀況）", "fullZh": "由於突發海關延誤，我們需要立刻通知客戶最新狀況。"}, {"tag": "🛠️ 系統維護", "fills": ["a scheduled system upgrade", "back up all files beforehand"], "fillMeaning": "a scheduled system upgrade（排定的系統升級）➔ back up all files beforehand（事先備份所有檔案）", "fullZh": "由於排定的系統升級，我們需要事先備份所有檔案。"}]}, {"id": "clz_07", "cat": "work_pres", "formula": "From [ ___ ] to [ ___ ], everything is [ ___ ].", "parts": ["From ", 0, " to ", 1, ", everything is ", 2, "."], "slotHints": ["流程起點 (V-ing / N)", "流程終點 (V-ing / N)", "整體狀態 (形容詞／被動)"], "zhPattern": "「從 [A] 到 [B]，所有環節都 [C]。」（端到端流程總結句）", "tip": "from A to B 的 A 與 B 詞性要對稱（都是名詞，或都是 V-ing 動名詞！）。", "subs": [{"tag": "⚙️ 系統全貌", "fills": ["importing raw files", "generating final slides", "fully automated"], "fillMeaning": "importing raw files（匯入原始檔）➔ generating final slides（產出最終投影片）➔ fully automated（全面自動化）", "fullZh": "從匯入原始檔到產出最終投影片，所有環節都已全面自動化。"}, {"tag": "📋 專案追蹤", "fills": ["initial planning", "final sign-off", "clearly tracked in one sheet"], "fillMeaning": "initial planning（初期規劃）➔ final sign-off（最終簽核）➔ clearly tracked（清楚追蹤紀錄）", "fullZh": "從初期規劃到最終簽核，所有進度都在同一張表單清楚追蹤。"}, {"tag": "✈️ 旅行安排", "fills": ["booking flights", "checking into the hotel", "already confirmed"], "fillMeaning": "booking flights（訂機票）➔ checking into the hotel（飯店入住）➔ already confirmed（皆已確認完畢）", "fullZh": "從訂機票到飯店入住，所有行程都已經確認完畢。"}, {"tag": "🎯 英文學習", "fills": ["pronunciation warmups", "30-second improvised speaking", "right inside one app"], "fillMeaning": "pronunciation warmups（發音暖身）➔ 30-second improvised speaking（30秒即興開口）➔ right inside one app（都在同一個 App 裡）", "fullZh": "從發音暖身到 30 秒即興開口，全部都在同一個 App 裡完成。"}]}, {"id": "clz_08", "cat": "work_pres", "formula": "What if we [ ___ ] so that [ ___ ]?", "parts": ["What if we ", 0, " so that ", 1, "?"], "slotHints": ["創新的假設提案 (動詞片語)", "預期帶來的好處 (完整子句)"], "zhPattern": "「如果我們 [A]，好讓 [B]，你覺得怎麼樣？」（高情商拋點子神器）", "tip": "用 What if...? 提議比直接命令更柔和，能讓主管與同事覺得是在一起腦力激盪！", "subs": [{"tag": "📑 共享範本", "fills": ["create a shared template", "nobody has to start from scratch"], "fillMeaning": "create a shared template（建立共享範本）➔ nobody has to start from scratch（沒人需要從零重做）", "fullZh": "如果我們建立一個共享範本，好讓大家不用每次從零重做，怎麼樣？"}, {"tag": "⚡ 提前對焦", "fills": ["do a 10-minute dry run", "our executive briefing goes smoothly"], "fillMeaning": "do a 10-minute dry run（先跑十分鐘預演）➔ our executive briefing goes smoothly（高層簡報順利進行）", "fullZh": "如果我們先做十分鐘預演，好讓高層簡報更順利，怎麼樣？"}, {"tag": "🤖 自動提醒", "fills": ["add an automatic alert", "we spot missing data right away"], "fillMeaning": "add an automatic alert（加上自動警示）➔ we spot missing data right away（立刻發現缺漏資料）", "fullZh": "如果我們加上自動警示，好讓我們立刻發現缺漏資料，怎麼樣？"}, {"tag": "🚗 行程彈性", "fills": ["leave thirty minutes earlier", "we don't get stuck in traffic"], "fillMeaning": "leave thirty minutes earlier（提早三十分鐘出發）➔ we don't get stuck in traffic（不會卡在車陣裡）", "fullZh": "如果我們提早三十分鐘出發，好讓我們不會塞在車陣裡，怎麼樣？"}]}, {"id": "clz_09", "cat": "work_pres", "formula": "As a result, [ ___ ].", "parts": ["As a result, ", 0, "."], "slotHints": ["具體成果或後續影響 (完整句子)"], "zhPattern": "「結果／因此，[A]。」（因果收尾、展現成果必用）", "tip": "As a result 放在句首並加上逗號，能把「做了什麼 ➔ 帶來什麼好結果」的邏輯切得無比清晰！", "subs": [{"tag": "🚀 速度翻倍", "fills": ["our turnaround time dropped from two days to two hours"], "fillMeaning": "turnaround time（周轉處理時間）dropped from two days to two hours（從兩天縮短到兩小時）", "fullZh": "因此，我們的處理時間從兩天縮短到了兩小時。"}, {"tag": "✅ 零漏失", "fills": ["we delivered every single milestone on schedule"], "fillMeaning": "delivered every single milestone on schedule（每一個里程碑都準時交付）", "fullZh": "因此，我們每一個里程碑都準時交付了。"}, {"tag": "😌 減少加班", "fills": ["the team has more time to focus on strategic work"], "fillMeaning": "focus on strategic work（專注在更有策略價值的事務上）", "fullZh": "因此，團隊有更多時間專注在更具策略性的工作上。"}, {"tag": "🌟 自信大增", "fills": ["I feel much more confident speaking in weekly meetings"], "fillMeaning": "feel much more confident speaking（開口說話變得自信許多）", "fullZh": "因此，我在每週會議裡開口說英文變得自信多了。"}]}, {"id": "clz_10", "cat": "work_pres", "formula": "Just to make sure we're aligned, [ ___ ]?", "parts": ["Just to make sure we're aligned, ", 0, "?"], "slotHints": ["要再次確認的共識或下一步 (完整問句內容)"], "zhPattern": "「只是確認一下我們有對齊共識，[A] 對嗎？」（外商開會最專業確認句）", "tip": "aligned（對齊一致）是外商超高頻字；加上 Just to make sure... 語氣禮貌不顯強勢。", "subs": [{"tag": "📌 確認負責", "fills": ["I'll handle the slides and you'll confirm the vendor data"], "fillMeaning": "handle the slides（負責投影片）＋ confirm the vendor data（確認供應商資料）", "fullZh": "只是確認一下我們共識一致，我負責投影片、你確認供應商資料，對嗎？"}, {"tag": "📆 確認期限", "fills": ["our final deadline is still this Friday at 5 PM"], "fillMeaning": "final deadline（最終截止時間）is still this Friday at 5 PM（維持本週五下午五點）", "fullZh": "確認一下我們有對齊，最終截止日還是本週五下午五點嗎？"}, {"tag": "🎯 確認優先", "fills": ["Phase 1 is our top priority this month"], "fillMeaning": "top priority（最高優先事項）this month（這個月）", "fullZh": "確認一下我們想法一致，第一階段是我們這個月的最高優先事項嗎？"}, {"tag": "✈️ 確認集合", "fills": ["we're meeting at Terminal 2 at seven o'clock"], "fillMeaning": "meeting at Terminal 2（在第二航廈集合）at seven o'clock（七點整）", "fullZh": "確認一下我們沒弄錯，我們是七點在第二航廈集合嗎？"}]}, {"id": "clz_11", "cat": "work_meet", "formula": "Would you mind [ ___ ]?", "parts": ["Would you mind ", 0, "?"], "slotHints": ["禮貌請託的動作 (必加 V-ing！)"], "zhPattern": "「您介意 [A] 嗎？」（職場與旅遊最得體的高禮貌請求）", "tip": "鐵律：Would you mind 後面動詞「一定要加 -ing」！若對方答 Not at all / Of course not 表示「不介意＝很樂意幫忙」。", "subs": [{"tag": "📧 請寄資料", "fills": ["sending me the updated spreadsheet after the call"], "fillMeaning": "sending me the updated spreadsheet（把更新後的試算表寄給我）", "fullZh": "您介意通話結束後把更新後的試算表寄給我嗎？"}, {"tag": "🔁 請再說一次", "fills": ["repeating that last point a bit slower"], "fillMeaning": "repeating that last point a bit slower（把剛才最後那一點再慢一點重複一次）", "fullZh": "您介意把剛才最後那一點再放慢一點重複一次嗎？"}, {"tag": "🖥️ 請分享畫面", "fills": ["sharing your screen so we can check it together"], "fillMeaning": "sharing your screen（分享您的螢幕）so we can check it together（好讓我們一起核對）", "fullZh": "您介意分享您的螢幕，讓我們一起核對嗎？"}, {"tag": "📸 請幫忙拍照", "fills": ["taking a quick photo of us by the lake"], "fillMeaning": "taking a quick photo of us（幫我們拍張照）by the lake（在湖邊）", "fullZh": "您介意幫我們在湖邊拍張照嗎？"}]}, {"id": "clz_12", "cat": "work_meet", "formula": "Feel free to [ ___ ] if you [ ___ ].", "parts": ["Feel free to ", 0, " if you ", 1, "."], "slotHints": ["歡迎對方做的動作 (原形動詞 V)", "觸發條件 (動詞片語)"], "zhPattern": "「如果您 [B]，請隨時／別客氣儘管 [A]。」（外商最親切結尾句）", "tip": "Feel free to + 原形動詞，展現開放、專業又好相處的態度，寫 Email 或簡報結尾超加分！", "subs": [{"tag": "💬 開放提問", "fills": ["jump in anytime", "have any questions"], "fillMeaning": "jump in anytime（隨時插話發問）＋ have any questions（有任何問題）", "fullZh": "如果您有任何問題，請隨時打斷發問。"}, {"tag": "📩 歡迎聯繫", "fills": ["reach out to me on Teams", "need any extra details"], "fillMeaning": "reach out to me on Teams（在 Teams 上聯繫我）＋ need any extra details（需要任何額外細節）", "fullZh": "如果您需要任何額外細節，歡迎隨時在 Teams 上聯繫我。"}, {"tag": "✏️ 歡迎修改", "fills": ["leave comments on the doc", "spot anything missing"], "fillMeaning": "leave comments on the doc（在文件上留言）＋ spot anything missing（發現任何遺漏）", "fullZh": "如果您發現任何遺漏，請別客氣直接在文件上留言。"}, {"tag": "☕ 招待客人", "fills": ["help yourself to some coffee", "arrive early"], "fillMeaning": "help yourself to some coffee（自己倒杯咖啡別拘束）＋ arrive early（提早抵達）", "fullZh": "如果您提早抵達，請別客氣自己倒杯咖啡享用。"}]}, {"id": "clz_13", "cat": "work_meet", "formula": "I'll follow up with [ ___ ] and get back to you by [ ___ ].", "parts": ["I'll follow up with ", 0, " and get back to you by ", 1, "."], "slotHints": ["要聯繫追蹤的對象 (人／單位)", "承諾回覆的截止時間"], "zhPattern": "「我會去跟 [A] 後續追蹤，並在 [B] 前回覆您。」（開會接球不慌張神器）", "tip": "被問到一時不確定的數字時，千萬別只說 I don't know，用這句立刻顯得專業又可靠！", "subs": [{"tag": "🏭 供應商", "fills": ["our supplier", "tomorrow afternoon"], "fillMeaning": "our supplier（我們的供應商）➔ tomorrow afternoon（明天下午前）", "fullZh": "我會去跟我們的供應商追蹤，並在明天下午前回覆您。"}, {"tag": "💻 IT 團隊", "fills": ["the IT team", "the end of the day"], "fillMeaning": "the IT team（IT 團隊）➔ the end of the day（今天下班前）", "fullZh": "我會去跟 IT 團隊確認，並在今天下班前回覆您。"}, {"tag": "📊 財務部", "fills": ["finance", "Monday morning"], "fillMeaning": "finance（財務部）➔ Monday morning（週一早上前）", "fullZh": "我會去跟財務部後續追蹤，並在週一早上前回覆您。"}, {"tag": "🏨 飯店櫃檯", "fills": ["the hotel front desk", "tonight"], "fillMeaning": "the hotel front desk（飯店櫃檯）➔ tonight（今晚前）", "fullZh": "我會去跟飯店櫃檯確認，並在今晚前回覆你。"}]}, {"id": "clz_14", "cat": "work_meet", "formula": "Could you walk me through [ ___ ]?", "parts": ["Could you walk me through ", 0, "?"], "slotHints": ["想請對方一步步說明的主題 (名詞片語)"], "zhPattern": "「您可以帶我一步一步看過 [A] 嗎？」（請教流程最道地說法）", "tip": "walk someone through 是外商最愛用的片語，比 explain 更柔和自然，像請對方「帶著你走一遍」。", "subs": [{"tag": "📊 報表邏輯", "fills": ["the calculation on slide four"], "fillMeaning": "the calculation on slide four（第四頁投影片上的計算邏輯）", "fullZh": "您可以帶我看過第四頁投影片上的計算邏輯嗎？"}, {"tag": "🔄 新流程", "fills": ["the new approval process step by step"], "fillMeaning": "the new approval process step by step（一步步說明新的簽核流程）", "fullZh": "您可以一步一步帶我了解新的簽核流程嗎？"}, {"tag": "🛠️ 系統操作", "fills": ["how this dashboard updates automatically"], "fillMeaning": "how this dashboard updates automatically（這個儀表板如何自動更新）", "fullZh": "您可以帶我了解這個儀表板是怎麼自動更新的嗎？"}, {"tag": "🗺️ 行程規劃", "fills": ["our itinerary for the first three days"], "fillMeaning": "our itinerary for the first three days（我們前三天的詳細行程）", "fullZh": "你可以帶我順一遍我們前三天的行程嗎？"}]}, {"id": "clz_15", "cat": "work_meet", "formula": "I'd really appreciate it if you could [ ___ ].", "parts": ["I'd really appreciate it if you could ", 0, "."], "slotHints": ["希望對方幫忙的具體事項 (原形動詞 V)"], "zhPattern": "「如果您能 [A]，我真的會非常感激！」（超高情商催件與求助句）", "tip": "千萬記得 appreciate 後面要加虛受詞 **it**（appreciate it if...），絕對不要漏掉 it！", "subs": [{"tag": "⏰ 禮貌催件", "fills": ["review this draft before noon"], "fillMeaning": "review this draft before noon（在中午前審閱這份草稿）", "fullZh": "如果您能在中午前審閱這份草稿，我真的會非常感激！"}, {"tag": "✅ 確認資訊", "fills": ["confirm the final headcount by Thursday"], "fillMeaning": "confirm the final headcount by Thursday（在週四前確認最終人數）", "fullZh": "如果您能在週四前確認最終人數，我會非常感激！"}, {"tag": "🤝 尋求回饋", "fills": ["share your honest feedback on my presentation"], "fillMeaning": "share your honest feedback（分享您真誠的回饋建議）", "fullZh": "如果您能針對我的簡報分享真誠的建議，我真的非常感謝！"}, {"tag": "🧳 飯店協助", "fills": ["hold our luggage until check-in time"], "fillMeaning": "hold our luggage until check-in time（幫我們寄放行李直到入住時間）", "fullZh": "如果您能幫我們寄放行李直到入住時間，我會非常感謝！"}]}, {"id": "clz_16", "cat": "work_meet", "formula": "On the other hand, we should consider [ ___ ].", "parts": ["On the other hand, we should consider ", 0, "."], "slotHints": ["另一角度的考量重點 (名詞或 V-ing)"], "zhPattern": "「但另一方面，我們也應該考慮 [A]。」（展現全面思考的轉折句）", "tip": "consider 後面如果接動詞，必須用 **V-ing**（如 consider testing / consider hiring），不接 to V！", "subs": [{"tag": "⏳ 時間成本", "fills": ["the extra training time for new users"], "fillMeaning": "the extra training time for new users（新使用者的額外訓練時間）", "fullZh": "但另一方面，我們也應該考慮新使用者的額外訓練時間。"}, {"tag": "🔒 風險控管", "fills": ["running a small pilot test first"], "fillMeaning": "running a small pilot test first（先跑一個小規模試點測試）", "fullZh": "但另一方面，我們也應該考慮先跑一個小規模試點測試。"}, {"tag": "💵 長期效益", "fills": ["the long-term maintenance cost"], "fillMeaning": "the long-term maintenance cost（長期的維護成本）", "fullZh": "但另一方面，我們也應該考慮長期的維護成本。"}, {"tag": "🚆 旅遊交通", "fills": ["taking the train instead of driving in the snow"], "fillMeaning": "taking the train instead of driving in the snow（搭火車而不是在雪地開車）", "fullZh": "但另一方面，我們也應該考慮搭火車而不是在雪地裡開車。"}]}, {"id": "clz_17", "cat": "work_meet", "formula": "It depends on [ ___ ].", "parts": ["It depends on ", 0, "."], "slotHints": ["決定因素 (名詞／wh-疑問子句)"], "zhPattern": "「這取決於 [A]。」（回答不確定問題最萬用的緩衝句）", "tip": "depend 是不及物動詞，固定搭配介系詞 **on**；主詞 It 是第三人稱單數，記得加 s（depends）！", "subs": [{"tag": "📦 交期評估", "fills": ["how fast customs clears the shipment"], "fillMeaning": "how fast customs clears the shipment（海關清關這批貨有多快）", "fullZh": "這取決於海關清關這批貨的速度有多快。"}, {"tag": "👥 團隊狀況", "fills": ["everyone's availability next week"], "fillMeaning": "everyone's availability next week（大家下週有空的時間）", "fullZh": "這取決於大家下週有空的時間。"}, {"tag": "🌦️ 出遊計畫", "fills": ["the weather forecast for tomorrow morning"], "fillMeaning": "the weather forecast for tomorrow morning（明天早上的天氣預報）", "fullZh": "這取決於明天早上的天氣預報。"}, {"tag": "🎯 學習成效", "fills": ["how consistently you practice speaking aloud"], "fillMeaning": "how consistently you practice speaking aloud（你多穩定持續地大聲練習口說）", "fullZh": "這取決於你多持續穩定地大聲練習口說。"}]}, {"id": "clz_18", "cat": "work_meet", "formula": "I'm not 100% sure about [ ___ ], so let me [ ___ ].", "parts": ["I'm not 100% sure about ", 0, ", so let me ", 1, "."], "slotHints": ["需要再核實的細節 (名詞／疑問子句)", "後續核實行動 (原形動詞 V)"], "zhPattern": "「我對 [A] 不是百分之百確定，所以讓我 [B]。」（誠實又穩重的應對句）", "tip": "let me 後面接原形動詞，口語連讀常唸成 lemme (/ˈlɛm.i/)，聽起來超級自然！", "subs": [{"tag": "🔢 核對數字", "fills": ["the exact figure", "double-check the sheet right after this meeting"], "fillMeaning": "the exact figure（確切數字）➔ double-check the sheet（再次核對表單）", "fullZh": "我對確切數字不是百分之百確定，所以讓我會後立刻再核對一次表單。"}, {"tag": "📋 確認政策", "fills": ["the latest policy", "confirm with HR and email you"], "fillMeaning": "the latest policy（最新規定）➔ confirm with HR（和人資確認）", "fullZh": "我對最新規定不是百分之百確定，所以讓我跟人資確認後再寫信給你。"}, {"tag": "🕒 確認班次", "fills": ["the last train time", "check the timetable on my phone"], "fillMeaning": "the last train time（末班車時間）➔ check the timetable（查一下時刻表）", "fullZh": "我對末班車時間不是百分之百確定，所以讓我用手機查一下時刻表。"}, {"tag": "🔧 技術細節", "fills": ["why that error happened", "look into the logs and update you"], "fillMeaning": "why that error happened（為何發生那個錯誤）➔ look into the logs（調查紀錄檔）", "fullZh": "我對為何發生那個錯誤還不是百分之百確定，讓我查一下紀錄檔再向您回報。"}]}, {"id": "clz_19", "cat": "life_feel", "formula": "I'm really looking forward to [ ___ ].", "parts": ["I'm really looking forward to ", 0, "."], "slotHints": ["你滿心期待的事情 (名詞或 V-ing！)"], "zhPattern": "「我真的非常期待 [A]！」（日常聊天＋商務信件第一名溫暖句）", "tip": "⚠️ 頭號文法考點：這裡的 **to 是介系詞**，後面若接動詞一定要加 **-ing**（如 seeing you / visiting Japan），絕不可寫 to see！", "subs": [{"tag": "❄️ 北海道旅行", "fills": ["visiting Hokkaido and seeing the snow"], "fillMeaning": "visiting Hokkaido（造訪北海道）and seeing the snow（看雪景）", "fullZh": "我真的非常期待造訪北海道並欣賞雪景！"}, {"tag": "🦘 澳洲長旅", "fills": ["spending a whole month in Australia"], "fillMeaning": "spending a whole month in Australia（在澳洲待上整整一個月）", "fullZh": "我真的非常期待在澳洲待上整整一個月！"}, {"tag": "🤝 商務會面", "fills": ["meeting you in person next week"], "fillMeaning": "meeting you in person（下週與您本人當面見面）", "fullZh": "我真的非常期待下週能與您當面見面！"}, {"tag": "☕ 週末充電", "fills": ["a relaxing weekend with good coffee"], "fillMeaning": "a relaxing weekend with good coffee（有好咖啡相伴的放鬆週末）", "fullZh": "我真的非常期待一個有好咖啡相伴的放鬆週末！"}]}, {"id": "clz_20", "cat": "life_feel", "formula": "I can't help [ ___ ] whenever [ ___ ].", "parts": ["I can't help ", 0, " whenever ", 1, "."], "slotHints": ["情不自禁做的事 (必加 V-ing！)", "觸發的情境 (完整子句)"], "zhPattern": "「每當 [B] 的時候，我就忍不住 [A]。」（超生動的口語慣用語）", "tip": "can't help + V-ing = 情不自禁、忍不住；口語單獨講 I can't help it! 則表示「我也控制不了／沒辦法啊！」。", "subs": [{"tag": "🎵 聽歌共鳴", "fills": ["singing along", "that song comes on the radio"], "fillMeaning": "singing along（跟著一起唱）＋ comes on the radio（廣播播到那首歌）", "fullZh": "每當廣播播到那首歌時，我就忍不住跟著一起唱。"}, {"tag": "😂 看喜劇", "fills": ["laughing out loud", "I watch Harold and Betty argue"], "fillMeaning": "laughing out loud（大笑出聲）＋ watch Harold and Betty argue（看哈羅德跟貝蒂鬥嘴）", "fullZh": "每當我看哈羅德跟貝蒂鬥嘴時，我就忍不住笑出聲來。"}, {"tag": "🍰 美食誘惑", "fills": ["ordering dessert", "we visit that bakery"], "fillMeaning": "ordering dessert（點甜點）＋ visit that bakery（去那家烘焙坊）", "fullZh": "每當我們去那家烘焙坊時，我就忍不住會點甜點。"}, {"tag": "✈️ 旅行興奮", "fills": ["smiling", "I think about our upcoming trip"], "fillMeaning": "smiling（露出微笑）＋ think about our upcoming trip（想到即將到來的旅行）", "fullZh": "每當我想到即將到來的旅行時，我就忍不住露出微笑。"}]}, {"id": "clz_21", "cat": "life_feel", "formula": "It's totally worth [ ___ ] because [ ___ ].", "parts": ["It's totally worth ", 0, " because ", 1, "."], "slotHints": ["值得投入去做的事 (V-ing / N)", "值得的理由 (完整子句)"], "zhPattern": "「[A] 絕對值得，因為 [B]。」（推薦事物與自我激勵金句）", "tip": "be worth + V-ing（主動形式表達「值得被做」），worth /wɝːθ/ 記得嘟圓唇捲舌＋結尾伸舌尖咬舌音！", "subs": [{"tag": "🗣️ 每天練英文", "fills": ["practicing 20 minutes a day", "you hear real progress within a month"], "fillMeaning": "practicing 20 minutes a day（每天練 20 分鐘）➔ hear real progress（聽見真正的進步）", "fullZh": "每天練習 20 分鐘絕對值得，因為一個月內你就能聽見真正的進步。"}, {"tag": "🍜 排隊美食", "fills": ["waiting twenty minutes", "the ramen soup is unbelievable"], "fillMeaning": "waiting twenty minutes（排隊等二十分鐘）➔ the ramen soup is unbelievable（拉麵湯頭太驚豔了）", "fullZh": "排隊等二十分鐘絕對值得，因為那碗拉麵的湯頭太驚豔了。"}, {"tag": "🤖 花時間寫腳本", "fills": ["building this automation tool", "it saves hours every week"], "fillMeaning": "building this automation tool（打造這套自動化工具）➔ saves hours every week（每週省下數小時）", "fullZh": "花時間打造這套自動化工具絕對值得，因為它每週都能省下數小時。"}, {"tag": "🌅 早起看日出", "fills": ["waking up early", "the mountain view is breathtaking"], "fillMeaning": "waking up early（早起）➔ the mountain view is breathtaking（山景美到令人屏息）", "fullZh": "早起絕對值得，因為山景美到令人屏息。"}]}, {"id": "clz_22", "cat": "life_feel", "formula": "I'm getting used to [ ___ ].", "parts": ["I'm getting used to ", 0, "."], "slotHints": ["你正在漸漸適應的事 (名詞或 V-ing！)"], "zhPattern": "「我正在漸漸習慣 [A]。」（描述適應新環境與新習慣必備）", "tip": "區分：used to + V（過去曾經）vs **get / be used to + V-ing / N**（漸漸習慣／已經習慣）！", "subs": [{"tag": "🎙️ 聽自己錄音", "fills": ["hearing my own voice in English"], "fillMeaning": "hearing my own voice in English（聽自己說英文的錄音）", "fullZh": "我正在漸漸習慣聽自己說英文的聲音。"}, {"tag": "🦘 澳洲口音", "fills": ["the fast Australian accent"], "fillMeaning": "the fast Australian accent（語速較快的澳洲口音）", "fullZh": "我正在漸漸習慣語速較快的澳洲口音。"}, {"tag": "🏠 遠距工作", "fills": ["working remotely across different time zones"], "fillMeaning": "working remotely across different time zones（跨時區遠距工作）", "fullZh": "我正在漸漸習慣跨時區遠距工作。"}, {"tag": "❄️ 冬天早起", "fills": ["waking up early on cold mornings"], "fillMeaning": "waking up early on cold mornings（在寒冷的早晨早起）", "fullZh": "我正在漸漸習慣在寒冷的早晨早起。"}]}, {"id": "clz_23", "cat": "life_feel", "formula": "To be honest, I feel a bit [ ___ ] about [ ___ ].", "parts": ["To be honest, I feel a bit ", 0, " about ", 1, "."], "slotHints": ["真實感受形容詞 (nervous / excited / overwhelmed)", "引起該感受的事 (名詞／V-ing)"], "zhPattern": "「老實說，我對 [B] 覺得有點 [A]。」（真誠表達情緒拉近距離）", "tip": "a bit（一點點）能讓情緒表達更柔和自然，不會太生硬；To be honest 開頭超像母語者聊天！", "subs": [{"tag": "🎤 上台簡報", "fills": ["nervous", "presenting in front of senior managers"], "fillMeaning": "nervous（緊張）＋ presenting in front of senior managers（在高層主管面前簡報）", "fullZh": "老實說，我在高層主管面前簡報覺得有點緊張。"}, {"tag": "✈️ 獨自出發", "fills": ["excited", "living in Australia for a month"], "fillMeaning": "excited（興奮期待）＋ living in Australia for a month（在澳洲生活一個月）", "fullZh": "老實說，我對要在澳洲生活一個月感到有點興奮。"}, {"tag": "📦 任務繁重", "fills": ["overwhelmed", "the number of requests this week"], "fillMeaning": "overwhelmed（應接不暇、快被淹沒）＋ the number of requests（這週大量的需求）", "fullZh": "老實說，這週這麼多需求讓我覺得有點應接不暇。"}, {"tag": "🌟 充滿信心", "fills": ["proud", "how far my English has come"], "fillMeaning": "proud（自豪驕傲）＋ how far my English has come（我的英文進步了這麼多）", "fullZh": "老實說，我對自己英文進步了這麼多感到有點自豪。"}]}, {"id": "clz_24", "cat": "life_feel", "formula": "I used to [ ___ ], but now I [ ___ ].", "parts": ["I used to ", 0, ", but now I ", 1, "."], "slotHints": ["過去的舊習慣 (原形動詞 V)", "現在的新改變 (現在簡單式動詞)"], "zhPattern": "「我以前常常 [A]，但現在我 [B]。」（講成長故事與對比最動人！）", "tip": "used to + 原形動詞，專門表達「過去曾經如此、但現在已經改變了」；口語唸 /ˈjuːs.tə/。", "subs": [{"tag": "🗣️ 口說蛻變", "fills": ["translate every word in my head", "speak in natural chunks"], "fillMeaning": "translate every word in my head（在腦中逐字翻譯）➔ speak in natural chunks（直接用自然意群開口）", "fullZh": "我以前常在腦中逐字翻譯，但現在我會直接用自然意群開口說。"}, {"tag": "💼 工作效率", "fills": ["spend three hours on that report", "finish it in ten minutes"], "fillMeaning": "spend three hours on that report（花三小時做那份報告）➔ finish it in ten minutes（十分鐘完成）", "fullZh": "我以前常花三小時做那份報告，但現在我十分鐘就完成了。"}, {"tag": "🕊️ 心態成長", "fills": ["worry about what everyone thinks", "focus on what I can control"], "fillMeaning": "worry about what everyone thinks（煩惱別人怎麼看）➔ focus on what I can control（專注在我能掌控的事）", "fullZh": "我以前很在意別人怎麼想，但現在我只專注在自己能掌控的事。"}, {"tag": "☕ 生活作息", "fills": ["skip breakfast every morning", "start my day with a warm meal"], "fillMeaning": "skip breakfast（跳過不吃早餐）➔ start my day with a warm meal（用溫熱早餐開啟一天）", "fullZh": "我以前每天早上都跳過早餐，但現在我會用一份溫熱早餐開啟一天。"}]}, {"id": "clz_25", "cat": "life_feel", "formula": "There's no need to [ ___ ].", "parts": ["There's no need to ", 0, "."], "slotHints": ["不需要做的事 (原形動詞 V)"], "zhPattern": "「完全不需要 [A]。」（安撫自己與他人的高 EQ 暖心句）", "tip": "比 Don't...! 更溫柔有禮貌，不管安慰朋友、跟客戶說別客氣，或是緩解緊張都超好用！", "subs": [{"tag": "😌 緩解焦慮", "fills": ["rush — take your time"], "fillMeaning": "rush（趕時間匆忙）— take your time（慢慢來別急）", "fullZh": "完全不需要趕，慢慢來就好。"}, {"tag": "🙏 禮貌客氣", "fills": ["apologize, it happens to everyone"], "fillMeaning": "apologize（道歉）— it happens to everyone（每個人都會遇到這種事）", "fullZh": "完全不需要道歉，這種事每個人都會遇到。"}, {"tag": "🎯 克服完美主義", "fills": ["be 100% perfect before you start speaking"], "fillMeaning": "be 100% perfect（做到百分之百完美）before you start speaking（才敢開口）", "fullZh": "完全不需要等到百分之百完美才開口說英文。"}, {"tag": "🖨️ 省事提醒", "fills": ["print it out — we can view it on the screen"], "fillMeaning": "print it out（列印出來）➔ view it on the screen（直接在螢幕上看）", "fullZh": "完全不需要印出來，我們直接在螢幕上看就好。"}]}, {"id": "clz_26", "cat": "life_feel", "formula": "It takes time to [ ___ ].", "parts": ["It takes time to ", 0, "."], "slotHints": ["需要耐心累積的能力或事情 (原形動詞 V)"], "zhPattern": "「[A] 是需要時間累積的。」（虛主詞 It 句型經典款）", "tip": "這裡 It 是虛主詞，真正的主詞是後面的 to + V；也可換成 It takes practice to...（需要練習才能…）。", "subs": [{"tag": "💪 建立自信", "fills": ["build real confidence when speaking a new language"], "fillMeaning": "build real confidence（建立真正的自信）when speaking a new language（說一門新語言時）", "fullZh": "說一門新語言時，建立真正的自信是需要時間的。"}, {"tag": "🤝 團隊磨合", "fills": ["get everyone comfortable with a new workflow"], "fillMeaning": "get everyone comfortable with（讓每個人都適應習慣）a new workflow（新流程）", "fullZh": "讓每個人都適應一套新工作流程是需要時間的。"}, {"tag": "🛌 調適恢復", "fills": ["recover fully from a bad cold"], "fillMeaning": "recover fully（徹底康復）from a bad cold（重感冒）", "fullZh": "從重感冒中徹底康復是需要時間的。"}, {"tag": "🏡 適應異鄉", "fills": ["feel right at home in a new city"], "fillMeaning": "feel right at home（感覺像在家一樣自在）in a new city（在一座新城市）", "fullZh": "在一座新城市裡感到像家一樣自在是需要時間的。"}]}, {"id": "clz_27", "cat": "travel", "formula": "Excuse me, could you tell me how to get to [ ___ ]?", "parts": ["Excuse me, could you tell me how to get to ", 0, "?"], "slotHints": ["想前往的目的地 (名詞片語)"], "zhPattern": "「不好意思，請問您可以告訴我怎麼去 [A] 嗎？」（出國問路第一神句）", "tip": "how to get to + 地點（怎麼去某地）比 Where is...? 更禮貌、對方通常會給更清楚的路線指引！", "subs": [{"tag": "🛫 機場找閘門", "fills": ["Gate 27 in Terminal 2"], "fillMeaning": "Gate 27 in Terminal 2（第二航廈的 27 號登機門）", "fullZh": "不好意思，請問您可以告訴我怎麼去第二航廈的 27 號登機門嗎？"}, {"tag": "🚆 找機場快線", "fills": ["the airport express train platform"], "fillMeaning": "the airport express train platform（機場快線月台）", "fullZh": "不好意思，請問您可以告訴我機場快線月台怎麼走嗎？"}, {"tag": "🧳 找領行李", "fills": ["baggage claim and customs"], "fillMeaning": "baggage claim（行李提領區）and customs（海關）", "fullZh": "不好意思，請問行李提領區和海關怎麼走？"}, {"tag": "🚌 找市區公車", "fills": ["the nearest bus stop for downtown"], "fillMeaning": "the nearest bus stop for downtown（往市中心最近的公車站）", "fullZh": "不好意思，請問往市中心最近的公車站怎麼走？"}]}, {"id": "clz_28", "cat": "travel", "formula": "I'd like to [ ___ ], please.", "parts": ["I'd like to ", 0, ", please."], "slotHints": ["點餐、入住或辦理的事項 (原形動詞 V)"], "zhPattern": "「麻煩我想 [A]，謝謝。」（出國從早到晚用最多次的萬用禮貌句）", "tip": "點餐與櫃檯辦理千千萬萬不要說 Give me...（太粗魯），用 I'd like to... / I'll have... 瞬間變優雅！", "subs": [{"tag": "🏨 飯店入住", "fills": ["check in under the name Alva"], "fillMeaning": "check in under the name...（用某某名字辦理入住報到）", "fullZh": "您好，我想用 Alva 的名字辦理入住，謝謝。"}, {"tag": "☕ 澳洲點咖啡", "fills": ["order a regular flat white to go"], "fillMeaning": "a regular flat white（中杯澳式小白咖啡）to go（外帶，澳洲也常說 takeaway）", "fullZh": "麻煩我想要一杯中杯外帶的小白咖啡，謝謝。"}, {"tag": "🍽️ 餐廳訂位", "fills": ["book a table for two at seven tonight"], "fillMeaning": "book a table for two（預訂兩人桌）at seven tonight（今晚七點）", "fullZh": "我想預訂今晚七點的兩人位，謝謝。"}, {"tag": "🛍️ 商店退稅", "fills": ["apply for tax-free shopping on these items"], "fillMeaning": "apply for tax-free shopping（申請免稅／退稅）on these items（這些商品）", "fullZh": "我想幫這些商品辦理退稅，謝謝。"}]}, {"id": "clz_29", "cat": "travel", "formula": "Would it be possible to [ ___ ]?", "parts": ["Would it be possible to ", 0, "?"], "slotHints": ["委婉提出的額外需求 (原形動詞 V)"], "zhPattern": "「請問有可能 [A] 嗎？」（飯店換房／餐廳客製／職場商量通殺句！）", "tip": "極致有禮貌的詢問法：既清楚表達需求，又給對方留台階，服務人員成功率超高！", "subs": [{"tag": "🏨 延遲退房", "fills": ["have a late check-out at 1 PM"], "fillMeaning": "have a late check-out at 1 PM（下午一點延遲退房）", "fullZh": "請問有可能讓我們下午一點延遲退房嗎？"}, {"tag": "🪟 選靠窗位", "fills": ["get a window seat if one is available"], "fillMeaning": "get a window seat（換靠窗座位）if one is available（如果還有空位的話）", "fullZh": "如果還有空位的話，請問有可能換靠窗座位嗎？"}, {"tag": "🥛 飲品客製", "fills": ["switch to oat milk with less ice"], "fillMeaning": "switch to oat milk（換成燕麥奶）with less ice（少冰）", "fullZh": "請問有可能換成燕麥奶並幫我做少冰嗎？"}, {"tag": "📅 改期開會", "fills": ["move our call thirty minutes later"], "fillMeaning": "move our call thirty minutes later（把通話延後三十分鐘）", "fullZh": "請問有可能把我們的通話延後三十分鐘嗎？"}]}, {"id": "clz_30", "cat": "travel", "formula": "Could you confirm whether [ ___ ]?", "parts": ["Could you confirm whether ", 0, "?"], "slotHints": ["想確認是否屬實的細節 (完整子句)"], "zhPattern": "「請問您可以幫我確認是否 [A] 嗎？」（機場廣播聽不清楚時救命句！）", "tip": "confirm（確認）＋ whether（是否），出國確認班機、早餐、Wi-Fi、行李直掛全部都能套！", "subs": [{"tag": "🛫 登機門變更", "fills": ["the boarding gate for Flight 155 has changed"], "fillMeaning": "the boarding gate has changed（登機門是否有更改）", "fullZh": "請問您可以幫我確認 155 號班機的登機門是否有更改嗎？"}, {"tag": "🧳 行李直掛", "fills": ["my luggage is checked all the way through to Sapporo"], "fillMeaning": "checked all the way through to...（行李直掛到底至某地）", "fullZh": "請問您可以確認我的行李是否直掛到札幌嗎？"}, {"tag": "🍳 含早餐嗎", "fills": ["breakfast is included in our reservation"], "fillMeaning": "breakfast is included（包含早餐）in our reservation（在我們的訂房裡）", "fullZh": "請問您可以確認我們的訂房是否包含早餐嗎？"}, {"tag": "📶 遠距網路", "fills": ["the room has high-speed Wi-Fi for video calls"], "fillMeaning": "high-speed Wi-Fi for video calls（適合視訊會議的高速 Wi-Fi）", "fullZh": "請問您可以確認房間裡有適合視訊會議的高速 Wi-Fi 嗎？"}]}, {"id": "clz_31", "cat": "travel", "formula": "Could you recommend [ ___ ] around here?", "parts": ["Could you recommend ", 0, " around here?"], "slotHints": ["想請當地人推薦的東西 (名詞片語)"], "zhPattern": "「您可以推薦這附近 [A] 嗎？」（跟澳洲與日本當地人秒變朋友的開門磚）", "tip": "recommend /ˌrɛk.əˈmɛnd/ 重音在最後一音節；around here = 就在這附近。", "subs": [{"tag": "☕ 找好咖啡", "fills": ["a great local coffee shop"], "fillMeaning": "a great local coffee shop（一間很棒的在地咖啡店）", "fullZh": "您可以推薦這附近一間很棒的在地咖啡店嗎？"}, {"tag": "🍣 找美食", "fills": ["a cozy restaurant for fresh seafood"], "fillMeaning": "a cozy restaurant for fresh seafood（氣氛舒適、能吃到新鮮海鮮的餐廳）", "fullZh": "您可以推薦這附近氣氛舒適、能吃新鮮海鮮的餐廳嗎？"}, {"tag": "🚶 找散步點", "fills": ["a scenic walking trail within ten minutes"], "fillMeaning": "a scenic walking trail（風景優美的散步步道）within ten minutes（十分鐘內可達）", "fullZh": "您可以推薦這附近十分鐘內可到的風景步道嗎？"}, {"tag": "🎁 買伴手禮", "fills": ["some unique local snacks to bring home"], "fillMeaning": "unique local snacks to bring home（帶回家的特色在地零食伴手禮）", "fullZh": "您可以推薦這附近適合帶回家的特色在地零食嗎？"}]}, {"id": "clz_32", "cat": "travel", "formula": "Sorry, I didn't quite catch [ ___ ]. Could you [ ___ ]?", "parts": ["Sorry, I didn't quite catch ", 0, ". Could you ", 1, "?"], "slotHints": ["沒聽清楚的部分 (名詞)", "請對方協助的方式 (原形動詞 V)"], "zhPattern": "「不好意思，我剛剛沒太聽清楚 [A]。可以請您 [B] 嗎？」（聽不懂母語者時最有自信的救場句！）", "tip": "母語者自己沒聽清也都是說 I didn't catch that，千萬別只說 What? 或尷尬傻笑！", "subs": [{"tag": "🐢 請放慢說", "fills": ["that last part", "say it again a little slower"], "fillMeaning": "that last part（剛才最後那段）➔ say it again a little slower（再放慢一點說一次）", "fullZh": "不好意思，我剛剛沒太聽清楚最後那段，可以請您放慢一點再說一次嗎？"}, {"tag": "🔢 確認號碼", "fills": ["the gate number", "repeat the digits for me"], "fillMeaning": "the gate number（登機門號碼）➔ repeat the digits（再重複一次數字）", "fullZh": "不好意思，我沒太聽清楚登機門號碼，可以再幫我重複一次數字嗎？"}, {"tag": "✍️ 請寫下來", "fills": ["the street name", "write it down or spell it out"], "fillMeaning": "the street name（街名）➔ write it down or spell it out（寫下來或拼給我聽）", "fullZh": "不好意思，我沒聽清楚那個街名，可以幫我寫下來或拼一下嗎？"}, {"tag": "📞 視訊雜音", "fills": ["your question because of the audio lag", "say that one more time"], "fillMeaning": "because of the audio lag（因為音訊延遲）➔ say that one more time（再說一次）", "fullZh": "不好意思，因為剛才音訊有點延遲我沒聽清楚您的問題，可以再說一次嗎？"}]}, {"id": "clz_33", "cat": "travel", "formula": "Please have your [ ___ ] ready.", "parts": ["Please have your ", 0, " ready."], "slotHints": ["提前拿在手上準備好的物品 (名詞)"], "zhPattern": "「請提前將您的 [A] 準備在手邊。」（機場與活動高頻公告結構）", "tip": "have + 物品 + ready = 把某物提前準備妥當；聽到機場廣播這句就要立刻從包包拿出來囉！", "subs": [{"tag": "🛂 機場登機", "fills": ["passport and boarding pass"], "fillMeaning": "passport and boarding pass（護照與登機證）", "fullZh": "請提前將您的護照與登機證準備在手邊。"}, {"tag": "🎫 車站驗票", "fills": ["QR code ticket"], "fillMeaning": "QR code ticket（電子 QR Code 車票）", "fullZh": "請提前將您的電子 QR Code 車票準備在手邊。"}, {"tag": "💳 結帳報關", "fills": ["customs declaration form"], "fillMeaning": "customs declaration form（海關申報單）", "fullZh": "請提前將您的海關申報單準備好。"}, {"tag": "💻 會議演練", "fills": ["slides and talking points"], "fillMeaning": "slides and talking points（投影片與簡報重點）", "fullZh": "請提前將您的投影片與簡報重點準備妥當。"}]}, {"id": "clz_34", "cat": "travel", "formula": "How long does it take to [ ___ ]?", "parts": ["How long does it take to ", 0, "?"], "slotHints": ["要估算耗時的移動或任務 (原形動詞 V)"], "zhPattern": "「[A] 大概需要花多久時間？」（出國算車程＋職場估工時兩用神句）", "tip": "How long does it take to + 原形動詞；回答用 It takes about + 時間（例：It takes about 20 minutes.）。", "subs": [{"tag": "🚆 交通時間", "fills": ["get to the city center by train"], "fillMeaning": "get to the city center by train（搭火車到市中心）", "fullZh": "搭火車到市中心大概需要花多久時間？"}, {"tag": "🚶 步行距離", "fills": ["walk from here to the station"], "fillMeaning": "walk from here to the station（從這裡走到車站）", "fullZh": "從這裡走到車站大概需要花多久時間？"}, {"tag": "🛂 安檢通關", "fills": ["get through security at this hour"], "fillMeaning": "get through security at this hour（這個時段通過安檢）", "fullZh": "這個時段過安檢大概需要花多久時間？"}, {"tag": "⚙️ 系統跑檔", "fills": ["run the full automation check"], "fillMeaning": "run the full automation check（跑完一整套自動化檢查）", "fullZh": "跑完整套自動化檢查大概需要花多久時間？"}]}, {"id": "clz_35", "cat": "chat", "formula": "What I love most about [ ___ ] is [ ___ ].", "parts": ["What I love most about ", 0, " is ", 1, "."], "slotHints": ["談論的對象／地點／體驗 (名詞)", "最令你喜歡的原因 (名詞／that子句)"], "zhPattern": "「關於 [A]，我最喜歡的就是 [B]。」（聊天講出有深度觀點的滿分句！）", "tip": "What I love most about... 是複合關係名詞子句當主詞，後面動詞一律用單數 **is**！", "subs": [{"tag": "🦘 聊澳洲", "fills": ["Australia", "the relaxed lifestyle and friendly people"], "fillMeaning": "Australia（澳洲）➔ the relaxed lifestyle and friendly people（悠閒的生活步調與友善的人們）", "fullZh": "關於澳洲，我最喜歡的就是悠閒的生活步調與友善的人們。"}, {"tag": "🎵 聽歌學英文", "fills": ["learning through music", "how naturally you remember the rhythm"], "fillMeaning": "learning through music（透過音樂學習）➔ how naturally you remember the rhythm（多麼自然就記住節奏）", "fullZh": "透過音樂學英文，我最喜歡的就是你會超自然就記住語調節奏。"}, {"tag": "💼 聊工作", "fills": ["my job", "solving real problems with automation"], "fillMeaning": "my job（我的工作）➔ solving real problems with automation（用自動化解決真實問題）", "fullZh": "關於我的工作，我最喜歡的就是用自動化解決真實問題。"}, {"tag": "❄️ 聊北海道", "fills": ["winter in Japan", "soaking in a hot spring after a snowy day"], "fillMeaning": "winter in Japan（日本的冬天）➔ soaking in a hot spring（在雪天後泡溫泉）", "fullZh": "關於日本的冬天，我最喜歡的就是下雪天後去泡溫泉。"}]}, {"id": "clz_36", "cat": "chat", "formula": "No matter how [ ___ ], I always [ ___ ].", "parts": ["No matter how ", 0, ", I always ", 1, "."], "slotHints": ["程度條件 (形容詞/副詞 + 主詞 + 動詞)", "你堅持不變的原則或習慣"], "zhPattern": "「無論多麼 [A]，我總是會 [B]。」（展現自律與信念的高階句型）", "tip": "No matter how 後面緊接「形容詞或副詞」，如 No matter how busy I am（無論我有多忙）。", "subs": [{"tag": "🔥 每日練功", "fills": ["busy my day gets", "practice English for at least ten minutes"], "fillMeaning": "busy my day gets（我的一天變得多忙）➔ practice for at least ten minutes（至少練十分鐘英文）", "fullZh": "無論我這天變得多忙，我總是至少會練習十分鐘英文。"}, {"tag": "💼 職場專業", "fills": ["tight the deadline is", "double-check the data before sending"], "fillMeaning": "tight the deadline is（截稿期限有多緊）➔ double-check the data（寄出前再次核對資料）", "fullZh": "無論截稿期限有多緊，我寄出前總是會再核對一次資料。"}, {"tag": "✈️ 旅遊心態", "fills": ["crazy the weather turns", "try to enjoy the adventure"], "fillMeaning": "crazy the weather turns（天氣變得多抓狂）➔ enjoy the adventure（試著享受這場冒險）", "fullZh": "無論天氣變得多抓狂，我總是試著享受這場冒險。"}, {"tag": "😊 情緒調適", "fills": ["tired I feel", "take a moment to appreciate the good things"], "fillMeaning": "tired I feel（我有多累）➔ appreciate the good things（花點時間感謝美好的事物）", "fullZh": "無論我覺得有多累，我總是會花點時間感謝生活中的美好。"}]}, {"id": "clz_37", "cat": "chat", "formula": "Have you ever tried [ ___ ]?", "parts": ["Have you ever tried ", 0, "?"], "slotHints": ["問對方有沒有體驗過的事 (名詞或 V-ing)"], "zhPattern": "「你曾經試過 [A] 嗎？」（和外國人聊天零冷場的最佳破冰問句！）", "tip": "Have you ever + V-pp（現在完成式表經驗），try 後接 V-ing 表示「試試看某種體驗」。", "subs": [{"tag": "🧋 聊台灣美食", "fills": ["authentic Taiwanese bubble tea or beef noodles"], "fillMeaning": "authentic Taiwanese bubble tea or beef noodles（道地的台灣珍珠奶茶或牛肉麵）", "fullZh": "你曾經試過道地的台灣珍珠奶茶或牛肉麵嗎？"}, {"tag": "🎙️ 聊學習法", "fills": ["shadowing English podcasts while walking"], "fillMeaning": "shadowing English podcasts while walking（邊散步邊跟讀英文 Podcast）", "fullZh": "你曾經試過邊散步邊跟讀英文 Podcast 嗎？"}, {"tag": "🏂 聊旅遊活動", "fills": ["skiing in fresh powder snow"], "fillMeaning": "skiing in fresh powder snow（在鬆軟的新粉雪裡滑雪）", "fullZh": "你曾經試過在鬆軟的粉雪裡滑雪嗎？"}, {"tag": "☕ 聊咖啡", "fills": ["making espresso with a home coffee machine"], "fillMeaning": "making espresso with a home coffee machine（用家用咖啡機沖義式濃縮咖啡）", "fullZh": "你曾經試過用家用咖啡機自己沖義式濃縮嗎？"}]}, {"id": "clz_38", "cat": "chat", "formula": "The best part about [ ___ ] is [ ___ ].", "parts": ["The best part about ", 0, " is ", 1, "."], "slotHints": ["談論的主題 (名詞／V-ing)", "最棒的亮點 (that子句／名詞)"], "zhPattern": "「關於 [A]，最棒的部分就是 [B]。」（分享亮點、說故事超有感染力）", "tip": "在介紹專案、產品或旅遊心得時，用 The best part is... 能瞬間抓住對方注意力！", "subs": [{"tag": "📱 介紹 App", "fills": ["this practice app", "that it works offline right on my iPhone"], "fillMeaning": "this practice app（這個練功 App）➔ works offline right on my iPhone（在 iPhone 上離線也能用）", "fullZh": "關於這個練功 App，最棒的部分就是它在我的 iPhone 上離線也能直接用。"}, {"tag": "🌍 遠距旅遊", "fills": ["working from Australia", "enjoying the beach right after finishing work"], "fillMeaning": "working from Australia（在澳洲遠距工作）➔ enjoying the beach after work（下班立刻享受海灘）", "fullZh": "在澳洲遠距工作最棒的部分，就是下班後立刻能去享受海灘。"}, {"tag": "📊 自動化工具", "fills": ["the new workflow", "that anyone on the team can run it in one click"], "fillMeaning": "run it in one click（只要點一下就能執行）", "fullZh": "這套新流程最棒的部分，就是團隊裡任何人只要點一下就能執行。"}, {"tag": "😂 看喜劇學英文", "fills": ["learning with funny dialogues", "that you remember the lines without forcing it"], "fillMeaning": "remember the lines without forcing it（不用死背就自然記住台詞）", "fullZh": "看爆笑對話學英文最棒的部分，就是不用死背也能自然記住台詞。"}]}, {"id": "clz_39", "cat": "chat", "formula": "I've been meaning to [ ___ ].", "parts": ["I've been meaning to ", 0, "."], "slotHints": ["一直打算要去做但還沒做的事 (原形動詞 V)"], "zhPattern": "「我一直打算要 [A]（一直想做但還沒騰出空）。」（超道地母語生活句！）", "tip": "have been meaning to + V 是母語者每天都在說的高階口語，比 I wanted to... 道地十倍！", "subs": [{"tag": "👋 找朋友敘舊", "fills": ["catch up with you over coffee"], "fillMeaning": "catch up with you over coffee（找你喝杯咖啡敘敘舊）", "fullZh": "我一直打算要找你喝杯咖啡敘敘舊。"}, {"tag": "🙏 向同事道謝", "fills": ["thank you for helping me with that report"], "fillMeaning": "thank you for helping me（謝謝你之前幫我處理那份報告）", "fullZh": "我一直想好好謝謝你之前幫我處理那份報告。"}, {"tag": "🧹 整理日常", "fills": ["clean out my closet before the trip"], "fillMeaning": "clean out my closet（整理清空衣櫃）before the trip（出國前）", "fullZh": "我一直打算在出國前把衣櫃好好整理一下。"}, {"tag": "🎸 學新歌", "fills": ["learn all the lyrics to Ed Sheeran's Perfect"], "fillMeaning": "learn all the lyrics（把整首歌詞學起來）", "fullZh": "我一直打算把紅髮艾德《Perfect》的整首歌詞都學起來。"}]}, {"id": "clz_40", "cat": "chat", "formula": "That reminds me of [ ___ ].", "parts": ["That reminds me of ", 0, "."], "slotHints": ["讓你聯想到的回憶、人或事情 (名詞／V-ing)"], "zhPattern": "「這讓我想起 [A]！」（自然接續話題、分享自己故事的神器）", "tip": "remind + 人 + of + 事物（讓某人想起…）；聊天時用這句能把話題順暢接到你熟悉的故事上！", "subs": [{"tag": "✈️ 旅行趣事", "fills": ["a hilarious trip I took a few years ago"], "fillMeaning": "a hilarious trip（一趟超爆笑的旅行）a few years ago（幾年前）", "fullZh": "這讓我想起我幾年前去的一趟超爆笑的旅行！"}, {"tag": "🐶 童年回憶", "fills": ["the little dog we had when I was a kid"], "fillMeaning": "the little dog we had（我們小時候養的那隻小狗）", "fullZh": "這讓我想起我小時候家裡養的那隻小狗。"}, {"tag": "💼 類似專案", "fills": ["a similar issue we solved last quarter"], "fillMeaning": "a similar issue we solved last quarter（我們上季解決過的一個類似問題）", "fullZh": "這讓我想起我們上季解決過的一個類似問題。"}, {"tag": "🎵 經典旋律", "fills": ["my favorite song from high school"], "fillMeaning": "my favorite song from high school（高中時期最愛的那首歌）", "fullZh": "這讓我想起我高中時期最愛的那首歌。"}]}];
+
+    let clzState = {
+      cat: 'all',
+      mode: 'explore',
+      unmasteredOnly: false,
+      query: '',
+      activeId: CLOZE_PATTERNS_DB[0].id,
+      selectedSubIdx: 0,
+      customFills: [],
+      quizTargetIdx: 0,
+      quizOrder: [0, 1, 2, 3],
+      quizPickedIdx: null,
+      quizStreak: 0,
+      mastered: {},
+      speakFeedbackHtml: ''
+    };
+
+    let clzRecog = null;
+    let clzSpeaking = false;
+
+    function loadClozeState() {
+      try {
+        clzState.mastered = JSON.parse(localStorage.getItem(STORAGE_KEY_CLOZE_MASTERED) || '{}');
+      } catch (e) { clzState.mastered = {}; }
+      updateClozeBadges();
+    }
+
+    function saveClozeMastered() {
+      try { localStorage.setItem(STORAGE_KEY_CLOZE_MASTERED, JSON.stringify(clzState.mastered)); } catch (e) {}
+      updateClozeBadges();
+    }
+
+    function updateClozeBadges() {
+      const mCnt = Object.keys(clzState.mastered || {}).length;
+      const tot = CLOZE_PATTERNS_DB.length;
+      const b1 = document.getElementById('cloze-mastered-badge');
+      const s1 = document.getElementById('clz-stat-mastered');
+      const s2 = document.getElementById('clz-stat-streak');
+      if (b1) b1.textContent = `${mCnt}/${tot}`;
+      if (s1) s1.textContent = `✅ 已掌握 ${mCnt} / ${tot} 組句型`;
+      if (s2) s2.textContent = `🔥 測驗連勝 ${clzState.quizStreak} 題`;
+    }
+
+    function getFilteredClozeList() {
+      const q = (clzState.query || '').trim().toLowerCase();
+      return CLOZE_PATTERNS_DB.filter(p => {
+        if (clzState.cat !== 'all' && p.cat !== clzState.cat) return false;
+        if (clzState.unmasteredOnly && clzState.mastered[p.id]) return false;
+        if (q) {
+          const hay = (p.formula + ' ' + p.zhPattern + ' ' + p.tip + ' ' + p.subs.map(s => s.fills.join(' ') + ' ' + s.fillMeaning + ' ' + s.fullZh).join(' ')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function buildClozeSentencePlain(pattern, fillsArr) {
+      return pattern.parts.map(part => {
+        if (typeof part === 'number') {
+          const val = (fillsArr && fillsArr[part] && fillsArr[part].trim()) ? fillsArr[part].trim() : '___';
+          return val;
+        }
+        return part;
+      }).join('');
+    }
+
+    function buildClozeSentenceHtml(pattern, fillsArr, forceBlank) {
+      return pattern.parts.map(part => {
+        if (typeof part === 'number') {
+          const hint = pattern.slotHints[part] || '填入替換詞';
+          const val = (!forceBlank && fillsArr && fillsArr[part] && fillsArr[part].trim()) ? fillsArr[part].trim() : '';
+          if (val) {
+            return `<span class="clz-blank-slot filled" title="可替換空格 #${part + 1}：${escapeSyntaxHtml(hint)}">${escapeSyntaxHtml(val)}</span>`;
+          }
+          return `<span class="clz-blank-slot" title="挖空位置 #${part + 1}">[ ___ ${escapeSyntaxHtml(hint)} ___ ]</span>`;
+        }
+        return escapeSyntaxHtml(part);
+      }).join('');
+    }
+
+    function prepareClozeQuiz(pattern) {
+      const n = pattern.subs.length;
+      clzState.quizTargetIdx = Math.floor(Math.random() * n);
+      clzState.quizOrder = Array.from({ length: n }, (_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = clzState.quizOrder[i];
+        clzState.quizOrder[i] = clzState.quizOrder[j];
+        clzState.quizOrder[j] = tmp;
+      }
+      clzState.quizPickedIdx = null;
+    }
+
+    window.openClozePractice = function(catId) {
+      stopAllAudio();
+      if (catId) clzState.cat = catId;
+      const shelf = document.getElementById('view-bookshelf');
+      if (shelf && shelf.style.display !== 'none') {
+        shelf.style.display = 'none';
+        document.getElementById('main-tabs-bar').style.display = 'flex';
+        document.getElementById('btn-back-bookshelf').style.display = 'inline-flex';
+        document.getElementById('bottom-dock-bar').style.display = 'none';
+        document.getElementById('btn-yt-link').style.display = 'none';
+        document.getElementById('btn-open-add').style.display = 'none';
+        document.getElementById('app-header-title').textContent = '✍️ 挖空句型替換實戰';
+      }
+      switchTab('cloze');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.initAndRenderClozeView = function() {
+      loadClozeState();
+      renderClozeView();
+    };
+
+    window.setClozeCat = function(cat) {
+      clzState.cat = cat;
+      clzState.speakFeedbackHtml = '';
+      const list = getFilteredClozeList();
+      if (list.length && !list.some(p => p.id === clzState.activeId)) {
+        clzState.activeId = list[0].id;
+        clzState.selectedSubIdx = 0;
+        clzState.customFills = [];
+        prepareClozeQuiz(list[0]);
+      }
+      renderClozeView();
+    };
+
+    window.setClozeMode = function(mode) {
+      clzState.mode = mode;
+      clzState.speakFeedbackHtml = '';
+      const list = getFilteredClozeList();
+      const cur = list.find(p => p.id === clzState.activeId) || list[0];
+      if (cur && mode === 'quiz') prepareClozeQuiz(cur);
+      renderClozeView();
+    };
+
+    window.toggleClozeUnmastered = function() {
+      clzState.unmasteredOnly = !clzState.unmasteredOnly;
+      const btn = document.getElementById('clz-btn-unmastered');
+      if (btn) {
+        btn.classList.toggle('active', clzState.unmasteredOnly);
+        btn.textContent = clzState.unmasteredOnly ? '☑️ 只看未掌握' : '⬜ 只看未掌握';
+      }
+      renderClozeView();
+    };
+
+    window.onClozeSearchChange = function() {
+      clzState.query = document.getElementById('clz-search-input')?.value || '';
+      renderClozeView();
+    };
+
+    window.selectClozeById = function(pid) {
+      clzState.activeId = pid;
+      clzState.selectedSubIdx = 0;
+      clzState.customFills = [];
+      clzState.speakFeedbackHtml = '';
+      const p = CLOZE_PATTERNS_DB.find(x => x.id === pid);
+      if (p) prepareClozeQuiz(p);
+      renderClozeView();
+    };
+
+    window.stepClozePattern = function(delta) {
+      const list = getFilteredClozeList();
+      if (!list.length) return;
+      let idx = list.findIndex(p => p.id === clzState.activeId);
+      if (idx === -1) idx = 0;
+      const next = list[(idx + delta + list.length) % list.length];
+      selectClozeById(next.id);
+    };
+
+    window.pickRandomClozePattern = function() {
+      const list = getFilteredClozeList();
+      if (!list.length) return;
+      let next = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1 && next.id === clzState.activeId) {
+        const idx = list.findIndex(p => p.id === clzState.activeId);
+        next = list[(idx + 1) % list.length];
+      }
+      selectClozeById(next.id);
+    };
+
+    window.selectClozeSub = function(subIdx, autoSpeak) {
+      clzState.selectedSubIdx = subIdx;
+      clzState.speakFeedbackHtml = '';
+      renderClozeView();
+      if (autoSpeak && subIdx >= 0) {
+        const p = CLOZE_PATTERNS_DB.find(x => x.id === clzState.activeId);
+        if (p && p.subs[subIdx]) {
+          speakClozeSentence(buildClozeSentencePlain(p, p.subs[subIdx].fills), 0.9);
+        }
+      }
+    };
+
+    window.onClozeCustomInput = function(slotIdx, val) {
+      clzState.customFills[slotIdx] = val;
+      clzState.selectedSubIdx = 99;
+      const p = CLOZE_PATTERNS_DB.find(x => x.id === clzState.activeId);
+      const stageEl = document.getElementById('clz-eng-stage-live');
+      const zhEl = document.getElementById('clz-zh-stage-live');
+      if (p && stageEl) {
+        stageEl.innerHTML = buildClozeSentenceHtml(p, clzState.customFills, false);
+      }
+      if (p && zhEl) {
+        zhEl.textContent = '✍️ 您自訂的造句版本（點「🔊 朗讀我造的句子」立刻聽發音！）';
+      }
+    };
+
+    window.speakClozeSentence = function(text, rate) {
+      if (!text || text.includes('___')) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = (typeof getSelectedVoice === 'function') ? getSelectedVoice() : null;
+      if (v) u.voice = v;
+      u.lang = 'en-US';
+      u.rate = rate || 0.9;
+      window.speechSynthesis.speak(u);
+    };
+
+    window.speakActiveClozeSentence = function(rate) {
+      const p = CLOZE_PATTERNS_DB.find(x => x.id === clzState.activeId);
+      if (!p) return;
+      let fills = null;
+      if (clzState.mode === 'quiz') {
+        fills = p.subs[clzState.quizTargetIdx].fills;
+      } else if (clzState.selectedSubIdx === 99) {
+        fills = clzState.customFills;
+      } else if (clzState.selectedSubIdx >= 0 && p.subs[clzState.selectedSubIdx]) {
+        fills = p.subs[clzState.selectedSubIdx].fills;
+      } else {
+        fills = p.subs[0].fills;
+      }
+      const txt = buildClozeSentencePlain(p, fills);
+      if (txt.includes('___')) {
+        alert('請先點選下方任一替換詞卡片，或在自訂欄填入文字後再朗讀喔！');
+        return;
+      }
+      speakClozeSentence(txt, rate || 0.9);
+    };
+
+    window.answerClozeQuiz = function(origSubIdx) {
+      const p = CLOZE_PATTERNS_DB.find(x => x.id === clzState.activeId);
+      if (!p || clzState.quizPickedIdx !== null) return;
+      clzState.quizPickedIdx = origSubIdx;
+      const isRight = (origSubIdx === clzState.quizTargetIdx);
+      if (isRight) {
+        clzState.quizStreak++;
+        speakClozeSentence(buildClozeSentencePlain(p, p.subs[origSubIdx].fills), 0.9);
+      } else {
+        clzState.quizStreak = 0;
+      }
+      updateClozeBadges();
+      renderClozeView();
+    };
+
+    window.nextClozeQuizQuestion = function() {
+      stepClozePattern(1);
+    };
+
+    window.toggleClozeMastered = function(pid) {
+      if (clzState.mastered[pid]) delete clzState.mastered[pid];
+      else clzState.mastered[pid] = true;
+      saveClozeMastered();
+      renderClozeView();
+    };
+
+    window.startClozeSpeechCheck = function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('⚠️ 此瀏覽器不支援語音辨識，建議使用 Chrome / Edge / Safari！');
+        return;
+      }
+      const p = CLOZE_PATTERNS_DB.find(x => x.id === clzState.activeId);
+      if (!p) return;
+      let fills = (clzState.selectedSubIdx === 99) ? clzState.customFills
+        : (clzState.selectedSubIdx >= 0 && p.subs[clzState.selectedSubIdx] ? p.subs[clzState.selectedSubIdx].fills : p.subs[0].fills);
+      const targetTxt = buildClozeSentencePlain(p, fills);
+      if (targetTxt.includes('___')) {
+        alert('請先選好要唸的替換例句喔！');
+        return;
+      }
+      if (clzSpeaking && clzRecog) {
+        try { clzRecog.stop(); } catch (e) {}
+        clzSpeaking = false;
+        renderClozeView();
+        return;
+      }
+      stopAllAudio();
+      clzRecog = new SR();
+      clzRecog.lang = 'en-US';
+      clzRecog.interimResults = false;
+      clzRecog.maxAlternatives = 1;
+      clzSpeaking = true;
+      clzState.speakFeedbackHtml = '<div style="color:#dc2626; font-weight:800;">🔴 正在聆聽中…請大聲唸出上方完整英文句子！</div>';
+      renderClozeView();
+
+      clzRecog.onresult = (ev) => {
+        const heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) ? ev.results[0][0].transcript : '';
+        const targetToks = targetTxt.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+        const heardToks = heard.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+        const heardSet = new Set(heardToks);
+        const hit = targetToks.filter(w => heardSet.has(w)).length;
+        const score = targetToks.length ? Math.round((hit / targetToks.length) * 100) : 0;
+        const badge = score >= 80 ? '🎉 超讚！自然流暢過關！' : (score >= 55 ? '💪 很接近了！再放慢唸一次會更清楚！' : '🔄 試著先點「🐢 慢速朗讀」聽一次再跟唸！');
+        clzState.speakFeedbackHtml = `
+          <div style="padding:0.5rem 0.7rem; border-radius:10px; background:${score >= 80 ? 'var(--success-bg)' : 'var(--warning-bg)'}; border:1px solid ${score >= 80 ? '#10b981' : '#f59e0b'}; font-size:0.82rem;">
+            <div style="font-weight:800; color:${score >= 80 ? '#059669' : '#b45309'};">${badge}（準確度：${score}%）</div>
+            <div style="margin-top:0.2rem; color:var(--text-main);">🗣️ 系統聽到：<strong>${escapeSyntaxHtml(heard)}</strong></div>
+          </div>`;
+        clzSpeaking = false;
+        renderClozeView();
+      };
+      clzRecog.onerror = () => {
+        clzSpeaking = false;
+        clzState.speakFeedbackHtml = '<div style="color:var(--text-muted); font-size:0.8rem;">⚠️ 未偵測到語音，請確認麥克風權限後再試一次。</div>';
+        renderClozeView();
+      };
+      clzRecog.onend = () => {
+        clzSpeaking = false;
+      };
+      try { clzRecog.start(); } catch (e) { clzSpeaking = false; }
+    };
+
+    window.renderClozeView = function() {
+      updateClozeBadges();
+      document.querySelectorAll('#clz-cat-pills button').forEach(b => {
+        b.classList.toggle('active', b.dataset.ccat === clzState.cat);
+      });
+      document.getElementById('clz-mode-explore')?.classList.toggle('active', clzState.mode === 'explore');
+      document.getElementById('clz-mode-quiz')?.classList.toggle('active', clzState.mode === 'quiz');
+
+      const list = getFilteredClozeList();
+      const showEl = document.getElementById('clz-stat-showing');
+      if (showEl) showEl.textContent = `📚 目前篩選：${list.length} 組`;
+
+      const sel = document.getElementById('clz-pattern-select');
+      if (sel) {
+        sel.innerHTML = list.map((p, idx) => {
+          const mk = clzState.mastered[p.id] ? '✅ ' : '';
+          return `<option value="${p.id}" ${p.id === clzState.activeId ? 'selected' : ''}>${mk}${idx + 1}. ${escapeSyntaxHtml(p.formula)}</option>`;
+        }).join('');
+      }
+
+      const body = document.getElementById('clz-workbench-body');
+      if (!body) return;
+      if (!list.length) {
+        body.innerHTML = '<div style="padding:1.8rem; text-align:center; color:var(--text-muted);">目前篩選條件下沒有符合的句型，請清除搜尋或切換分類！</div>';
+        return;
+      }
+
+      let p = list.find(x => x.id === clzState.activeId);
+      if (!p) {
+        p = list[0];
+        clzState.activeId = p.id;
+        clzState.selectedSubIdx = 0;
+        prepareClozeQuiz(p);
+      }
+      const curIdx = list.findIndex(x => x.id === p.id);
+      const isMastered = !!clzState.mastered[p.id];
+      const catNames = {
+        work_pres: '💼 職場簡報',
+        work_meet: '🗣️ 會議溝通',
+        life_feel: '🏠 日常情緒',
+        travel: '✈️ 旅遊點餐',
+        chat: '💬 聊天觀點'
+      };
+
+      if (clzState.mode === 'quiz') {
+        const targetSub = p.subs[clzState.quizTargetIdx];
+        const answered = clzState.quizPickedIdx !== null;
+        const isCorrect = answered && clzState.quizPickedIdx === clzState.quizTargetIdx;
+        const stageHtml = buildClozeSentenceHtml(p, answered ? targetSub.fills : null, !answered);
+
+        const optionsHtml = clzState.quizOrder.map((origIdx, optPos) => {
+          const s = p.subs[origIdx];
+          let cls = 'clz-sub-card';
+          if (answered) {
+            if (origIdx === clzState.quizTargetIdx) cls += ' active';
+            else if (origIdx === clzState.quizPickedIdx) cls += ' wrong';
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerClozeQuiz(${origIdx})">
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted);">選項 ${String.fromCharCode(65 + optPos)} · ${escapeSyntaxHtml(s.tag)}</span>
+                ${answered && origIdx === clzState.quizTargetIdx ? '<span style="color:#059669; font-weight:800; font-size:0.75rem;">✅ 正解</span>' : ''}
+              </div>
+              <div class="clz-sub-fills">${s.fills.map(f => escapeSyntaxHtml(f)).join('  ＋  ')}</div>
+              ${answered ? `<div class="clz-sub-meaning">💡 意思：${escapeSyntaxHtml(s.fillMeaning)}</div>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+            <span style="font-size:0.8rem; font-weight:800; color:#7c3aed;">🧠 挖空測驗 · ${catNames[p.cat] || ''} · 第 ${curIdx + 1} / ${list.length} 組</span>
+            <button type="button" class="speed-btn ${isMastered ? 'active' : ''}" onclick="toggleClozeMastered('${p.id}')">${isMastered ? '✅ 已掌握此句型' : '⬜ 標記已掌握'}</button>
+          </div>
+
+          <div class="clz-stage-box">
+            <div style="font-size:0.8rem; font-weight:800; color:#be185d; margin-bottom:0.35rem;">🎯 請根據以下中文目標，選出最正確的英文替換文字填入空格：</div>
+            <div style="font-size:1.05rem; font-weight:800; color:var(--text-main); margin-bottom:0.6rem; padding:0.48rem 0.7rem; background:var(--card-bg); border-left:4px solid #db2777; border-radius:8px;">
+              🇹🇼 ${escapeSyntaxHtml(targetSub.fullZh)}
+            </div>
+            <div class="clz-eng-stage">${stageHtml}</div>
+            <div class="clz-meta-tip">📐 <strong>固定句型意思：</strong>${escapeSyntaxHtml(p.zhPattern)}<br>💡 <strong>文法提醒：</strong>${escapeSyntaxHtml(p.tip)}</div>
+          </div>
+
+          <div class="clz-subs-grid">${optionsHtml}</div>
+
+          ${answered ? `
+            <div style="margin-top:0.75rem; padding:0.7rem 0.85rem; border-radius:12px; background:${isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'}; border:1.5px solid ${isCorrect ? '#10b981' : '#ef4444'}; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <div style="font-size:0.86rem; font-weight:800; color:${isCorrect ? '#047857' : '#b91c1c'};">
+                ${isCorrect ? '🎉 答對了！大聲跟著唸一遍讓口腔記住這個替換結構！' : '💡 差一點！上方已為您標出正解與每個選項的中文意思！'}
+              </div>
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                <button type="button" class="speed-btn" onclick="speakActiveClozeSentence(0.85)">🔊 再聽一次</button>
+                <button type="button" class="cc-go-btn" style="width:auto; padding:0.38rem 0.9rem;" onclick="nextClozeQuizQuestion()">下一組測驗 ➔</button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+        return;
+      }
+
+      // ===== EXPLORE MODE =====
+      let activeFills = null;
+      let activeZh = '';
+      let activeFillExplain = '';
+      if (clzState.selectedSubIdx === 99) {
+        activeFills = clzState.customFills;
+        activeZh = '✍️ 您自訂的造句版本（點「🔊 朗讀整句」立刻聽發音！）';
+      } else if (clzState.selectedSubIdx >= 0 && p.subs[clzState.selectedSubIdx]) {
+        const s = p.subs[clzState.selectedSubIdx];
+        activeFills = s.fills;
+        activeZh = `🇹🇼 ${s.fullZh}`;
+        activeFillExplain = `🔍 替換詞解析：${s.fillMeaning}`;
+      } else {
+        activeZh = `🙈 目前為挖空狀態！先看固定句型結構，試著自己想出可以填入的英文，再點下方 4 張替換卡對照！`;
+      }
+
+      const stageHtml = buildClozeSentenceHtml(p, activeFills, clzState.selectedSubIdx === -1);
+
+      const subsCardsHtml = p.subs.map((s, idx) => {
+        const isAct = clzState.selectedSubIdx === idx;
+        return `
+          <button type="button" class="clz-sub-card ${isAct ? 'active' : ''}" onclick="selectClozeSub(${idx}, true)">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:0.3rem;">
+              <span style="font-size:0.72rem; font-weight:800; color:${isAct ? '#047857' : '#6d28d9'};">替換例 ${idx + 1} · ${escapeSyntaxHtml(s.tag)}</span>
+              <span style="font-size:0.72rem; color:var(--text-muted);">${isAct ? '✅ 已填入並朗讀' : '👆 點擊套入'}</span>
+            </div>
+            <div class="clz-sub-fills">${s.fills.map(f => escapeSyntaxHtml(f)).join('  ＋  ')}</div>
+            <div class="clz-sub-meaning">💡 替換意思：${escapeSyntaxHtml(s.fillMeaning)}</div>
+            <div class="clz-sub-fullzh">➡️ 整句：${escapeSyntaxHtml(s.fullZh)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const customInputsHtml = p.slotHints.map((hint, sIdx) => `
+        <input type="text" class="clz-custom-input"
+          placeholder="空格 #${sIdx + 1}：輸入您想替換的英文 (${escapeSyntaxHtml(hint)})"
+          value="${escapeSyntaxHtml(clzState.customFills[sIdx] || '')}"
+          oninput="onClozeCustomInput(${sIdx}, this.value)">
+      `).join('');
+
+      const tableRowsHtml = p.subs.map((s, idx) => {
+        const fullEn = buildClozeSentencePlain(p, s.fills);
+        return `
+          <div class="clz-table-row">
+            <div style="flex:1; min-width:220px;">
+              <div style="font-size:0.72rem; font-weight:800; color:#7c3aed;">例 ${idx + 1}（${escapeSyntaxHtml(s.tag)}）· 可替換：<strong>${s.fills.map(f => escapeSyntaxHtml(f)).join(' ＋ ')}</strong></div>
+              <div style="font-size:0.9rem; font-weight:800; color:var(--text-main); margin-top:0.15rem;">${escapeSyntaxHtml(fullEn)}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.1rem;">${escapeSyntaxHtml(s.fullZh)}</div>
+              <div style="font-size:0.75rem; color:#0f766e; margin-top:0.12rem; font-weight:600;">💡 詞意解析：${escapeSyntaxHtml(s.fillMeaning)}</div>
+            </div>
+            <button type="button" class="speed-btn" data-txt="${escapeSyntaxHtml(fullEn)}" onclick="speakClozeSentence(this.dataset.txt, 0.88)" style="white-space:nowrap;">🔊 朗讀</button>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+          <span style="font-size:0.8rem; font-weight:800; color:#7c3aed;">${catNames[p.cat] || ''} · 第 ${curIdx + 1} / ${list.length} 組固定句型</span>
+          <button type="button" class="speed-btn ${isMastered ? 'active' : ''}" onclick="toggleClozeMastered('${p.id}')">${isMastered ? '✅ 已掌握此句型' : '⬜ 標記已掌握'}</button>
+        </div>
+
+        <div class="clz-stage-box">
+          <div style="font-size:0.74rem; font-weight:800; color:#6d28d9; margin-bottom:0.25rem;">📐 固定句型骨架（綠色框＝已填入的可替換文字）：</div>
+          <div class="clz-eng-stage" id="clz-eng-stage-live">${stageHtml}</div>
+          <div class="clz-zh-stage" id="clz-zh-stage-live">${escapeSyntaxHtml(activeZh)}</div>
+          ${activeFillExplain ? `<div style="margin-top:0.25rem; font-size:0.82rem; font-weight:700; color:#0d9488;">${escapeSyntaxHtml(activeFillExplain)}</div>` : ''}
+          <div class="clz-meta-tip">
+            <div>🧩 <strong>固定句型意思：</strong>${escapeSyntaxHtml(p.zhPattern)}</div>
+            <div style="margin-top:0.16rem;">💡 <strong>文法與發音提醒：</strong>${escapeSyntaxHtml(p.tip)}</div>
+          </div>
+
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.65rem;">
+            <button type="button" class="cc-go-btn" style="width:auto; padding:0.4rem 0.85rem;" onclick="speakActiveClozeSentence(0.92)">🔊 正常朗讀整句</button>
+            <button type="button" class="cc-go-btn teal" style="width:auto; padding:0.4rem 0.85rem;" onclick="speakActiveClozeSentence(0.78)">🐢 慢速朗讀 (0.78x)</button>
+            <button type="button" class="cc-go-btn rose" style="width:auto; padding:0.4rem 0.85rem;" onclick="startClozeSpeechCheck()">${clzSpeaking ? '⏹️ 停止辨識' : '🎤 開口唸這句驗收'}</button>
+            <button type="button" class="speed-btn" onclick="selectClozeSub(-1, false)">🙈 清空空格自己想</button>
+          </div>
+          ${clzState.speakFeedbackHtml ? `<div style="margin-top:0.55rem;">${clzState.speakFeedbackHtml}</div>` : ''}
+        </div>
+
+        <div style="font-size:0.82rem; font-weight:800; color:var(--text-main); margin-top:0.65rem;">
+          🔄 可以替換哪些文字？（點擊下方任一張卡片，立刻套入上方空格、看中文變化並聽發音！）
+        </div>
+        <div class="clz-subs-grid">${subsCardsHtml}</div>
+
+        <div class="clz-custom-box">
+          <div style="font-size:0.8rem; font-weight:800; color:#0f766e;">✍️ 換你造句！輸入您自己想替換的英文詞（即時套入上方固定句型）：</div>
+          <div class="clz-custom-inputs">
+            ${customInputsHtml}
+            <button type="button" class="cc-go-btn teal" style="width:auto; padding:0.46rem 0.85rem;" onclick="speakActiveClozeSentence(0.88)">🔊 朗讀我造的句子</button>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem; font-weight:800; color:var(--text-main); margin-top:0.85rem;">
+          📖 本句型 4 組替換例句完整對照總表
+        </div>
+        <div class="clz-table-wrap">${tableRowsHtml}</div>
+      `;
+    };
+
+    loadClozeState();
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
