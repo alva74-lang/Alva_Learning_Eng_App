@@ -658,9 +658,15 @@
           <i class="fas fa-brain"></i> <span>🧠 背句教練</span>
         </a>
         <select id="voice-select" class="icon-btn" style="background: rgba(15,23,42,0.35); max-width: 165px; text-overflow: ellipsis;" title="選擇美式發音語音"></select>
-        <button class="icon-btn" id="btn-persist-mic" onclick="togglePersistentMic()" title="開啟常駐麥克風（授權一次即可跨題連續跟讀與錄音）">
+        <button class="icon-btn" id="btn-persist-mic" onclick="togglePersistentMic()" title="開啟常駐麥克風（授權一次即可跨題連續跟讀與錄音，最多自動開啟 10 分鐘）">
           <i class="fas fa-microphone-lines"></i> <span id="persist-mic-label">常駐麥克風</span>
         </button>
+        <select id="mic-max-mins-select" class="icon-btn" style="background: rgba(15,23,42,0.35);" onchange="onMicMaxMinsChange(this.value)" title="設定麥克風最長開啟時間（上限 10 分鐘，時間到自動關閉避免忘記）">
+          <option value="3">⏱️ 麥克風3分</option>
+          <option value="5">⏱️ 麥克風5分</option>
+          <option value="8">⏱️ 麥克風8分</option>
+          <option value="10" selected>⏱️ 麥克風10分(上限)</option>
+        </select>
         <button class="icon-btn" id="btn-theme-toggle" onclick="toggleDarkMode()" title="切換深色/淺色模式">
           <i class="fas fa-moon"></i>
         </button>
@@ -2639,24 +2645,85 @@
     };
 
     // ====== Persistent Microphone, MediaRecorder A/B Audio & Live Waveform ======
-    window.togglePersistentMic = async function() {
+    const STORAGE_KEY_MIC_MAX_MINS = 'agy_mic_max_mins_v1';
+    const HARD_MAX_MIC_MINS = 10;
+    let micMaxMins = (() => {
+      const v = parseInt(localStorage.getItem(STORAGE_KEY_MIC_MAX_MINS) || '10', 10);
+      return (isNaN(v) || v < 1) ? HARD_MAX_MIC_MINS : Math.min(HARD_MAX_MIC_MINS, v);
+    })();
+    let micSafetyTimeout = null;
+    let micSafetyTick = null;
+    let micDeadlineMs = 0;
+
+    function syncMicMaxSelectUI() {
+      const sel = document.getElementById('mic-max-mins-select');
+      if (sel) sel.value = String(micMaxMins);
+    }
+    window.addEventListener('DOMContentLoaded', syncMicMaxSelectUI);
+
+    window.onMicMaxMinsChange = function(val) {
+      const p = parseInt(val, 10);
+      micMaxMins = Math.min(HARD_MAX_MIC_MINS, Math.max(1, isNaN(p) ? HARD_MAX_MIC_MINS : p));
+      localStorage.setItem(STORAGE_KEY_MIC_MAX_MINS, String(micMaxMins));
+      syncMicMaxSelectUI();
+      if (persistentMicEnabled || persistentMediaStream) startMicSafetyTimer(true);
+    };
+
+    function clearMicSafetyTimer() {
+      if (micSafetyTimeout) { clearTimeout(micSafetyTimeout); micSafetyTimeout = null; }
+      if (micSafetyTick) { clearInterval(micSafetyTick); micSafetyTick = null; }
+      micDeadlineMs = 0;
+    }
+
+    function forceClosePersistentMic(isTimeout = false) {
+      clearMicSafetyTimer();
+      persistentMicEnabled = false;
+      try { if (isRecording) stopPronRecording(); } catch (e) {}
+      try { if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); } catch (e) {}
+      if (persistentMediaStream) {
+        persistentMediaStream.getTracks().forEach(t => t.stop());
+        persistentMediaStream = null;
+      }
       const btn = document.getElementById('btn-persist-mic');
       const lbl = document.getElementById('persist-mic-label');
+      if (btn) btn.style.background = 'rgba(255, 255, 255, 0.18)';
+      if (lbl) lbl.textContent = '常駐麥克風';
+      if (isTimeout) {
+        const stEl = document.getElementById('mic-status-text');
+        if (stEl) stEl.innerHTML = `⏱️ <strong>麥克風開啟已達上限（${micMaxMins} 分鐘，系統最多 10 分鐘）</strong>，已自動停止並釋放麥克風！`;
+      }
+    }
+
+    function startMicSafetyTimer(forceReset = false) {
+      if (!forceReset && micSafetyTimeout && micDeadlineMs > Date.now()) return;
+      clearMicSafetyTimer();
+      const lim = Math.min(HARD_MAX_MIC_MINS, Math.max(1, micMaxMins));
+      const ms = lim * 60 * 1000;
+      micDeadlineMs = Date.now() + ms;
+      const updateLbl = () => {
+        const lbl = document.getElementById('persist-mic-label');
+        if (!persistentMicEnabled || !lbl) return;
+        const rem = Math.max(0, Math.ceil((micDeadlineMs - Date.now()) / 1000));
+        const mm = String(Math.floor(rem / 60)).padStart(2, '0');
+        const ss = String(rem % 60).padStart(2, '0');
+        lbl.textContent = `🟢 麥克風 ${mm}:${ss}`;
+      };
+      updateLbl();
+      micSafetyTick = setInterval(updateLbl, 1000);
+      micSafetyTimeout = setTimeout(() => forceClosePersistentMic(true), ms);
+    }
+
+    window.togglePersistentMic = async function() {
+      const btn = document.getElementById('btn-persist-mic');
       if (persistentMicEnabled) {
-        persistentMicEnabled = false;
-        if (persistentMediaStream) {
-          persistentMediaStream.getTracks().forEach(t => t.stop());
-          persistentMediaStream = null;
-        }
-        btn.style.background = 'rgba(255, 255, 255, 0.18)';
-        lbl.textContent = '常駐麥克風';
+        forceClosePersistentMic(false);
         return;
       }
       try {
         persistentMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         persistentMicEnabled = true;
         btn.style.background = 'rgba(16, 185, 129, 0.45)';
-        lbl.textContent = '🟢 麥克風常駐中';
+        startMicSafetyTimer(true);
         setupAudioVisualizer(persistentMediaStream);
       } catch (e) {
         alert('無法取得麥克風權限，請在瀏覽器網址列左側允許麥克風存取。');
@@ -2706,8 +2773,10 @@
           persistentMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
           persistentMicEnabled = true;
           document.getElementById('btn-persist-mic').style.background = 'rgba(16, 185, 129, 0.45)';
-          document.getElementById('persist-mic-label').textContent = '🟢 麥克風常駐中';
+          startMicSafetyTimer(true);
           setupAudioVisualizer(persistentMediaStream);
+        } else {
+          startMicSafetyTimer(false);
         }
         recordedAudioChunks = [];
         mediaRecorder = new MediaRecorder(persistentMediaStream);

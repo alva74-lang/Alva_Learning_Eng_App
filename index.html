@@ -2733,14 +2733,24 @@
         <select id="voice-select" class="filter-select" style="flex: 1; font-size: 0.78rem;"></select>
       </div>
 
-      <div class="audio-settings" style="margin-top: 0.45rem; justify-content: space-between; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); padding: 0.45rem 0.65rem; border-radius: 10px;">
+      <div class="audio-settings" style="margin-top: 0.45rem; justify-content: space-between; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); padding: 0.45rem 0.65rem; border-radius: 10px; row-gap: 0.4rem;">
         <label style="display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; font-weight: 700; font-size: 0.8rem;">
           <input type="checkbox" id="chk-mic-persist" checked onchange="onMicPersistCheckboxChange(this.checked)">
-          <span>🎙️ 常駐啟用麥克風（勾選並允許一次後保持待命，之後每次跟讀不再重複詢問權限）</span>
+          <span>🎙️ 常駐啟用麥克風（允許一次保持待命，換句免重覆詢問）</span>
         </label>
-        <button class="speed-btn" id="btn-stage-mic-activate" onclick="togglePersistentMicButton()" style="font-weight: 700;">
-          ⚡ 點此啟用麥克風
-        </button>
+        <div style="display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+          <label for="mic-max-mins-select" style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted);" title="防止忘記關閉麥克風，最多可設定 10 分鐘自動停止並釋放麥克風">⏱️ 最長開啟：</label>
+          <select id="mic-max-mins-select" class="filter-select" onchange="onMicMaxMinsChange(this.value)" style="font-size: 0.76rem; padding: 0.2rem 0.45rem; font-weight: 700;" title="麥克風最長開啟時間（上限 10 分鐘）">
+            <option value="3">3 分鐘</option>
+            <option value="5">5 分鐘</option>
+            <option value="8">8 分鐘</option>
+            <option value="10" selected>10 分鐘 (上限)</option>
+          </select>
+          <span id="mic-countdown-badge" style="display:none; font-size:0.75rem; font-weight:800; color:#dc2626; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); padding:0.15rem 0.48rem; border-radius:99px;"></span>
+          <button class="speed-btn" id="btn-stage-mic-activate" onclick="togglePersistentMicButton()" style="font-weight: 700;">
+            ⚡ 點此啟用麥克風
+          </button>
+        </div>
       </div>
 
       <!-- Pronunciation Feedback & Word-by-Word Diagnosis -->
@@ -2901,9 +2911,14 @@
           <h3 style="margin:0; font-size:1.05rem; font-weight:800;">✅ 今日學習打卡清單 <span id="plan-today-progress-txt" style="font-size:0.84rem; color:#0284c7; margin-left:0.35rem;"></span></h3>
           <div style="font-size:0.79rem; color:var(--text-muted); margin-top:0.18rem;">點選任務內的「🚀 開始練習」直接跳轉至對應書櫃或 1,000 句型分類，也可啟用內建倒數計時器！</div>
         </div>
-        <div class="plan-mode-switch">
-          <button type="button" class="plan-mode-btn active" id="plan-mode-30" onclick="setStudyPlanMode(30)">⚡ 30分鐘精實版</button>
-          <button type="button" class="plan-mode-btn" id="plan-mode-60" onclick="setStudyPlanMode(60)">🔥 60分鐘深度版</button>
+        <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+          <div class="plan-mode-switch">
+            <button type="button" class="plan-mode-btn active" id="plan-mode-30" onclick="setStudyPlanMode(30)">⚡ 30分鐘精實版</button>
+            <button type="button" class="plan-mode-btn" id="plan-mode-60" onclick="setStudyPlanMode(60)">🔥 60分鐘深度版</button>
+          </div>
+          <button type="button" class="speed-btn" onclick="exportDaily4ItemsPdf()" style="background:#dc2626; color:#fff; border-color:#dc2626; font-weight:800; padding:0.38rem 0.72rem;" title="將今日學習四大項（口腔暖機、黃金3句、脫稿測驗、即興開口＋4大打卡任務）匯出成 A4 雙語複習 PDF">
+            <i class="fas fa-file-pdf"></i> 匯出今日四大項 PDF
+          </button>
         </div>
       </div>
 
@@ -4551,7 +4566,16 @@ window.ALL_BOOKS_DATA = {};
     let lastLatestCombinedText = "";
     let autoStopTimer = null;
     let maxDurationTimer = null;
-    const MAX_RECORDING_DURATION_MS = 3.5 * 60 * 1000; // 3分30秒 (210秒) 最長跟讀時間上限
+    let micCountdownInterval = null;
+    let micDeadlineMs = 0;
+    const STORAGE_KEY_MIC_MAX_MINS = 'agy_mic_max_mins_v1';
+    const HARD_MAX_MIC_MINS = 10; // 硬性上限：最多只能開啟 10 分鐘
+    function getMicMaxMins() {
+      const raw = parseInt(localStorage.getItem(STORAGE_KEY_MIC_MAX_MINS) || '10', 10);
+      if (isNaN(raw) || raw < 1) return HARD_MAX_MIC_MINS;
+      return Math.min(HARD_MAX_MIC_MINS, raw);
+    }
+    let micMaxMins = getMicMaxMins();
     let micPersistOption = localStorage.getItem('agy_mic_persist_v1') !== 'false'; // default true (keep mic open when switching sentences)
     let recognitionRunning = false;
     let lastHadNoSpeechError = false;
@@ -4561,23 +4585,49 @@ window.ALL_BOOKS_DATA = {};
     let baselineWordOffset = 0;
     let latestEventResults = null;
 
+    function formatMicRemaining() {
+      if (!micDeadlineMs) return '';
+      const remSec = Math.max(0, Math.ceil((micDeadlineMs - Date.now()) / 1000));
+      const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+      const ss = String(remSec % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
     function syncMicPersistUI() {
       const chk = document.getElementById('chk-mic-persist');
       if (chk) chk.checked = micPersistOption;
+      const maxSel = document.getElementById('mic-max-mins-select');
+      if (maxSel) maxSel.value = String(micMaxMins);
 
       const navBtn = document.getElementById('btn-mic-persist');
       const navLabel = document.getElementById('nav-mic-label');
       const stageBtn = document.getElementById('btn-stage-mic-activate');
+      const cdBadge = document.getElementById('mic-countdown-badge');
+      const micHardwareOpen = !!(userWantsRecording || recognitionRunning);
+      const remStr = micHardwareOpen ? formatMicRemaining() : '';
+
+      if (cdBadge) {
+        if (micHardwareOpen && remStr) {
+          cdBadge.style.display = 'inline-flex';
+          cdBadge.textContent = `⏱️ 剩餘 ${remStr} 自動關`;
+        } else {
+          cdBadge.style.display = 'none';
+        }
+      }
 
       if (navBtn && navLabel) {
         if (userWantsRecording) {
           navBtn.style.background = 'rgba(220, 38, 38, 0.28)';
           navBtn.style.borderColor = '#ef4444';
-          navLabel.textContent = '🔴 麥克風收音中 (點此關閉)';
+          navLabel.textContent = `🔴 收音中 ${remStr ? '(' + remStr + ')' : ''}`;
+        } else if (recognitionRunning) {
+          navBtn.style.background = 'rgba(16, 185, 129, 0.28)';
+          navBtn.style.borderColor = '#10b981';
+          navLabel.textContent = `🟢 麥克風待命 ${remStr ? '(' + remStr + ')' : ''}`;
         } else {
           navBtn.style.background = '';
           navBtn.style.borderColor = '';
-          navLabel.textContent = '啟動麥克風';
+          navLabel.textContent = `啟動麥克風 (上限${micMaxMins}分)`;
         }
       }
       if (stageBtn) {
@@ -4586,13 +4636,19 @@ window.ALL_BOOKS_DATA = {};
           stageBtn.style.background = 'var(--danger)';
           stageBtn.style.borderColor = 'var(--danger)';
           stageBtn.style.color = '#fff';
-          stageBtn.innerHTML = '⏹️ 麥克風收音中（點此關閉麥克風）';
+          stageBtn.innerHTML = `⏹️ 收音中（點此關閉）`;
+        } else if (recognitionRunning) {
+          stageBtn.classList.add('active');
+          stageBtn.style.background = '#059669';
+          stageBtn.style.borderColor = '#059669';
+          stageBtn.style.color = '#fff';
+          stageBtn.innerHTML = `🟢 麥克風待命中（點此關閉）`;
         } else {
           stageBtn.classList.remove('active');
           stageBtn.style.background = '';
           stageBtn.style.borderColor = '';
           stageBtn.style.color = '';
-          stageBtn.innerHTML = '🎤 點此啟動麥克風（開啟後可連續換句跟讀）';
+          stageBtn.innerHTML = `🎤 啟動麥克風（最多開 ${micMaxMins} 分）`;
         }
       }
     }
@@ -4648,40 +4704,76 @@ window.ALL_BOOKS_DATA = {};
       }
     }
 
+    window.onMicMaxMinsChange = function(val) {
+      const parsed = parseInt(val, 10);
+      micMaxMins = Math.min(HARD_MAX_MIC_MINS, Math.max(1, isNaN(parsed) ? HARD_MAX_MIC_MINS : parsed));
+      localStorage.setItem(STORAGE_KEY_MIC_MAX_MINS, String(micMaxMins));
+      if (userWantsRecording || recognitionRunning) {
+        // Re-arm timer immediately with the newly selected limit (still <= 10 mins)
+        startMaxDurationTimer(true);
+      }
+      syncMicPersistUI();
+    };
+
     function clearMaxDurationTimer() {
       if (maxDurationTimer) {
         clearTimeout(maxDurationTimer);
         maxDurationTimer = null;
       }
+      if (micCountdownInterval) {
+        clearInterval(micCountdownInterval);
+        micCountdownInterval = null;
+      }
+      micDeadlineMs = 0;
     }
 
-    function startMaxDurationTimer() {
+    function startMaxDurationTimer(forceReset = false) {
+      // If hardware mic is already open & timer is running, DO NOT silently extend beyond the original 10-min safety cap unless user explicitly changed setting or restarted hardware!
+      if (!forceReset && maxDurationTimer && micDeadlineMs > Date.now()) {
+        syncMicPersistUI();
+        return;
+      }
       clearMaxDurationTimer();
+      const limitMins = getMicMaxMins();
+      micMaxMins = limitMins;
+      const limitMs = limitMins * 60 * 1000;
+      micDeadlineMs = Date.now() + limitMs;
+      syncMicPersistUI();
+      micCountdownInterval = setInterval(() => {
+        if (!userWantsRecording && !recognitionRunning) {
+          clearMaxDurationTimer();
+          syncMicPersistUI();
+          return;
+        }
+        syncMicPersistUI();
+      }, 1000);
       maxDurationTimer = setTimeout(() => {
         if (userWantsRecording || isRecording || recognitionRunning) {
           stopRecordingNow(true);
+          const timeoutMsg = `⏱️ <strong>麥克風開啟已達設定上限（${limitMins} 分鐘，系統硬體最多 10 分鐘）</strong>，為避免忘記關閉，系統已自動停止並釋放麥克風！ <span style="font-size:0.75rem; color:var(--text-muted);">（如需繼續跟讀，請再點一下「🎤 跟讀評分」）</span>`;
           if (feedbackCard) feedbackCard.style.display = 'block';
-          if (recognizedText) {
-            recognizedText.innerHTML = '⏱️ <strong>跟讀時間已超過 3 分鐘半（3分30秒），系統已自動停止跟讀並關閉麥克風！</strong> <span style="font-size:0.75rem; color:var(--text-muted);">（如需繼續練習，請再點一下「🎤 跟讀評分」）</span>';
-          }
+          if (recognizedText) recognizedText.innerHTML = timeoutMsg;
+          if (typeof isPdfViewActive === 'function' && isPdfViewActive()) syncPdfShadowBar(timeoutMsg, '已自動關閉', true);
         }
-      }, MAX_RECORDING_DURATION_MS);
+      }, limitMs);
     }
 
     function stopRecordingNow(forceHardwareClose = false) {
       userWantsRecording = false;
       isRecording = false;
       clearAutoStopTimer();
-      clearMaxDurationTimer();
 
       // IMPORTANT: When on file:// or when "常駐啟用麥克風" is checked, DO NOT call recognition.stop() when pausing scoring!
       // Calling recognition.stop() on file:// revokes the permission and causes the browser to ask again on the next click!
       if (forceHardwareClose || !micPersistOption) {
+        clearMaxDurationTimer();
         if (recognition) {
           try { recognition.stop(); } catch (e) {}
         }
         recognitionRunning = false;
       } else {
+        // Keep 10-min safety countdown alive while mic hardware stays in standby so user can never forget to turn it off!
+        if (!maxDurationTimer && recognitionRunning) startMaxDurationTimer(true);
         // Advance baseline so anything spoken while paused is ignored when resumed
         if (latestEventResults && latestEventResults.length > 0) {
           const lastIdx = latestEventResults.length - 1;
@@ -4867,6 +4959,7 @@ window.ALL_BOOKS_DATA = {};
             return;
           } catch (e) {}
         }
+        clearMaxDurationTimer();
         syncMicPersistUI();
         resetRecordButton();
       };
@@ -9131,11 +9224,12 @@ window.ALL_BOOKS_DATA = {};
               <span>🎯 今日 20 分鐘自信開口閉環</span>
               <span style="font-size: 0.75rem; color: #10b981; font-weight: 800;">${doneCnt}/4 關 (${pct}%)</span>
             </h3>
-            <div style="font-size: 0.77rem; color: var(--text-muted); margin-top: 0.18rem;">不用煩惱 19 本書從哪開始！每天照這 4 步驟練透 3 句＋即興開口 30 秒，穩定養出開口底氣：</div>
+            <div style="font-size: 0.77rem; color: var(--text-muted); margin-top: 0.18rem;">不用煩惱 ${typeof BOOK_CATALOG !== 'undefined' ? BOOK_CATALOG.length : 23} 本書從哪開始！每天照這 4 步驟練透 3 句＋即興開口 30 秒，穩定養出開口底氣：</div>
           </div>
           <div class="cc-badge-row">
             <span class="cc-pill-stat fire">🔥 連續 ${streak} 天</span>
             <span class="cc-pill-stat mic">🎙️ 即興開口 ${ccState.totalSpeakCount || 0} 次</span>
+            <button type="button" class="speed-btn" onclick="exportDaily4ItemsPdf()" style="font-size: 0.72rem; padding: 0.18rem 0.58rem; background: #dc2626; color: #fff; border-color: #dc2626; font-weight: 800;" title="一鍵將今日四大項學習內容匯出成 A4 雙語複習 PDF（支援點按發音與列印存檔）">📄 匯出今日四大項 PDF</button>
             <button type="button" class="speed-btn" onclick="toggleCcHubExpand()" style="font-size: 0.72rem; padding: 0.18rem 0.52rem;">
               ${ccState.hubExpanded ? '收合 ▲' : '展開導航 ▼'}
             </button>
@@ -9472,6 +9566,289 @@ window.ALL_BOOKS_DATA = {};
     };
 
     loadCcState();
+
+    // ====== Export Daily 4-Item Study Review Sheet as Print-Ready A4 Bilingual PDF ======
+    function buildBlankRecallLine(engText) {
+      const stop = new Set(['the','a','an','to','of','in','on','at','for','and','or','but','is','are','was','were','be','been','it','this','that','we','you','i','they','he','she','my','our','your','with','as','by','from','so','if','not','do','does','did','have','has','had']);
+      const words = (engText || '').trim().split(/\s+/);
+      let blanked = 0;
+      return words.map((w, idx) => {
+        const clean = w.replace(/[^a-zA-Z]/g, '').toLowerCase();
+        if (clean.length >= 4 && !stop.has(clean) && (idx % 3 === 1 || blanked < 2)) {
+          blanked++;
+          const lead = w.match(/^[^a-zA-Z]*/)?.[0] || '';
+          const trail = w.match(/[^a-zA-Z]*$/)?.[0] || '';
+          return `${lead}<span class="blank-slot">${clean[0]}______</span>${trail}`;
+        }
+        return escapeSyntaxHtml(w);
+      }).join(' ');
+    }
+
+    window.exportDaily4ItemsPdf = function() {
+      loadCcState();
+      if (typeof loadPlanState === 'function') loadPlanState();
+
+      const now = new Date();
+      const dayNames = ['日', '一', '二', '三', '四', '五', '六'];
+      const todayKey = getCcTodayKey();
+      const dateDisp = `${todayKey}（週${dayNames[now.getDay()]}）`;
+      const ccChecks = (ccState.checksByDate && ccState.checksByDate[todayKey]) || {};
+      const ccDoneCnt = ['s1', 's2', 's3', 's4'].filter(k => !!ccChecks[k]).length;
+      const streak = calcCcStreak();
+
+      const track = CC_TRACKS[ccState.track] || CC_TRACKS.work;
+      const warmup = CC_PRON_WARMUPS[getCcDayIndex() % CC_PRON_WARMUPS.length];
+      const picks = getDaily3SentencePicks();
+
+      const studioList = CC_SPEAK_PROMPTS.filter(p => ccState.studioCat === 'all' || p.cat === ccState.studioCat);
+      const studioPrompt = studioList[(ccState.studioIdx || 0) % Math.max(1, studioList.length)] || CC_SPEAK_PROMPTS[0];
+
+      // Study Plan 4 Tasks for selected day
+      const selDay = (typeof planState !== 'undefined' && planState.selectedDay) ? planState.selectedDay : String(now.getDay() === 0 ? 7 : now.getDay());
+      const planMode = (typeof planState !== 'undefined' && planState.mode === 60) ? 60 : 30;
+      const planTasks = (typeof PLAN_SCHEDULES !== 'undefined' && (PLAN_SCHEDULES[selDay] || PLAN_SCHEDULES['1'])) || [];
+      const planChecks = (typeof planState !== 'undefined' && planState.checksByDate && planState.checksByDate[todayKey]) || {};
+      const planDayObj = (typeof PLAN_WEEK_DAYS !== 'undefined' && PLAN_WEEK_DAYS.find(d => d.key === selDay)) || { label: `週${dayNames[now.getDay()]}` };
+
+      // Build Step 2 (Golden 3 Sentences) rich cards
+      const picksHtml = picks.length > 0 ? picks.map((pk, idx) => {
+        const s = pk.sent || {};
+        const safeEngAttr = (s.eng || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+        const synHtml = (typeof renderCompactA4SyntaxHtml === 'function') ? renderCompactA4SyntaxHtml(s.eng || '') : '';
+        const phrHtml = (typeof renderCompactA4PhraseHtml === 'function') ? renderCompactA4PhraseHtml(s.eng || '', s.words) : '';
+        const wordsItems = s.words ? Object.entries(s.words).map(([w, m]) => `<b>${escapeSyntaxHtml(w)}</b>: ${escapeSyntaxHtml(m)}`).join(' ｜ ') : '';
+        return `
+          <div class="sent-card" data-eng="${safeEngAttr}" onclick="speakDailyLine(this)">
+            <div class="sent-top">
+              <span class="badge-num">黃金第 ${idx + 1} 句</span>
+              <span class="badge-book">${escapeSyntaxHtml(pk.bookShort || pk.bookId)} · #${s.id}</span>
+              <span class="spk-hint">🔊 點擊朗讀</span>
+            </div>
+            <div class="eng-txt">${escapeSyntaxHtml(s.eng || '')}</div>
+            ${s.chi ? `<div class="chi-txt">${escapeSyntaxHtml(s.chi)}</div>` : ''}
+            ${s.grammar ? `<div class="gram-txt">💡 ${escapeSyntaxHtml(s.grammar)}</div>` : ''}
+            ${synHtml}
+            ${phrHtml}
+            ${wordsItems ? `<div class="words-txt">⭐ 重點字詞：${wordsItems}</div>` : ''}
+          </div>
+        `;
+      }).join('') : '<div style="color:#64748b; padding:0.5rem;">🎉 本路線句子皆已掌握！可切換其他路線繼續挑戰。</div>';
+
+      // Build Step 3 (Blank Recall Quiz from Golden 3 Sentences)
+      const recallHtml = picks.length > 0 ? picks.map((pk, idx) => {
+        const s = pk.sent || {};
+        return `
+          <div class="recall-row">
+            <div><span class="badge-num">記憶第 ${idx + 1} 題</span> <span style="font-weight:700; color:#334155;">${escapeSyntaxHtml(s.chi || '')}</span></div>
+            <div class="recall-eng">${buildBlankRecallLine(s.eng || '')}</div>
+          </div>
+        `;
+      }).join('') : '<div style="color:#64748b;">從脫稿記憶教練挑選 1~3 句遮字背誦。</div>';
+
+      // Build Section B: Study Plan 4 Tasks
+      const planTasksHtml = planTasks.map((t, idx) => {
+        const isDone = !!planChecks[t.id];
+        const mins = planMode === 60 ? t.m60 : t.m30;
+        const desc = planMode === 60 ? t.d60 : t.d30;
+        return `
+          <div class="plan-row ${isDone ? 'done' : ''}">
+            <div class="plan-chk">${isDone ? '✅' : '⬜'}</div>
+            <div style="flex:1;">
+              <div class="plan-row-top">
+                <span class="plan-tag">項目 ${idx + 1} · ${escapeSyntaxHtml(t.tag || '')}</span>
+                <span class="plan-min">⏱️ ${mins} 分鐘</span>
+              </div>
+              <div class="plan-title">${escapeSyntaxHtml(t.title || '')}</div>
+              <div class="plan-desc">${escapeSyntaxHtml(desc || '')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const safeWarmupAttr = (warmup.sample || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      const safeStudioAttr = (studioPrompt.sample || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+      const docHtml = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alva 每日學習四大項複習講義 — ${todayKey}</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 13mm 13mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, sans-serif; background: #525659; color: #0f172a; font-size: 9.4pt; line-height: 1.45; }
+  .top-bar { position: sticky; top: 0; z-index: 100; background: #0f172a; color: #fff; padding: 0.6rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.35); }
+  .tbtn { background: #334155; color: #fff; border: 1px solid #475569; border-radius: 8px; padding: 0.38rem 0.8rem; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tbtn.red { background: #dc2626; border-color: #ef4444; }
+  .tbtn.green { background: #059669; border-color: #10b981; }
+  .a4-page { max-width: 210mm; margin: 1rem auto; background: #fff; padding: 13mm 14mm; border-radius: 4px; box-shadow: 0 6px 24px rgba(0,0,0,0.38); }
+  .cover { background: linear-gradient(135deg, #4f46e5 0%, #0d9488 100%); color: #fff; padding: 14px 18px; border-radius: 10px; margin-bottom: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover h1 { margin: 0 0 4px; font-size: 14.5pt; font-weight: 900; }
+  .cover p { margin: 2px 0; font-size: 8.6pt; color: #e0f2fe; }
+  .cover .meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 7px; font-size: 8pt; font-weight: 700; }
+  .meta-pill { background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 99px; }
+  .sec-hdr { background: #eff6ff; border-left: 4px solid #4f46e5; color: #1e3a8a; font-weight: 800; font-size: 10.2pt; padding: 5px 10px; border-radius: 6px; margin: 12px 0 7px; display: flex; justify-content: space-between; align-items: center; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sec-hdr.teal { background: #f0fdfa; border-left-color: #0d9488; color: #115e59; }
+  .sec-hdr.amber { background: #fffbeb; border-left-color: #d97706; color: #92400e; }
+  .sec-hdr.rose { background: #fff1f2; border-left-color: #e11d48; color: #9f1239; }
+  .sec-hdr.green { background: #ecfdf5; border-left-color: #059669; color: #065f46; }
+  .box-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; }
+  .sent-card { border: 1px solid #cbd5e1; border-left: 4px solid #0d9488; border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; cursor: pointer; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sent-card:hover { background: #f8fafc; }
+  .sent-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
+  .badge-num { background: #4f46e5; color: #fff; font-size: 7.4pt; font-weight: 800; padding: 1px 6px; border-radius: 99px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .badge-book { background: #e0f2fe; color: #0369a1; font-size: 7.4pt; font-weight: 700; padding: 1px 6px; border-radius: 99px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .spk-hint { margin-left: auto; font-size: 7.4pt; color: #0284c7; font-weight: 700; }
+  .eng-txt { font-size: 10.2pt; font-weight: 800; color: #0f172a; line-height: 1.45; }
+  .chi-txt { font-size: 9pt; color: #334155; font-weight: 600; margin-top: 2px; }
+  .gram-txt { font-size: 8pt; color: #0f766e; background: #f0fdfa; padding: 3px 6px; border-radius: 4px; margin-top: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .words-txt { font-size: 7.8pt; color: #1e40af; margin-top: 3px; }
+  .synline { margin-top: 3px; padding: 3px 6px; background: #f8fafc; border-left: 3px solid #6366f1; border-radius: 4px; font-size: 7.4pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .synmeta { font-weight: 700; color: #4338ca; margin-bottom: 2px; }
+  .synchips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .synchip { display: inline-block; padding: 1px 4px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 7.1pt; }
+  .synchip.role-S { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+  .synchip.role-V { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .synchip.role-O { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .synchip.role-C { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+  .synchip.role-M { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .synchip.role-P { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+  .synchip.role-G { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+  .synform { margin-top: 2px; font-size: 7pt; color: #475569; }
+  .phrline { margin-top: 3px; padding: 3px 6px; background: #f0fdfa; border-left: 3px solid #0d9488; border-radius: 4px; font-size: 7.3pt; color: #134e4a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .recall-row { padding: 5px 7px; border-bottom: 1px dashed #cbd5e1; page-break-inside: avoid; }
+  .recall-eng { font-size: 9.6pt; font-weight: 700; color: #1e293b; margin-top: 2px; line-height: 1.65; }
+  .blank-slot { display: inline-block; border-bottom: 1.5px solid #d97706; color: #b45309; padding: 0 3px; font-weight: 800; }
+  .kw-pill { display: inline-block; background: #ffe4e6; color: #9f1239; font-size: 7.8pt; font-weight: 700; padding: 1px 7px; border-radius: 99px; margin-right: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .notes-lines { margin-top: 7px; border: 1px dashed #94a3b8; border-radius: 6px; padding: 8px 10px; min-height: 52px; font-size: 8pt; color: #64748b; background: repeating-linear-gradient(transparent, transparent 21px, #e2e8f0 22px); }
+  .plan-row { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; page-break-inside: avoid; }
+  .plan-row.done { background: #f0fdf4; border-color: #86efac; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .plan-chk { font-size: 11pt; line-height: 1.2; }
+  .plan-row-top { display: flex; gap: 6px; align-items: center; margin-bottom: 2px; }
+  .plan-tag { font-size: 7.5pt; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 1px 6px; border-radius: 99px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .plan-min { font-size: 7.5pt; font-weight: 700; color: #475569; }
+  .plan-title { font-size: 9.4pt; font-weight: 800; color: #0f172a; }
+  .plan-desc { font-size: 8.2pt; color: #475569; margin-top: 1px; }
+  @media print {
+    body { background: #fff; }
+    .top-bar, .spk-hint { display: none !important; }
+    .a4-page { box-shadow: none; margin: 0; max-width: 100%; padding: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div style="font-weight:800; font-size:0.9rem;">📄 Alva 每日學習四大項複習講義 · ${dateDisp}</div>
+    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+      <button class="tbtn green" onclick="playAllDailyLines()">🔊 朗讀今日重點句</button>
+      <button class="tbtn red" onclick="window.print()">🖨️ 列印 / 另存標準 PDF</button>
+    </div>
+  </div>
+
+  <div class="a4-page">
+    <div class="cover">
+      <h1>🎯 Alva 每日英文學習四大項複習講義</h1>
+      <p>日期：${dateDisp} ｜ 當前路線：${escapeSyntaxHtml(track.label)} ｜ 計畫模式：${planMode} 分鐘版（${escapeSyntaxHtml(planDayObj.label)}）</p>
+      <div class="meta-row">
+        <span class="meta-pill">🔥 連續打卡：${streak} 天</span>
+        <span class="meta-pill">✅ 今日開口閉環：${ccDoneCnt} / 4 關</span>
+        <span class="meta-pill">🎙️ 累積即興開口：${ccState.totalSpeakCount || 0} 次</span>
+      </div>
+    </div>
+
+    <div class="sec-hdr">
+      <span>STEP 1 · 👄 口腔與發音暖機（3 分鐘）</span>
+      <span>${ccChecks.s1 ? '✅ 已完成' : '⬜ 待複習'}</span>
+    </div>
+    <div class="box-card" data-eng="${safeWarmupAttr}" onclick="speakDailyLine(this)" style="cursor:pointer;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#4338ca; font-size:9.8pt;">今日焦點音素：${escapeSyntaxHtml(warmup.focus)}</strong>
+        <span class="spk-hint">🔊 點擊聽示範</span>
+      </div>
+      <div style="font-size:8.6pt; color:#334155; margin-top:3px;">👅 嘴型與舌位要領：${escapeSyntaxHtml(warmup.tip)}</div>
+      <div style="margin-top:5px; padding:5px 8px; background:#eef2ff; border-radius:6px; font-weight:800; color:#1e3a8a; font-size:9.8pt;">示範暖身句：${escapeSyntaxHtml(warmup.sample)}</div>
+    </div>
+
+    <div class="sec-hdr teal">
+      <span>STEP 2 · 🎧 今日黃金 3 句精讀、句型剖析與片語（7 分鐘）</span>
+      <span>${ccChecks.s2 ? '✅ 已完成' : '⬜ 待複習'}</span>
+    </div>
+    ${picksHtml}
+
+    <div class="sec-hdr amber">
+      <span>STEP 3 · 🧠 脫稿記憶與挖空自我回譯快檢（5 分鐘）</span>
+      <span>${ccChecks.s3 ? '✅ 已完成' : '⬜ 待複習'}</span>
+    </div>
+    <div class="box-card">
+      <div style="font-size:8pt; color:#92400e; margin-bottom:4px;">💡 複習方式：遮住上方 STEP 2，只看中文與首字母提示，大聲把完整英文句子唸出來！</div>
+      ${recallHtml}
+    </div>
+
+    <div class="sec-hdr rose">
+      <span>STEP 4 · 🎙️ 今日 30 秒即興換字開口挑戰（5 分鐘）</span>
+      <span>${ccChecks.s4 ? '✅ 已完成' : '⬜ 待複習'}</span>
+    </div>
+    <div class="box-card" data-eng="${safeStudioAttr}" onclick="speakDailyLine(this)" style="cursor:pointer;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#be123c; font-size:10pt;">萬用骨架：${escapeSyntaxHtml(studioPrompt.formula)}</strong>
+        <span class="spk-hint">🔊 點擊聽示範</span>
+      </div>
+      <div style="font-size:8.6pt; color:#334155; margin-top:3px;">🎯 實戰任務：${escapeSyntaxHtml(studioPrompt.task)}</div>
+      <div style="margin-top:4px;">🔑 建議關鍵詞：${(studioPrompt.keywords || []).map(k => `<span class="kw-pill">${escapeSyntaxHtml(k)}</span>`).join('')}</div>
+      <div style="margin-top:5px; padding:5px 8px; background:#fff1f2; border-radius:6px; font-size:9pt; color:#881337;"><strong>💬 母語示範句：</strong>${escapeSyntaxHtml(studioPrompt.sample)}</div>
+      <div class="notes-lines">✍️ 我的真實換字造句／複習筆記：</div>
+    </div>
+
+    <div class="sec-hdr green">
+      <span>✅ 今日學習計畫四大任務打卡明細（${escapeSyntaxHtml(planDayObj.label)} · ${planMode} 分鐘版）</span>
+      <span>複習打勾表</span>
+    </div>
+    ${planTasksHtml}
+  </div>
+
+<script>
+  function speakDailyLine(el) {
+    const txt = el && el.getAttribute('data-eng');
+    if (!txt) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+  function playAllDailyLines() {
+    const els = Array.from(document.querySelectorAll('[data-eng]'));
+    if (els.length === 0) return;
+    window.speechSynthesis.cancel();
+    let i = 0;
+    function next() {
+      if (i >= els.length) return;
+      const txt = els[i++].getAttribute('data-eng');
+      if (!txt) { next(); return; }
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-US';
+      u.rate = 0.9;
+      u.onend = () => setTimeout(next, 400);
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, '_blank');
+      if (!win) {
+        // Fallback if popup blocked on mobile: download as standalone HTML/printable file
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Alva_Daily_4_Items_${todayKey}.html`;
+        a.click();
+      }
+    };
 
     
     // ====== Fill-in-the-Blank Fixed Pattern Substitution Lab (40 Patterns x 4 Substitutions) ======
