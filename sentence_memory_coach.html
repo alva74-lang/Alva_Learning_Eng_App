@@ -3105,8 +3105,8 @@
     }
 
     // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Engine ======
-    // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Analyzer (V1.1) ======
-// Dynamically analyzes ALL 7,812+ bookshelf sentences & any future Mobile Gemini custom sentences!
+    // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Analyzer (V1.2) ======
+// Dynamically analyzes ALL 10,567+ bookshelf sentences & any future Mobile Gemini custom sentences!
 (function(global) {
   // Tuple format: [regex, phrase, catCode, meaning, usage, example, exampleChi]
   // catCode: 'PV' (動詞片語), 'BIZ' (職場搭配), 'IDM' (口語慣用語), 'LNK' (轉折與結構片語), 'SIT' (情境高頻片語)
@@ -3424,7 +3424,45 @@
     [/\btrade\s+war\b/i, "trade war", "SIT", "貿易戰（國際財經新聞核心名詞片語）", "win / escalate / spark a trade war", "Economists are debating the impact of the trade war.", "經濟學家正在討論貿易戰帶來的衝擊。"],
     [/\bsupply\s+chain\b/i, "supply chain", "BIZ", "供應鏈（跨國製造與科技業核心用語）", "global supply chain / supply chain disruption", "Automation gives us full visibility into our supply chain.", "自動化讓我們能全面掌握供應鏈動態。"],
     [/\breal[- ]time\b/i, "in real time / real-time", "BIZ", "即時地、同步更新的（科技與數據簡報高頻詞）", "monitor in real time / real-time tracking", "The dashboard tracks order status in real time.", "儀表板會即時追蹤訂單狀態。"],
-    [/\bmanual\s+(?:effort|work|process|check|checks|entry|update|updates|task|tasks)\b/i, "manual effort / work / process", "BIZ", "人工作業、手動流程（自動化簡報痛點核心片語）", "reduce manual effort", "Our new workflow cuts manual effort by over 70%.", "我們的新流程減少了超過 70% 的人工作業。"]
+    [/\bmanual\s+(?:effort|work|process|check|checks|entry|update|updates|task|tasks)\b/i, "manual effort / work / process", "BIZ", "人工作業、手動流程（自動化簡報痛點核心片語）", "reduce manual effort", "Our new workflow cuts manual effort by over 70%.", "我們的新流程減少了超過 70% 的人工作業。"],
+
+    // ===== 6. Data Analytics, BI & Executive Presentation Idioms (資料分析與高階簡報黃金片語) =====
+    [/\bdrill(?:s|ed|ing)?\s+down\b|\bdrill[- ]down\b/i, "drill down (into)", "BIZ", "向下鑽取明細、深入追查底層數據（樞紐與 BI 核心動詞片語！）", "drill down into + 明細／某年度數據", "Double-click any cell to drill down into the 2020 transactions.", "連點任一儲存格就能向下鑽取 2020 年的交易明細。"],
+    [/\bbridge\s+the\s+gap\b/i, "bridge the gap", "BIZ", "銜接斷層、架起橋樑（資料庫中繼表與跨部門協作必備！）", "bridge the gap (between A and B)", "The Orders table bridges the gap between Customers and Order Details.", "訂單主表銜接了客戶表與訂單明細表之間的關聯。"],
+    [/\bat\s+a\s+glance\b|\bin\s+a\s+glance\b/i, "at a glance", "BIZ", "一眼看穿、一覽無遺（儀表板設計最高頻片語！）", "see / spot / understand ... at a glance", "A good dashboard lets executives grasp sales trends at a glance.", "好的儀表板能讓高層一眼掌握銷售趨勢。"],
+    [/\bon\s+the\s+same\s+page\b/i, "get / be on the same page", "BIZ", "達成共識、對齊認知（外商專案會議第一名片語！）", "get on the same page (with 人 about 事)", "Let's review this draft to get on the same page with stakeholders.", "我們一起檢視這份初稿，好和利害關係人達成共識。"],
+    [/\bpay(?:s|ed|ing)?\s+dividends\b/i, "pay dividends", "BIZ", "帶來豐厚回報、日後大有收穫（投資時間建立好流程必背！）", "S + pays dividends (over time)", "Spending ten minutes setting up a brand theme really pays dividends.", "事前花十分鐘設好品牌主題真的會帶來豐厚回報。"],
+    [/\bgain(?:s|ed|ing)?\s+traction\b/i, "gain traction", "BIZ", "逐漸盛行、獲得廣泛關注與推動力", "S + has gained traction", "Automated dashboards have gained tremendous traction across teams.", "自動化儀表板在各團隊間已獲得極大普及與迴響。"],
+    [/\bbehind\s+the\s+scenes\b/i, "behind the scenes", "IDM", "在幕後、在系統底層默默運作", "work / happen behind the scenes", "Power Query cleans thousands of rows behind the scenes automatically.", "Power Query 會在幕後自動幫你清理數千列資料。"],
+    [/\bwrap\s+(?:your|my|our|one's)\s+(?:mind|head)\s+around\b/i, "wrap your mind / head around", "IDM", "徹底搞懂、理解消化某個抽象概念", "hard to wrap your mind around + 概念", "It takes a minute to wrap your mind around pivot tables.", "需要花點時間才能徹底搞懂樞紐分析表的邏輯。"],
+    [/\bpick(?:s|ed|ing)?\s+up\s+where\s+(?:we|I|you|they)\s+left\s+off\b/i, "pick up where we left off", "BIZ", "從上次停下的地方繼續（每週續會開場神句！）", "Let's pick up where we left off on + 主題", "Let's pick up where we left off on our missing invoices.", "我們從上次停下的遺漏發票進度繼續吧。"],
+    [/\bas\s+it\s+stands\b/i, "as it stands (right now)", "BIZ", "就目前現況來看、以現有狀態而言", "As it stands, + 目前數據或狀況", "As it stands right now, we have 7,186 invoices in the table.", "就目前現況來看，我們表裡共有 7,186 筆發票。"],
+    [/\bgood\s+to\s+go\b/i, "good to go", "IDM", "準備就緒、萬事俱備可以開始執行", "be / look good to go", "Once all fields line up cleanly, we're good to go.", "一旦所有欄位都整齊對齊，我們就可以執行了。"],
+    [/\bright\s+out\s+of\s+the\s+gate\b/i, "right out of the gate", "IDM", "一開場、從一開始就立刻見效（源自賽馬出閘）", "Right out of the gate, + 句子", "Right out of the gate, the line chart revealed a sharp dip in June.", "一開場折線圖就立刻揭露了六月的明顯下滑。"],
+    [/\bcookie[- ]cutter\b/i, "cookie-cutter", "IDM", "千篇一律的、過於規整照本宣科的（形容理想範本 vs 複雜實務）", "a cookie-cutter example / approach", "Real-world data is rarely as cookie-cutter as a textbook dataset.", "真實世界的資料很少像教科書範例那樣規矩整齊。"],
+    [/\bmore\s+often\s+than\s+not\b/i, "more often than not", "LNK", "十之八九、通常情況下、多半如此", "More often than not, + 句子", "More often than not, Excel charts end up inside PowerPoint slides.", "十之八九，Excel 圖表最後都會被放進 PowerPoint 簡報裡。"],
+    [/\bstand(?:s|ing)?\s+to\s+reason\b/i, "stand to reason (that...)", "BIZ", "合乎情理、按理來說顯然如此（商務推論高階片語！）", "It stands to reason that + 推論", "It stands to reason that consolidating small POs cuts paperwork.", "合乎邏輯地說，整合零碎採購單自然能減少文書作業。"],
+    [/\bnickel[- ]and[- ]dimed?\b/i, "get nickel-and-dimed", "IDM", "被零碎小額費用或雜事一點一滴消耗蠶食", "get nickel-and-dimed on + 項目", "The company was getting nickel-and-dimed on tiny purchase orders.", "這家公司正被大量零碎小額採購單不斷消耗成本。"],
+    [/\bdrain\s+on\s+[a-z]+\b/i, "a drain on (productivity / time)", "BIZ", "對生產力／時間的巨大消耗與拖累", "be a huge drain on + productivity / resources", "Recoloring every chart manually is a huge drain on productivity.", "手動一張張重設圖表顏色是對生產力的巨大消耗。"],
+    [/\ba\s+handful\s+of\b/i, "a handful of", "IDM", "少數幾個、精選的一小撮（比 a few 更生動）", "a handful of + 複數名詞", "Executives only want to see a handful of top-performing products.", "高層只想看到少數幾項表現最強的主力商品。"],
+    [/\bkick(?:s|ed|ing)?\s+in\b/i, "kick in", "PV", "開始生效、自動啟動運作", "S (功能／規則／藥效) + kicks in", "Notice how Excel's auto-resizing feature kicks in right away.", "注意 Excel 的自動調整欄寬功能立刻啟動了。"],
+    [/\baccount(?:s|ed|ing)?\s+for\b/i, "account for", "BIZ", "佔了（某百分比份額）；解釋說明原因（簡報報數據必背！）", "A + accounts for + X% of B", "Our top product accounts for 2.39% of the grand total.", "我們的冠軍產品佔了全體總額的 2.39%。"],
+    [/\bup\s+front\b|\bupfront\b/i, "up front / upfront", "BIZ", "事前、預先打底；坦白直率地", "spend time up front / be upfront about...", "Spending a little time up front saves hours of reformatting later.", "事前花一點時間打底，事後能省下數小時重新排版的工夫。"],
+    [/\bfilter(?:s|ed|ing)?\s+out\b/i, "filter out", "PV", "過濾排除掉、篩掉不需要的項目", "filter out + 雜訊／特定年份", "Let's filter out 2021 so we only compare three full years.", "我們把 2021 年過濾掉，只比較三個完整年度。"],
+    [/\bcarri(?:es|ed)\s+over\b|\bcarry(?:ing)?\s+over\b/i, "carry over", "PV", "結轉移轉過去、自動延續保留", "carry over (into / on)", "Your conditional formatting automatically carries over when you re-sort.", "重新排序時，你的條件式格式會自動延續保留。"],
+    [/\ball\s+the\s+way\s+through\b/i, "all the way through", "LNK", "從頭到尾、貫穿整個流程始終", "validate / check ... all the way through", "You still need to validate your numbers all the way through.", "從頭到尾你依然必須嚴謹驗證你的數字。"],
+    [/\bin\s+regards?\s+to\b/i, "in regard(s) to", "LNK", "關於、就…而言（商務簡報與書信正式轉場）", "In regards to + 主題名詞, ...", "In regards to data analysis, a query is a statement that answers a question.", "就資料分析而言，查詢是用來回答問題的語句。"],
+    [/\brefer(?:s|red|ring)?\s+to\b/i, "refer to A as B", "BIZ", "把 A 稱作 B、提及參考", "refer to + A + as + B", "In Power Query, joins are often referred to as merge queries.", "在 Power Query 中，關聯查詢常被稱為合併查詢。"],
+    [/\bback[- ]and[- ]forth\b/i, "back-and-forth", "IDM", "來來回回的溝通、反覆討論修正", "a bit of back-and-forth", "There is always some back-and-forth before finalizing a dashboard.", "在儀表板定案前，總會有一些來來回回的溝通調整。"],
+    [/\bfrom\s+scratch\b/i, "from scratch", "IDM", "從零開始、白手起家重做", "build / start ... from scratch", "Copy the formatted visual so you don't have to build it from scratch.", "直接複製已排好版的圖表，就不用從零開始重做。"],
+    [/\b(?:month|year|quarter)\s+over\s+(?:month|year|quarter)\b|\byear[- ]over[- ]year\b/i, "month over month / year over year", "BIZ", "逐月比較 (MoM)／逐年比較 (YoY)（財報與分析最高頻！）", "track performance month over month / year over year", "Row percentages let us compare each product year over year.", "列百分比能讓我們比較單一產品的逐年表現。"],
+    [/\badd(?:s|ed|ing)?\s+up\s+to\b/i, "add up to", "PV", "加總合計等於…", "columns / rows add up to 100%", "Each column in the pivot table adds up to 100 percent.", "樞紐表中的每一欄加總起來都等於 100%。"],
+    [/\bmake\s+note\s+of\b/i, "make note of", "BIZ", "特別記下、留心記錄（核對數據筆數必用！）", "make note of + 筆數／關鍵細節", "Always make note of the record count before appending data.", "附加資料前務必先記下原始總筆數。"],
+    [/\bnot\s+the\s+other\s+way\s+around\b|\bthe\s+other\s+way\s+around\b/i, "the other way around", "IDM", "相反過來、倒過來（糾正邏輯順序超俐落！）", "A leads to B, not the other way around.", "Orders produce invoices, not the other way around.", "是訂單產生發票，而不是反過來。"],
+    [/\bget(?:s|ting)?\s+around\s+(?:this|that|it)\b/i, "get around (a problem)", "PV", "巧妙繞過、變通解決某個限制或難題", "get around + 難題／限制", "I get around layout uncertainty by creating draft artifacts first.", "我透過先建立視覺草稿素材來克服版面不確定性。"],
+    [/\bjump(?:s|ed|ing)?\s+out\s+at\b/i, "jump out at someone", "PV", "瞬間映入眼簾、一眼跳出來吸引目光", "S + jumps out at me", "One outlier immediately jumped out at me from the stacked bar chart.", "堆疊橫條圖上有一個異常值瞬間跳進我眼裡。"],
+    [/\bdrown(?:s|ed|ing)?\s+out\b/i, "drown out", "PV", "淹沒、蓋過（大量正常資料蓋過關鍵異常）", "drown out + 異常／聲音", "Filter out delivered orders so they don't drown out the returns.", "把已送達訂單過濾掉，免得它們淹沒退貨異常。"],
+    [/\bstand(?:s)?\s+at\b/i, "stand at + 數值", "BIZ", "目前數值位在／停留在…（專業報表彙報數字動詞！）", "KPI / count + stands at + 數字", "Invoices Without Orders currently stands at 6,422 records.", "「無訂單發票」目前停留在 6,422 筆。"]
   ];
 
   // Also extract contextual multi-word phrase hints embedded inside item.words values, e.g. "(wake up 睡醒)"

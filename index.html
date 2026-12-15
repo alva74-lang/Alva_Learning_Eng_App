@@ -842,6 +842,91 @@
       line-height: 1.75;
     }
 
+    /* ====== PDF Bilingual Reader Live Shadowing & Word Lighting ====== */
+    .pdf-sent-row.pdf-selected-row {
+      background: rgba(79, 70, 229, 0.08) !important;
+      border-left: 4px solid var(--primary) !important;
+      padding-left: 0.7rem !important;
+      border-radius: 8px;
+    }
+    .pdf-fulltext-sent.pdf-selected-row {
+      background: rgba(79, 70, 229, 0.14) !important;
+      border-bottom: 2px solid var(--primary);
+      border-radius: 6px;
+    }
+    .pdf-word.pdf-word-matched {
+      background: rgba(16, 185, 129, 0.24) !important;
+      color: #047857 !important;
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: 800;
+      transition: background 0.15s, color 0.15s;
+    }
+    body.dark-mode .pdf-word.pdf-word-matched {
+      background: rgba(16, 185, 129, 0.32) !important;
+      color: #34d399 !important;
+    }
+    .pdf-inline-mic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.48rem;
+      border-radius: 99px;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      background: rgba(239, 68, 68, 0.09);
+      color: #dc2626;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s;
+    }
+    .pdf-inline-mic-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .pdf-shadow-bar {
+      position: fixed;
+      bottom: calc(74px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, calc(100vw - 18px));
+      background: var(--card-bg);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.26);
+      padding: 0.65rem 0.9rem;
+      z-index: 960;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .pdf-shadow-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .pdf-shadow-score {
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 0.12rem 0.6rem;
+      border-radius: 99px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .pdf-shadow-transcript {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+    @media print {
+      #pdf-shadow-bar, .pdf-inline-mic-btn { display: none !important; }
+    }
+
     @media print {
       .navbar, .main-tabs, .bottom-dock, #pdf-toolbar-card, #pdf-iframe-wrap, #view-bookshelf, #view-practice, #view-vocab, #view-bookmarks {
         display: none !important;
@@ -2982,6 +3067,21 @@
 
     <!-- Mode A: Built-in A4 Bilingual PDF Sheet Viewer -->
     <div id="pdf-doc-container" class="pdf-a4-sheet"></div>
+    <!-- Floating Live Shadowing Feedback Bar for PDF Bilingual Reader -->
+    <div id="pdf-shadow-bar" class="pdf-shadow-bar">
+      <div class="pdf-shadow-top">
+        <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+          <span id="pdf-shadow-sid" style="font-size:0.82rem; font-weight:800; color:var(--primary);">🎙️ PDF 即時跟讀評分</span>
+          <span id="pdf-shadow-score" class="pdf-shadow-score">...</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+          <button type="button" class="speed-btn" style="padding:0.2rem 0.55rem; font-size:0.74rem;" onclick="if(currentPdfSentId) speakPdfSentenceById(currentPdfSentId)">🔊 聽本句</button>
+          <button type="button" class="speed-btn" style="padding:0.2rem 0.55rem; font-size:0.74rem;" onclick="stepSentence(1)">⏭️ 下一句</button>
+          <button type="button" class="speed-btn" style="padding:0.2rem 0.55rem; font-size:0.74rem;" onclick="closePdfShadowBar()">✕ 收起</button>
+        </div>
+      </div>
+      <div id="pdf-shadow-transcript" class="pdf-shadow-transcript">🎙️ 請直接開口唸出標記的英文句子，唸對的單字會直接在講義上變綠點亮！</div>
+    </div>
   </div>
 
   <!-- Sticky Bottom Control Dock for iPhone -->
@@ -3890,7 +3990,119 @@ window.ALL_BOOKS_DATA = {};
       renderStageSentence();
     }
 
+    function isPdfViewActive() {
+      const pv = document.getElementById('view-pdf');
+      return !!(pv && pv.style.display !== 'none');
+    }
+
+    function findPdfSentenceLocation(sentId) {
+      for (const [ck, ch] of Object.entries(window.bookData || {})) {
+        const arr = ch.sentences || [];
+        const idx = arr.findIndex(s => Number(s.id) === Number(sentId));
+        if (idx !== -1) return { sent: arr[idx], chapKey: ck, idx };
+      }
+      return null;
+    }
+
+    function getVisiblePdfSentenceIds() {
+      const docEl = document.getElementById('pdf-doc-container');
+      if (!docEl) return [];
+      return Array.from(docEl.querySelectorAll('[data-pdf-sid]')).map(el => Number(el.dataset.pdfSid)).filter(Boolean);
+    }
+
+    window.selectPdfSentenceById = function(sentId, clearWordLights = true) {
+      const loc = findPdfSentenceLocation(sentId);
+      if (!loc) return null;
+      currentPdfSentId = loc.sent.id;
+      currentSentence = loc.sent;
+      currentChapterKey = loc.chapKey;
+      currentSentenceIndex = loc.idx;
+      const docEl = document.getElementById('pdf-doc-container');
+      if (docEl) {
+        docEl.querySelectorAll('.pdf-selected-row').forEach(el => el.classList.remove('pdf-selected-row'));
+        const rows = Array.from(docEl.querySelectorAll(`[data-pdf-sid="${loc.sent.id}"]`));
+        rows.forEach(el => {
+          el.classList.add('pdf-selected-row');
+          if (clearWordLights) {
+            el.querySelectorAll('.pdf-word-matched').forEach(w => w.classList.remove('pdf-word-matched'));
+          }
+        });
+        if (rows[0]) {
+          try { rows[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+      }
+      const sidEl = document.getElementById('pdf-shadow-sid');
+      if (sidEl) sidEl.textContent = `🎙️ 跟讀目標 #${loc.sent.id}${loc.sent.page ? ' · ' + loc.sent.page : ''}`;
+      return loc.sent;
+    };
+
+    window.syncPdfShadowBar = function(msgHtml, accuracy = null, showBar = true) {
+      const bar = document.getElementById('pdf-shadow-bar');
+      if (!bar) return;
+      if (!isPdfViewActive()) {
+        bar.style.display = 'none';
+        return;
+      }
+      if (showBar) bar.style.display = 'flex';
+      const sidEl = document.getElementById('pdf-shadow-sid');
+      if (sidEl && currentSentence) {
+        sidEl.textContent = `🎙️ 跟讀目標 #${currentSentence.id}${currentSentence.page ? ' · ' + currentSentence.page : ''}`;
+      }
+      const trEl = document.getElementById('pdf-shadow-transcript');
+      if (trEl && typeof msgHtml === 'string') trEl.innerHTML = msgHtml;
+      const scEl = document.getElementById('pdf-shadow-score');
+      if (scEl && accuracy !== null) {
+        if (typeof accuracy === 'number') {
+          scEl.textContent = `${accuracy}%${accuracy >= 80 ? ' ✅' : ''}`;
+          scEl.style.color = accuracy >= 80 ? '#047857' : (accuracy >= 55 ? '#b45309' : '#dc2626');
+          scEl.style.background = accuracy >= 80 ? '#d1fae5' : (accuracy >= 55 ? '#fef3c7' : '#fee2e2');
+        } else {
+          scEl.textContent = String(accuracy);
+          scEl.style.color = 'var(--primary)';
+          scEl.style.background = 'var(--primary-light)';
+        }
+      }
+    };
+
+    window.closePdfShadowBar = function() {
+      if (userWantsRecording || isRecording) stopRecordingNow(false);
+      const bar = document.getElementById('pdf-shadow-bar');
+      if (bar) bar.style.display = 'none';
+    };
+
+    window.shadowPdfSentenceById = function(sentId, ev) {
+      if (ev) ev.stopPropagation();
+      if (currentPdfViewerMode === 'iframe') setPdfViewerMode('html');
+      const wasRec = userWantsRecording || isRecording;
+      selectPdfSentenceById(sentId, true);
+      if (!recognition) initSpeechRecognition();
+      if (wasRec) {
+        resetCurrentSentenceSpeechBaseline();
+        activateScoringUI();
+      } else {
+        startRecordingNow();
+      }
+    };
+
     function stepSentence(delta) {
+      if (isPdfViewActive()) {
+        if (currentPdfViewerMode === 'iframe') setPdfViewerMode('html');
+        const ids = getVisiblePdfSentenceIds();
+        if (ids.length === 0) return;
+        stopAllAudio(true);
+        let idx = ids.indexOf(Number(currentPdfSentId));
+        if (idx === -1) idx = delta > 0 ? 0 : ids.length - 1;
+        else idx = Math.max(0, Math.min(ids.length - 1, idx + delta));
+        const wasRec = userWantsRecording || isRecording;
+        selectPdfSentenceById(ids[idx], true);
+        if (wasRec) {
+          resetCurrentSentenceSpeechBaseline();
+          activateScoringUI();
+        } else {
+          speakPdfSentenceById(ids[idx]);
+        }
+        return;
+      }
       const sentences = window.bookData[currentChapterKey]?.sentences || [];
       if (sentences.length === 0) return;
       stopAllAudio(true);
@@ -4264,6 +4476,19 @@ window.ALL_BOOKS_DATA = {};
         return;
       }
       const runPlay = () => {
+        if (isPdfViewActive()) {
+          if (currentPdfViewerMode === 'iframe') setPdfViewerMode('html');
+          const ids = getVisiblePdfSentenceIds();
+          const targetId = (currentPdfSentId && ids.includes(Number(currentPdfSentId))) ? currentPdfSentId : (ids[0] || currentSentence?.id);
+          if (!targetId) return;
+          selectPdfSentenceById(targetId, false);
+          speakPdfSentenceById(targetId, () => {
+            if (isLoopingSingle) {
+              setTimeout(() => { if (isLoopingSingle) runPlay(); }, 900);
+            }
+          });
+          return;
+        }
         speakCurrentSentence(() => {
           if (isLoopingSingle) {
             setTimeout(() => { if (isLoopingSingle) runPlay(); }, 900);
@@ -4474,9 +4699,13 @@ window.ALL_BOOKS_DATA = {};
       resetRecordButton();
       syncMicPersistUI();
       if (lastLatestCombinedText) {
-        recognizedText.innerHTML = `🗣️ 最終辨識結果：<strong>"${lastLatestCombinedText}"</strong>` + (recognitionRunning ? ' <span style="font-size:0.75rem; color:var(--success);">（🟢 麥克風保持連線中，下次按跟讀免重複授權）</span>' : '');
+        const doneMsg = `🗣️ 最終辨識結果：<strong>"${lastLatestCombinedText}"</strong>` + (recognitionRunning ? ' <span style="font-size:0.75rem; color:var(--success);">（🟢 麥克風保持連線中，下次按跟讀免重複授權）</span>' : '');
+        recognizedText.innerHTML = doneMsg;
+        if (isPdfViewActive()) syncPdfShadowBar(doneMsg, null, true);
       } else if (feedbackCard.style.display === 'block') {
-        recognizedText.innerHTML = '⏹️ 已暫停跟讀評分。' + (recognitionRunning ? ' <span style="font-size:0.75rem; color:var(--success);">（🟢 麥克風保持連線中，下次按跟讀免重複授權）</span>' : '');
+        const pauseMsg = '⏹️ 已暫停跟讀評分。' + (recognitionRunning ? ' <span style="font-size:0.75rem; color:var(--success);">（🟢 麥克風保持連線中，下次按跟讀免重複授權）</span>' : '');
+        recognizedText.innerHTML = pauseMsg;
+        if (isPdfViewActive()) syncPdfShadowBar(pauseMsg, null, true);
       }
     }
 
@@ -4486,8 +4715,10 @@ window.ALL_BOOKS_DATA = {};
       btnRecord.innerHTML = '<i class="fas fa-stop"></i> <span>停止跟讀</span>';
       feedbackCard.style.display = 'block';
       if (!lastLatestCombinedText) {
-        recognizedText.innerHTML = '🎙️ <strong>麥克風收音中，請直接開口唸英文...</strong> <span style="font-size:0.75rem; color:var(--text-muted);">（可直接點選下一句連續跟讀，不需關閉麥克風！）</span>';
+        const listenMsg = '🎙️ <strong>麥克風收音中，請直接開口唸英文...</strong> <span style="font-size:0.75rem; color:var(--text-muted);">（唸對的單字會即時變綠點亮，也可直接點下一句連續跟讀！）</span>';
+        recognizedText.innerHTML = listenMsg;
         scoreDisplay.textContent = '...';
+        if (isPdfViewActive()) syncPdfShadowBar(listenMsg, '收音中', true);
       }
       syncMicPersistUI();
     }
@@ -4571,7 +4802,9 @@ window.ALL_BOOKS_DATA = {};
 
         if (combinedText) {
           lastLatestCombinedText = combinedText;
-          recognizedText.innerHTML = `🗣️ 即時聽寫：<strong>"${combinedText}"</strong> <span style="font-size:0.75rem; color:var(--success);">（🟢 可直接點下一句繼續唸，或點「停止跟讀」關閉麥克風）</span>`;
+          const liveMsg = `🗣️ 即時聽寫：<strong>"${combinedText}"</strong> <span style="font-size:0.75rem; color:var(--success);">（🟢 可點「⏭️ 下一句」繼續跟讀，或按「停止跟讀」）</span>`;
+          recognizedText.innerHTML = liveMsg;
+          if (isPdfViewActive()) syncPdfShadowBar(liveMsg, null, true);
           if (currentSentence) {
             evaluatePronunciation(combinedText, currentSentence.eng, combinedAltPoolText);
           }
@@ -4596,7 +4829,9 @@ window.ALL_BOOKS_DATA = {};
           recognitionRunning = false;
           clearAutoStopTimer();
           feedbackCard.style.display = 'block';
-          recognizedText.innerHTML = '⚠️ 麥克風權限被拒絕，請點擊網址列左側圖示允許麥克風權限。';
+          const errMsg = '⚠️ 麥克風權限被拒絕，請點擊網址列左側圖示允許麥克風權限。';
+          recognizedText.innerHTML = errMsg;
+          if (isPdfViewActive()) syncPdfShadowBar(errMsg, '權限不足', true);
           resetRecordButton();
           syncMicPersistUI();
         }
@@ -4691,11 +4926,18 @@ window.ALL_BOOKS_DATA = {};
     }
 
     btnRecord.onclick = () => {
-      if (!currentSentence) return;
       if (userWantsRecording || isRecording) {
         stopRecordingNow();
         return;
       }
+      if (isPdfViewActive()) {
+        if (currentPdfViewerMode === 'iframe') setPdfViewerMode('html');
+        const ids = getVisiblePdfSentenceIds();
+        const targetId = (currentPdfSentId && ids.includes(Number(currentPdfSentId))) ? currentPdfSentId : ids[0];
+        if (targetId) selectPdfSentenceById(targetId, true);
+      }
+      if (!currentSentence) return;
+      if (!recognition) initSpeechRecognition();
       startRecordingNow();
     };
 
@@ -4860,6 +5102,23 @@ window.ALL_BOOKS_DATA = {};
       // Highlight words directly in the stage sentence
       renderStageSentence(wordDiffMap);
 
+      // Also highlight matched words LIVE inside PDF Bilingual Reader (#view-pdf)!
+      if (isPdfViewActive() && currentSentence) {
+        const docEl = document.getElementById('pdf-doc-container');
+        if (docEl) {
+          const rows = Array.from(docEl.querySelectorAll(`[data-pdf-sid="${currentSentence.id}"]`));
+          rows.forEach(rowEl => {
+            rowEl.classList.add('pdf-selected-row');
+            rowEl.querySelectorAll('.pdf-word').forEach(wSpan => {
+              const wi = Number(wSpan.dataset.widx);
+              if (wordDiffMap[wi]) wSpan.classList.add('pdf-word-matched');
+            });
+          });
+        }
+        const masterNote = accuracy >= 80 ? ' <span style="color:#047857; font-weight:800;">🎉 達標已自動標記掌握！</span>' : '';
+        syncPdfShadowBar(`🗣️ 即時聽寫：<strong>"${spoken}"</strong>${masterNote}`, accuracy, true);
+      }
+
       // Auto-mark mastered if >= 80%
       if (accuracy >= 80 && currentSentence && !userProgress.mastered[currentSentence.id]) {
         userProgress.mastered[currentSentence.id] = true;
@@ -4966,6 +5225,10 @@ window.ALL_BOOKS_DATA = {};
       document.getElementById('view-bookmarks').style.display = tab === 'bookmarks' ? 'block' : 'none';
       const pdfView = document.getElementById('view-pdf');
       if (pdfView) pdfView.style.display = tab === 'pdf' ? 'grid' : 'none';
+      if (tab !== 'pdf') {
+        const psb = document.getElementById('pdf-shadow-bar');
+        if (psb) psb.style.display = 'none';
+      }
       const patView = document.getElementById('view-patterns');
       if (patView) patView.style.display = tab === 'patterns' ? 'grid' : 'none';
       const planView = document.getElementById('view-plan');
@@ -5577,7 +5840,10 @@ window.ALL_BOOKS_DATA = {};
         clearWordHighlight();
       }
 
-      currentPdfSentId = sObj.id;
+      if (!keepPlayAllState && (userWantsRecording || isRecording)) {
+        stopRecordingNow(false);
+      }
+      selectPdfSentenceById(sObj.id, false);
       const docEl = document.getElementById('pdf-doc-container');
       const rowEls = docEl ? Array.from(docEl.querySelectorAll(`[data-pdf-sid="${sObj.id}"]`)) : [];
       rowEls.forEach(el => el.classList.add('speaking-active'));
@@ -5682,7 +5948,7 @@ window.ALL_BOOKS_DATA = {};
               <div style="font-size: 1.2rem; font-weight: 800; color: #ffffff; line-height: 1.35;">${bookMeta.title}</div>
               <div style="font-size: 0.84rem; color: #dbeafe; margin-top: 0.3rem; line-height: 1.45;">${bookMeta.desc || ''}</div>
               <div style="font-size: 0.78rem; color: #99f6e4; margin-top: 0.35rem; font-weight: 600;">
-                📑 共 ${allKeys.length} 章節/集數 · ${totalSentsAll} 句完整雙語收錄 · 👆 點擊下方任何句子即可發音並<strong>即時將唸到的單字框起來</strong>！
+                📑 共 ${allKeys.length} 章節/集數 · ${totalSentsAll} 句完整雙語收錄 · 👆 點擊句子立即發音並<strong>逐字框選</strong>，點「<strong>🎙️ 跟讀</strong>」或底部「<strong>跟讀評分</strong>」可直接開口即時點亮單字！
                 ${bookMeta.ytUrl ? ` · <a href="${bookMeta.ytUrl}" target="_blank" rel="noopener" style="color: #fef08a; text-decoration: underline;"><i class="fab fa-youtube"></i> 開啟 YouTube 原片/清單</a>` : ''}
               </div>
             </div>
@@ -5741,7 +6007,7 @@ window.ALL_BOOKS_DATA = {};
             const wordsHtml = renderPdfWordsSpans(s.eng || '');
             html += `
               <div class="pdf-sent-row" data-pdf-sid="${s.id}" onclick="speakPdfSentenceById(${s.id})" title="點擊朗讀此句英文（唸到的單字會即時框起來）">
-                ${langMode !== 'chi' ? `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge} ${wordsHtml} <i class="fas fa-volume-low" style="color: var(--primary); opacity: 0.55; font-size: 0.8rem; margin-left: 0.25rem;"></i></div>` : `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge}</div>`}
+                ${langMode !== 'chi' ? `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge} ${wordsHtml} <i class="fas fa-volume-low" style="color: var(--primary); opacity: 0.55; font-size: 0.8rem; margin-left: 0.25rem;"></i><button type="button" class="pdf-inline-mic-btn" onclick="shadowPdfSentenceById(${s.id}, event)" title="立刻開口跟讀這一句並即時點亮單字評分"><i class="fas fa-microphone"></i> 跟讀</button></div>` : `<div class="pdf-eng-line"><span class="pdf-sid">#${s.id}</span> ${pageBadge} <button type="button" class="pdf-inline-mic-btn" onclick="shadowPdfSentenceById(${s.id}, event)" title="看中文挑戰直接開口跟讀英文！"><i class="fas fa-microphone"></i> 回譯跟讀</button></div>`}
                 ${langMode !== 'eng' && s.chi ? `<div class="pdf-chi-line">${s.chi}</div>` : ''}
                 ${(showPdfSyntax && langMode !== 'chi' && typeof renderCompactPdfSyntaxHtml === 'function') ? renderCompactPdfSyntaxHtml(s.eng) : ''}
                 ${(showPdfPhrase && langMode !== 'chi' && typeof renderCompactPdfPhraseHtml === 'function') ? renderCompactPdfPhraseHtml(s.eng, s.words) : ''}
@@ -6946,8 +7212,8 @@ window.ALL_BOOKS_DATA = {};
 
     
     // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Engine ======
-    // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Analyzer (V1.1) ======
-// Dynamically analyzes ALL 7,812+ bookshelf sentences & any future Mobile Gemini custom sentences!
+    // ====== Universal English Phrase, Phrasal Verb & Collocation Usage Analyzer (V1.2) ======
+// Dynamically analyzes ALL 10,567+ bookshelf sentences & any future Mobile Gemini custom sentences!
 (function(global) {
   // Tuple format: [regex, phrase, catCode, meaning, usage, example, exampleChi]
   // catCode: 'PV' (動詞片語), 'BIZ' (職場搭配), 'IDM' (口語慣用語), 'LNK' (轉折與結構片語), 'SIT' (情境高頻片語)
@@ -7265,7 +7531,45 @@ window.ALL_BOOKS_DATA = {};
     [/\btrade\s+war\b/i, "trade war", "SIT", "貿易戰（國際財經新聞核心名詞片語）", "win / escalate / spark a trade war", "Economists are debating the impact of the trade war.", "經濟學家正在討論貿易戰帶來的衝擊。"],
     [/\bsupply\s+chain\b/i, "supply chain", "BIZ", "供應鏈（跨國製造與科技業核心用語）", "global supply chain / supply chain disruption", "Automation gives us full visibility into our supply chain.", "自動化讓我們能全面掌握供應鏈動態。"],
     [/\breal[- ]time\b/i, "in real time / real-time", "BIZ", "即時地、同步更新的（科技與數據簡報高頻詞）", "monitor in real time / real-time tracking", "The dashboard tracks order status in real time.", "儀表板會即時追蹤訂單狀態。"],
-    [/\bmanual\s+(?:effort|work|process|check|checks|entry|update|updates|task|tasks)\b/i, "manual effort / work / process", "BIZ", "人工作業、手動流程（自動化簡報痛點核心片語）", "reduce manual effort", "Our new workflow cuts manual effort by over 70%.", "我們的新流程減少了超過 70% 的人工作業。"]
+    [/\bmanual\s+(?:effort|work|process|check|checks|entry|update|updates|task|tasks)\b/i, "manual effort / work / process", "BIZ", "人工作業、手動流程（自動化簡報痛點核心片語）", "reduce manual effort", "Our new workflow cuts manual effort by over 70%.", "我們的新流程減少了超過 70% 的人工作業。"],
+
+    // ===== 6. Data Analytics, BI & Executive Presentation Idioms (資料分析與高階簡報黃金片語) =====
+    [/\bdrill(?:s|ed|ing)?\s+down\b|\bdrill[- ]down\b/i, "drill down (into)", "BIZ", "向下鑽取明細、深入追查底層數據（樞紐與 BI 核心動詞片語！）", "drill down into + 明細／某年度數據", "Double-click any cell to drill down into the 2020 transactions.", "連點任一儲存格就能向下鑽取 2020 年的交易明細。"],
+    [/\bbridge\s+the\s+gap\b/i, "bridge the gap", "BIZ", "銜接斷層、架起橋樑（資料庫中繼表與跨部門協作必備！）", "bridge the gap (between A and B)", "The Orders table bridges the gap between Customers and Order Details.", "訂單主表銜接了客戶表與訂單明細表之間的關聯。"],
+    [/\bat\s+a\s+glance\b|\bin\s+a\s+glance\b/i, "at a glance", "BIZ", "一眼看穿、一覽無遺（儀表板設計最高頻片語！）", "see / spot / understand ... at a glance", "A good dashboard lets executives grasp sales trends at a glance.", "好的儀表板能讓高層一眼掌握銷售趨勢。"],
+    [/\bon\s+the\s+same\s+page\b/i, "get / be on the same page", "BIZ", "達成共識、對齊認知（外商專案會議第一名片語！）", "get on the same page (with 人 about 事)", "Let's review this draft to get on the same page with stakeholders.", "我們一起檢視這份初稿，好和利害關係人達成共識。"],
+    [/\bpay(?:s|ed|ing)?\s+dividends\b/i, "pay dividends", "BIZ", "帶來豐厚回報、日後大有收穫（投資時間建立好流程必背！）", "S + pays dividends (over time)", "Spending ten minutes setting up a brand theme really pays dividends.", "事前花十分鐘設好品牌主題真的會帶來豐厚回報。"],
+    [/\bgain(?:s|ed|ing)?\s+traction\b/i, "gain traction", "BIZ", "逐漸盛行、獲得廣泛關注與推動力", "S + has gained traction", "Automated dashboards have gained tremendous traction across teams.", "自動化儀表板在各團隊間已獲得極大普及與迴響。"],
+    [/\bbehind\s+the\s+scenes\b/i, "behind the scenes", "IDM", "在幕後、在系統底層默默運作", "work / happen behind the scenes", "Power Query cleans thousands of rows behind the scenes automatically.", "Power Query 會在幕後自動幫你清理數千列資料。"],
+    [/\bwrap\s+(?:your|my|our|one's)\s+(?:mind|head)\s+around\b/i, "wrap your mind / head around", "IDM", "徹底搞懂、理解消化某個抽象概念", "hard to wrap your mind around + 概念", "It takes a minute to wrap your mind around pivot tables.", "需要花點時間才能徹底搞懂樞紐分析表的邏輯。"],
+    [/\bpick(?:s|ed|ing)?\s+up\s+where\s+(?:we|I|you|they)\s+left\s+off\b/i, "pick up where we left off", "BIZ", "從上次停下的地方繼續（每週續會開場神句！）", "Let's pick up where we left off on + 主題", "Let's pick up where we left off on our missing invoices.", "我們從上次停下的遺漏發票進度繼續吧。"],
+    [/\bas\s+it\s+stands\b/i, "as it stands (right now)", "BIZ", "就目前現況來看、以現有狀態而言", "As it stands, + 目前數據或狀況", "As it stands right now, we have 7,186 invoices in the table.", "就目前現況來看，我們表裡共有 7,186 筆發票。"],
+    [/\bgood\s+to\s+go\b/i, "good to go", "IDM", "準備就緒、萬事俱備可以開始執行", "be / look good to go", "Once all fields line up cleanly, we're good to go.", "一旦所有欄位都整齊對齊，我們就可以執行了。"],
+    [/\bright\s+out\s+of\s+the\s+gate\b/i, "right out of the gate", "IDM", "一開場、從一開始就立刻見效（源自賽馬出閘）", "Right out of the gate, + 句子", "Right out of the gate, the line chart revealed a sharp dip in June.", "一開場折線圖就立刻揭露了六月的明顯下滑。"],
+    [/\bcookie[- ]cutter\b/i, "cookie-cutter", "IDM", "千篇一律的、過於規整照本宣科的（形容理想範本 vs 複雜實務）", "a cookie-cutter example / approach", "Real-world data is rarely as cookie-cutter as a textbook dataset.", "真實世界的資料很少像教科書範例那樣規矩整齊。"],
+    [/\bmore\s+often\s+than\s+not\b/i, "more often than not", "LNK", "十之八九、通常情況下、多半如此", "More often than not, + 句子", "More often than not, Excel charts end up inside PowerPoint slides.", "十之八九，Excel 圖表最後都會被放進 PowerPoint 簡報裡。"],
+    [/\bstand(?:s|ing)?\s+to\s+reason\b/i, "stand to reason (that...)", "BIZ", "合乎情理、按理來說顯然如此（商務推論高階片語！）", "It stands to reason that + 推論", "It stands to reason that consolidating small POs cuts paperwork.", "合乎邏輯地說，整合零碎採購單自然能減少文書作業。"],
+    [/\bnickel[- ]and[- ]dimed?\b/i, "get nickel-and-dimed", "IDM", "被零碎小額費用或雜事一點一滴消耗蠶食", "get nickel-and-dimed on + 項目", "The company was getting nickel-and-dimed on tiny purchase orders.", "這家公司正被大量零碎小額採購單不斷消耗成本。"],
+    [/\bdrain\s+on\s+[a-z]+\b/i, "a drain on (productivity / time)", "BIZ", "對生產力／時間的巨大消耗與拖累", "be a huge drain on + productivity / resources", "Recoloring every chart manually is a huge drain on productivity.", "手動一張張重設圖表顏色是對生產力的巨大消耗。"],
+    [/\ba\s+handful\s+of\b/i, "a handful of", "IDM", "少數幾個、精選的一小撮（比 a few 更生動）", "a handful of + 複數名詞", "Executives only want to see a handful of top-performing products.", "高層只想看到少數幾項表現最強的主力商品。"],
+    [/\bkick(?:s|ed|ing)?\s+in\b/i, "kick in", "PV", "開始生效、自動啟動運作", "S (功能／規則／藥效) + kicks in", "Notice how Excel's auto-resizing feature kicks in right away.", "注意 Excel 的自動調整欄寬功能立刻啟動了。"],
+    [/\baccount(?:s|ed|ing)?\s+for\b/i, "account for", "BIZ", "佔了（某百分比份額）；解釋說明原因（簡報報數據必背！）", "A + accounts for + X% of B", "Our top product accounts for 2.39% of the grand total.", "我們的冠軍產品佔了全體總額的 2.39%。"],
+    [/\bup\s+front\b|\bupfront\b/i, "up front / upfront", "BIZ", "事前、預先打底；坦白直率地", "spend time up front / be upfront about...", "Spending a little time up front saves hours of reformatting later.", "事前花一點時間打底，事後能省下數小時重新排版的工夫。"],
+    [/\bfilter(?:s|ed|ing)?\s+out\b/i, "filter out", "PV", "過濾排除掉、篩掉不需要的項目", "filter out + 雜訊／特定年份", "Let's filter out 2021 so we only compare three full years.", "我們把 2021 年過濾掉，只比較三個完整年度。"],
+    [/\bcarri(?:es|ed)\s+over\b|\bcarry(?:ing)?\s+over\b/i, "carry over", "PV", "結轉移轉過去、自動延續保留", "carry over (into / on)", "Your conditional formatting automatically carries over when you re-sort.", "重新排序時，你的條件式格式會自動延續保留。"],
+    [/\ball\s+the\s+way\s+through\b/i, "all the way through", "LNK", "從頭到尾、貫穿整個流程始終", "validate / check ... all the way through", "You still need to validate your numbers all the way through.", "從頭到尾你依然必須嚴謹驗證你的數字。"],
+    [/\bin\s+regards?\s+to\b/i, "in regard(s) to", "LNK", "關於、就…而言（商務簡報與書信正式轉場）", "In regards to + 主題名詞, ...", "In regards to data analysis, a query is a statement that answers a question.", "就資料分析而言，查詢是用來回答問題的語句。"],
+    [/\brefer(?:s|red|ring)?\s+to\b/i, "refer to A as B", "BIZ", "把 A 稱作 B、提及參考", "refer to + A + as + B", "In Power Query, joins are often referred to as merge queries.", "在 Power Query 中，關聯查詢常被稱為合併查詢。"],
+    [/\bback[- ]and[- ]forth\b/i, "back-and-forth", "IDM", "來來回回的溝通、反覆討論修正", "a bit of back-and-forth", "There is always some back-and-forth before finalizing a dashboard.", "在儀表板定案前，總會有一些來來回回的溝通調整。"],
+    [/\bfrom\s+scratch\b/i, "from scratch", "IDM", "從零開始、白手起家重做", "build / start ... from scratch", "Copy the formatted visual so you don't have to build it from scratch.", "直接複製已排好版的圖表，就不用從零開始重做。"],
+    [/\b(?:month|year|quarter)\s+over\s+(?:month|year|quarter)\b|\byear[- ]over[- ]year\b/i, "month over month / year over year", "BIZ", "逐月比較 (MoM)／逐年比較 (YoY)（財報與分析最高頻！）", "track performance month over month / year over year", "Row percentages let us compare each product year over year.", "列百分比能讓我們比較單一產品的逐年表現。"],
+    [/\badd(?:s|ed|ing)?\s+up\s+to\b/i, "add up to", "PV", "加總合計等於…", "columns / rows add up to 100%", "Each column in the pivot table adds up to 100 percent.", "樞紐表中的每一欄加總起來都等於 100%。"],
+    [/\bmake\s+note\s+of\b/i, "make note of", "BIZ", "特別記下、留心記錄（核對數據筆數必用！）", "make note of + 筆數／關鍵細節", "Always make note of the record count before appending data.", "附加資料前務必先記下原始總筆數。"],
+    [/\bnot\s+the\s+other\s+way\s+around\b|\bthe\s+other\s+way\s+around\b/i, "the other way around", "IDM", "相反過來、倒過來（糾正邏輯順序超俐落！）", "A leads to B, not the other way around.", "Orders produce invoices, not the other way around.", "是訂單產生發票，而不是反過來。"],
+    [/\bget(?:s|ting)?\s+around\s+(?:this|that|it)\b/i, "get around (a problem)", "PV", "巧妙繞過、變通解決某個限制或難題", "get around + 難題／限制", "I get around layout uncertainty by creating draft artifacts first.", "我透過先建立視覺草稿素材來克服版面不確定性。"],
+    [/\bjump(?:s|ed|ing)?\s+out\s+at\b/i, "jump out at someone", "PV", "瞬間映入眼簾、一眼跳出來吸引目光", "S + jumps out at me", "One outlier immediately jumped out at me from the stacked bar chart.", "堆疊橫條圖上有一個異常值瞬間跳進我眼裡。"],
+    [/\bdrown(?:s|ed|ing)?\s+out\b/i, "drown out", "PV", "淹沒、蓋過（大量正常資料蓋過關鍵異常）", "drown out + 異常／聲音", "Filter out delivered orders so they don't drown out the returns.", "把已送達訂單過濾掉，免得它們淹沒退貨異常。"],
+    [/\bstand(?:s)?\s+at\b/i, "stand at + 數值", "BIZ", "目前數值位在／停留在…（專業報表彙報數字動詞！）", "KPI / count + stands at + 數字", "Invoices Without Orders currently stands at 6,422 records.", "「無訂單發票」目前停留在 6,422 筆。"]
   ];
 
   // Also extract contextual multi-word phrase hints embedded inside item.words values, e.g. "(wake up 睡醒)"
