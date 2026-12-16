@@ -651,6 +651,9 @@
         <span style="font-size: 0.72rem; background: rgba(255,255,255,0.22); padding: 0.12rem 0.5rem; border-radius: 99px; font-weight: 700;">美式 IPA + KK</span>
       </h1>
       <div class="nav-actions">
+        <button class="icon-btn" id="btn-coach-back" onclick="goBackPreviousAppPage()" title="回到前次瀏覽頁面（快捷鍵 Alt+←）" style="background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(234,88,12,0.3)); border-color: rgba(251,191,36,0.58); font-weight: 800;">
+          <i class="fas fa-arrow-left"></i> <span id="coach-back-label">上一頁</span>
+        </button>
         <a href="index.html" class="icon-btn" title="返回 Alva 英文跟讀練功總書櫃">
           <i class="fas fa-book-open"></i> <span>總書櫃</span>
         </a>
@@ -3093,6 +3096,81 @@
         document.getElementById('app-lock-overlay').style.display = 'flex';
       }
     }
+
+    // ====== Cross-App Back-to-Previous-Page Navigation ======
+    (function initCoachBackNav() {
+      const CURRENT_APP = 'pronunciation_coach.html';
+      const CURRENT_LABEL = '發音教練';
+      const KEY_TRAIL = 'agy_app_trail_v1';
+      const KEY_INDEX_SNAP = 'agy_last_index_page_snap_v1';
+
+      function getTrail() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(KEY_TRAIL) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function pushTrail() {
+        try {
+          let trail = getTrail();
+          const top = trail[trail.length - 1];
+          if (!top || top.app !== CURRENT_APP) {
+            trail.push({ app: CURRENT_APP, label: CURRENT_LABEL, ts: Date.now() });
+            if (trail.length > 12) trail = trail.slice(-12);
+          } else {
+            top.ts = Date.now();
+          }
+          localStorage.setItem(KEY_TRAIL, JSON.stringify(trail));
+        } catch (e) {}
+      }
+      function getPrevTarget() {
+        const trail = getTrail();
+        if (trail.length >= 2) {
+          const prev = trail[trail.length - 2];
+          if (prev && prev.app && prev.app !== CURRENT_APP) return prev;
+        }
+        try {
+          const raw = localStorage.getItem(KEY_INDEX_SNAP);
+          if (raw) {
+            const snap = JSON.parse(raw);
+            if (snap && snap.label) return { app: 'index.html', label: snap.label };
+          }
+        } catch (e) {}
+        return { app: 'index.html', label: '總書櫃' };
+      }
+
+      pushTrail();
+      window.addEventListener('DOMContentLoaded', function() {
+        const prev = getPrevTarget();
+        const lbl = document.getElementById('coach-back-label');
+        const btn = document.getElementById('btn-coach-back');
+        if (lbl && prev && prev.label) lbl.textContent = '上一頁：' + prev.label;
+        if (btn && prev && prev.label) btn.title = '回到前次頁面「' + prev.label + '」（快捷鍵 Alt+←）';
+      });
+
+      window.goBackPreviousAppPage = function() {
+        const prev = getPrevTarget();
+        try {
+          const trail = getTrail();
+          if (trail.length >= 2 && trail[trail.length - 1].app === CURRENT_APP) {
+            trail.pop();
+            localStorage.setItem(KEY_TRAIL, JSON.stringify(trail));
+          }
+        } catch (e) {}
+        if (prev.app === 'index.html') {
+          window.location.href = 'index.html?restore=prev';
+        } else {
+          window.location.href = prev.app;
+        }
+      };
+
+      window.addEventListener('keydown', function(e) {
+        if (e.altKey && e.key === 'ArrowLeft') {
+          e.preventDefault();
+          window.goBackPreviousAppPage();
+        }
+      });
+    })();
 
     window.addEventListener('DOMContentLoaded', initPronApp);
   </script>

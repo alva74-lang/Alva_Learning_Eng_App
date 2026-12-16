@@ -2468,6 +2468,9 @@
         <span id="app-header-title">iPhone 英文練功總書櫃</span>
       </h1>
       <div class="nav-actions">
+        <button class="icon-btn" id="btn-page-back" onclick="goBackPrevPage()" title="回到上一個瀏覽的頁面（快捷鍵 Alt+←）" style="display: none; background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(234,88,12,0.28)); border-color: rgba(251,191,36,0.55); font-weight: 800;">
+          <i class="fas fa-arrow-left"></i> <span id="nav-back-label">上一頁</span>
+        </button>
         <button class="icon-btn" id="btn-back-bookshelf" onclick="showBookshelf()" title="返回 iPhone 英文練功總書櫃" style="display: none;">
           <i class="fas fa-table-cells-large"></i> 書櫃
         </button>
@@ -3333,6 +3336,9 @@ window.ALL_BOOKS_DATA = {};
       const overlay = document.getElementById('app-lock-overlay');
       if (overlay) overlay.style.display = 'none';
       if (errEl) errEl.textContent = '';
+      if (typeof window.__agyRestorePrevPageIfRequested === 'function' && window.__agyRestorePrevPageIfRequested()) {
+        return true;
+      }
       showBookshelf();
       return true;
     };
@@ -5279,6 +5285,7 @@ window.ALL_BOOKS_DATA = {};
 
     // ====== Tabs, PDF Reader, Full-Text Mode, Word-Boxing Read-Aloud & Zero-404 PDF Viewer ======
     const TOPIC_PDF_FILE_MAP = {
+      'speak_any_topic': 'PDF_Topics/24_Speak_About_Any_Topic_Audiobook.pdf',
       'data_analytics_course': 'PDF_Topics/23_Data_Analytics_Course.pdf',
       'cyber_issues': 'PDF_Topics/22_Cyber_Issues.pdf',
       'australia_news': 'PDF_Topics/21_Australia_News.pdf',
@@ -10380,6 +10387,316 @@ window.ALL_BOOKS_DATA = {};
     };
 
     loadClozeState();
+
+    // ====== Page History Stack & Back-to-Previous-Page Navigation Engine ======
+    (function initAgyPageHistoryEngine() {
+      const STORAGE_KEY_LAST_INDEX_SNAP = 'agy_last_index_page_snap_v1';
+      const STORAGE_KEY_APP_TRAIL = 'agy_app_trail_v1';
+      const MAX_HISTORY = 30;
+      const pageHistoryStack = [];
+      let navGuardDepth = 0;
+      let isRestoringFromHistory = false;
+      let hasBootedHistory = false;
+
+      function getActivePageKey() {
+        const shelf = document.getElementById('view-bookshelf');
+        if (shelf && shelf.style.display !== 'none') return 'bookshelf';
+        const tabs = ['practice', 'pdf', 'vocab', 'bookmarks', 'patterns', 'plan', 'cloze'];
+        for (const t of tabs) {
+          const el = document.getElementById('view-' + t);
+          if (el && el.style.display !== 'none') return t;
+        }
+        return 'bookshelf';
+      }
+
+      function shortBookLabel(bid) {
+        const b = (typeof BOOK_CATALOG !== 'undefined' && Array.isArray(BOOK_CATALOG))
+          ? BOOK_CATALOG.find(x => x.id === bid)
+          : null;
+        if (!b) return '書櫃跟讀';
+        const raw = (b.shortTitle || b.title || '書櫃跟讀').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+        return raw.length > 9 ? raw.slice(0, 9) + '…' : raw;
+      }
+
+      function formatSnapLabel(snap) {
+        if (!snap) return '上一頁';
+        switch (snap.page) {
+          case 'bookshelf': return '總書櫃';
+          case 'plan': return '學習計畫';
+          case 'patterns': return '1000+句型';
+          case 'cloze': return '挖空替換';
+          case 'pdf': return shortBookLabel(snap.bookId) + ' PDF';
+          case 'vocab': return '生字本';
+          case 'bookmarks': return '佳句收藏';
+          case 'practice': return shortBookLabel(snap.bookId);
+          default: return '上一頁';
+        }
+      }
+
+      function captureCurrentSnapshot() {
+        const page = getActivePageKey();
+        const snap = {
+          page,
+          bookId: (typeof activeBookId !== 'undefined' && activeBookId) ? activeBookId : '',
+          chKey: (typeof currentChapterKey !== 'undefined' && currentChapterKey) ? currentChapterKey : '',
+          sentId: (typeof currentSentence !== 'undefined' && currentSentence && currentSentence.id != null) ? Number(currentSentence.id) : null,
+          patCat: (typeof patState !== 'undefined' && patState) ? patState.cat : 'all',
+          patPage: (typeof patState !== 'undefined' && patState) ? patState.page : 1,
+          patQ: (typeof patState !== 'undefined' && patState) ? (patState.q || '') : '',
+          clzCat: (typeof clzState !== 'undefined' && clzState) ? clzState.cat : 'all',
+          clzActiveId: (typeof clzState !== 'undefined' && clzState) ? (clzState.activeId || '') : '',
+          planDay: (typeof planState !== 'undefined' && planState) ? (planState.selectedDay || '') : '',
+          scrollY: Math.round(window.scrollY || 0),
+          ts: Date.now()
+        };
+        snap.label = formatSnapLabel(snap);
+        return snap;
+      }
+
+      function isSamePageLocation(a, b) {
+        if (!a || !b) return false;
+        if (a.page !== b.page) return false;
+        if (a.page === 'practice' || a.page === 'pdf' || a.page === 'vocab' || a.page === 'bookmarks') {
+          return a.bookId === b.bookId && a.chKey === b.chKey;
+        }
+        return true;
+      }
+
+      function persistLatestIndexSnap(snap) {
+        try {
+          if (!snap) snap = captureCurrentSnapshot();
+          localStorage.setItem(STORAGE_KEY_LAST_INDEX_SNAP, JSON.stringify(snap));
+        } catch (e) {}
+      }
+
+      function recordAppTrail(appFile, label) {
+        try {
+          let trail = JSON.parse(localStorage.getItem(STORAGE_KEY_APP_TRAIL) || '[]');
+          if (!Array.isArray(trail)) trail = [];
+          const top = trail[trail.length - 1];
+          if (!top || top.app !== appFile) {
+            trail.push({ app: appFile, label: label || '', ts: Date.now() });
+            if (trail.length > 12) trail = trail.slice(-12);
+            localStorage.setItem(STORAGE_KEY_APP_TRAIL, JSON.stringify(trail));
+          } else {
+            top.label = label || top.label;
+            top.ts = Date.now();
+            localStorage.setItem(STORAGE_KEY_APP_TRAIL, JSON.stringify(trail));
+          }
+        } catch (e) {}
+      }
+
+      function updateBackButtonUI() {
+        const btn = document.getElementById('btn-page-back');
+        const lbl = document.getElementById('nav-back-label');
+        if (!btn) return;
+        if (pageHistoryStack.length > 0) {
+          const prev = pageHistoryStack[pageHistoryStack.length - 1];
+          const shortLbl = prev.label || formatSnapLabel(prev);
+          btn.style.display = 'inline-flex';
+          if (lbl) lbl.textContent = '上一頁：' + shortLbl;
+          btn.title = `回到上一個頁面「${shortLbl}」（已記錄 ${pageHistoryStack.length} 步，快捷鍵 Alt+←）`;
+        } else {
+          // Check if user came from another coach app recently
+          let prevApp = null;
+          try {
+            const trail = JSON.parse(localStorage.getItem(STORAGE_KEY_APP_TRAIL) || '[]');
+            if (Array.isArray(trail) && trail.length >= 2) {
+              const cand = trail[trail.length - 2];
+              if (cand && cand.app && cand.app !== 'index.html' && (Date.now() - (cand.ts || 0) < 4 * 3600 * 1000)) {
+                prevApp = cand;
+              }
+            }
+          } catch (e) {}
+          if (prevApp) {
+            btn.style.display = 'inline-flex';
+            if (lbl) lbl.textContent = '上一頁：' + (prevApp.label || '教練頁');
+            btn.title = `回到前次跨頁「${prevApp.label || prevApp.app}」`;
+          } else {
+            btn.style.display = 'none';
+          }
+        }
+      }
+
+      function restoreSnapshot(snap) {
+        if (!snap) return;
+        isRestoringFromHistory = true;
+        navGuardDepth++;
+        try {
+          if (snap.page === 'bookshelf') {
+            origFns.showBookshelf();
+          } else if (snap.page === 'plan') {
+            if (snap.planDay && typeof planState !== 'undefined') planState.selectedDay = snap.planDay;
+            origFns.openStudyPlan();
+            const dock = document.getElementById('bottom-dock-bar');
+            if (dock) dock.style.display = 'none';
+            document.getElementById('app-header-title').textContent = '📅 Alva 每日英語學習計畫';
+          } else if (snap.page === 'patterns') {
+            if (typeof patState !== 'undefined') {
+              patState.cat = snap.patCat || 'all';
+              patState.page = snap.patPage || 1;
+              patState.q = snap.patQ || '';
+              const qInp = document.getElementById('pat-search-input');
+              if (qInp) qInp.value = patState.q;
+            }
+            origFns.openCommonPatterns();
+            const dock = document.getElementById('bottom-dock-bar');
+            if (dock) dock.style.display = 'none';
+            document.getElementById('app-header-title').textContent = '🧩 常見 1,000+ 英文句型總庫';
+          } else if (snap.page === 'cloze') {
+            if (typeof clzState !== 'undefined') {
+              clzState.cat = snap.clzCat || 'all';
+              if (snap.clzActiveId) clzState.activeId = snap.clzActiveId;
+            }
+            origFns.openClozePractice(snap.clzCat || undefined);
+            const dock = document.getElementById('bottom-dock-bar');
+            if (dock) dock.style.display = 'none';
+            document.getElementById('app-header-title').textContent = '✍️ 挖空句型替換實戰';
+          } else {
+            const targetBook = snap.bookId || (typeof activeBookId !== 'undefined' && activeBookId) || (BOOK_CATALOG[0] && BOOK_CATALOG[0].id);
+            if (targetBook && window.ALL_BOOKS_DATA && window.ALL_BOOKS_DATA[targetBook]) {
+              origFns.openBook(targetBook);
+              if (snap.chKey && window.bookData && window.bookData[snap.chKey]) {
+                currentChapterKey = snap.chKey;
+                if (typeof renderChapters === 'function') renderChapters();
+                if (typeof renderSentenceList === 'function') renderSentenceList(false);
+                if (snap.sentId != null && typeof selectSentence === 'function') {
+                  const list = window.bookData[snap.chKey].sentences || [];
+                  const idx = list.findIndex(x => Number(x.id) === Number(snap.sentId));
+                  if (idx !== -1) selectSentence(list[idx], idx);
+                }
+              }
+            }
+            origFns.switchTab(snap.page || 'practice');
+          }
+          if (typeof snap.scrollY === 'number' && snap.scrollY > 0) {
+            setTimeout(() => window.scrollTo({ top: snap.scrollY, behavior: 'auto' }), 80);
+          }
+        } finally {
+          navGuardDepth--;
+          isRestoringFromHistory = false;
+        }
+        persistLatestIndexSnap(captureCurrentSnapshot());
+        updateBackButtonUI();
+      }
+
+      const origFns = {
+        showBookshelf: window.showBookshelf,
+        openBook: window.openBook,
+        switchTab: window.switchTab,
+        openCommonPatterns: window.openCommonPatterns,
+        openStudyPlan: window.openStudyPlan,
+        openClozePractice: window.openClozePractice,
+        openPdfReader: window.openPdfReader,
+        jumpToPatternExample: window.jumpToPatternExample
+      };
+
+      function wrapNavFn(name) {
+        const orig = origFns[name];
+        if (typeof orig !== 'function') return;
+        window[name] = function(...args) {
+          const isOuter = (navGuardDepth === 0);
+          const beforeSnap = (isOuter && hasBootedHistory && !isRestoringFromHistory) ? captureCurrentSnapshot() : null;
+          navGuardDepth++;
+          let ret;
+          try {
+            ret = orig.apply(this, args);
+          } finally {
+            navGuardDepth--;
+          }
+          if (isOuter) {
+            const afterSnap = captureCurrentSnapshot();
+            if (!hasBootedHistory) {
+              hasBootedHistory = true;
+              try { history.replaceState({ agyPageNav: true, depth: 0 }, ''); } catch (e) {}
+            } else if (!isRestoringFromHistory && beforeSnap && !isSamePageLocation(beforeSnap, afterSnap)) {
+              pageHistoryStack.push(beforeSnap);
+              if (pageHistoryStack.length > MAX_HISTORY) pageHistoryStack.shift();
+              try { history.pushState({ agyPageNav: true, depth: pageHistoryStack.length }, ''); } catch (e) {}
+            }
+            persistLatestIndexSnap(afterSnap);
+            recordAppTrail('index.html', afterSnap.label);
+            updateBackButtonUI();
+          }
+          return ret;
+        };
+      }
+
+      Object.keys(origFns).forEach(wrapNavFn);
+
+      window.goBackPrevPage = function() {
+        if (pageHistoryStack.length > 0) {
+          const prev = pageHistoryStack.pop();
+          restoreSnapshot(prev);
+          return;
+        }
+        // Fallback: return to previous cross-app page (e.g. Memory Coach or Pronunciation Coach)
+        try {
+          const trail = JSON.parse(localStorage.getItem(STORAGE_KEY_APP_TRAIL) || '[]');
+          if (Array.isArray(trail) && trail.length >= 2) {
+            const prevApp = trail[trail.length - 2];
+            if (prevApp && prevApp.app && prevApp.app !== 'index.html') {
+              trail.pop();
+              localStorage.setItem(STORAGE_KEY_APP_TRAIL, JSON.stringify(trail));
+              window.location.href = prevApp.app;
+              return;
+            }
+          }
+        } catch (e) {}
+        if (getActivePageKey() !== 'bookshelf') {
+          window.showBookshelf();
+        }
+      };
+
+      // Support iPhone Safari swipe-back & browser Back button inside the SPA!
+      window.addEventListener('popstate', function() {
+        if (pageHistoryStack.length > 0) {
+          const prev = pageHistoryStack.pop();
+          restoreSnapshot(prev);
+        }
+      });
+
+      // Keyboard shortcut: Alt + Left Arrow
+      window.addEventListener('keydown', function(e) {
+        if (e.altKey && e.key === 'ArrowLeft') {
+          e.preventDefault();
+          window.goBackPrevPage();
+        }
+      });
+
+      // Save current exact snapshot right before leaving index.html (e.g. clicking 背句教練 or 發音教練)
+      window.addEventListener('pagehide', function() {
+        if (hasBootedHistory) {
+          const snap = captureCurrentSnapshot();
+          persistLatestIndexSnap(snap);
+          recordAppTrail('index.html', snap.label);
+        }
+      });
+
+      // Restore previous index.html view when returning via index.html?restore=prev
+      window.__agyRestorePrevPageIfRequested = function() {
+        try {
+          const params = new URLSearchParams(window.location.search || '');
+          if (params.get('restore') !== 'prev') return false;
+          const raw = localStorage.getItem(STORAGE_KEY_LAST_INDEX_SNAP);
+          if (!raw) return false;
+          const snap = JSON.parse(raw);
+          if (!snap || !snap.page) return false;
+          hasBootedHistory = true;
+          if (snap.page !== 'bookshelf') {
+            pageHistoryStack.push({ page: 'bookshelf', label: '總書櫃', scrollY: 0, ts: Date.now() });
+          }
+          restoreSnapshot(snap);
+          try {
+            const cleanUrl = window.location.pathname + (window.location.hash || '');
+            history.replaceState({ agyPageNav: true, depth: pageHistoryStack.length }, '', cleanUrl);
+          } catch (e) {}
+          return true;
+        } catch (e) {
+          return false;
+        }
+      };
+    })();
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
