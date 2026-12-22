@@ -928,7 +928,7 @@
     }
 
     @media print {
-      .navbar, .main-tabs, .bottom-dock, #pdf-toolbar-card, #pdf-iframe-wrap, #view-bookshelf, #view-practice, #view-vocab, #view-bookmarks {
+      .navbar, .main-tabs, .bottom-dock, #pdf-toolbar-card, #pdf-iframe-wrap, #view-bookshelf, #view-practice, #view-vocab, #view-bookmarks, #view-chunks {
         display: none !important;
       }
       #view-pdf, #pdf-doc-container {
@@ -2456,6 +2456,335 @@
     .clz-table-row:last-child { border-bottom: none; }
     .clz-table-row:nth-child(even) { background: var(--bg-color); }
 
+
+    /* ====== Chunks Flashcards Module (#view-chunks) ====== */
+    .chk-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .chk-hero h2 { margin: 0; font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .chk-hero p { margin: 0.32rem 0 0; font-size: 0.83rem; color: #e0f2fe; line-height: 1.48; }
+
+    .chk-source-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .chk-src-btn {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 99px;
+      padding: 0.38rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chk-src-btn.active {
+      background: #ffffff;
+      color: #0f766e;
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+
+    .chk-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.65rem;
+    }
+
+    .chk-drill-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .chk-drill-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .chk-drill-pill {
+      background: var(--bg-color);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      border-radius: 99px;
+      padding: 0.32rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chk-drill-pill.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 2px 8px rgba(15,118,110,0.28);
+    }
+
+    .chk-stage-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .chk-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.25rem 1.2rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, transform 0.15s;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .chk-card.flipped {
+      border-color: #0d9488;
+      background: linear-gradient(180deg, rgba(13,148,136,0.05) 0%, var(--card-bg) 35%);
+    }
+    .chk-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .chk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .chk-prompt-chi {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+      text-align: center;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-color);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .chk-chunks-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: center;
+      align-items: stretch;
+      margin: 0.35rem 0;
+    }
+    .chk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+      user-select: none;
+      line-height: 1.35;
+    }
+    .chk-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .chk-chip:active { transform: scale(0.97); }
+    .chk-chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 900;
+      background: rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+
+    /* Color-coded semantic chunk palette */
+    .chk-c0 { background: #e0e7ff; color: #312e81; border-color: #a5b4fc; }
+    .chk-c1 { background: #ccfbf1; color: #134e4a; border-color: #5eead4; }
+    .chk-c2 { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .chk-c3 { background: #fce7f3; color: #831843; border-color: #f9a8d4; }
+    .chk-c4 { background: #ede9fe; color: #4c1d95; border-color: #c4b5fd; }
+    .chk-c5 { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
+
+    body.dark-mode .chk-c0 { background: rgba(79,70,229,0.28); color: #e0e7ff; border-color: #6366f1; }
+    body.dark-mode .chk-c1 { background: rgba(13,148,136,0.28); color: #ccfbf1; border-color: #14b8a6; }
+    body.dark-mode .chk-c2 { background: rgba(217,119,6,0.28); color: #fef3c7; border-color: #f59e0b; }
+    body.dark-mode .chk-c3 { background: rgba(219,39,119,0.28); color: #fce7f3; border-color: #ec4899; }
+    body.dark-mode .chk-c4 { background: rgba(124,58,237,0.28); color: #ede9fe; border-color: #8b5cf6; }
+    body.dark-mode .chk-c5 { background: rgba(2,132,199,0.28); color: #e0f2fe; border-color: #38bdf8; }
+
+    .chk-chip.chk-hidden {
+      background: var(--bg-color) !important;
+      color: var(--text-muted) !important;
+      border: 2px dashed var(--primary) !important;
+      min-width: 112px;
+      justify-content: center;
+      font-size: 0.86rem;
+    }
+    .chk-chip.chk-speaking {
+      background: #fef08a !important;
+      color: #1e3a8a !important;
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.32), 0 6px 16px rgba(37,99,235,0.28) !important;
+      transform: scale(1.06) !important;
+    }
+    .chk-chip.chk-wrong {
+      animation: chkShake 0.35s ease;
+      border-color: #ef4444 !important;
+      background: #fee2e2 !important;
+      color: #991b1b !important;
+    }
+    .chk-chip.chk-used {
+      opacity: 0.35;
+      pointer-events: none;
+      transform: scale(0.95);
+    }
+    @keyframes chkShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .chk-example-box {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #0d9488;
+      border-radius: 12px;
+      padding: 0.78rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .chk-example-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #0d9488;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .chk-example-eng {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+    .chk-example-chi {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .chk-mini-chunks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+    .chk-mini-chip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .chk-actions-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-color);
+    }
+    .chk-action-btn {
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.14s;
+    }
+    .chk-action-btn:hover { border-color: var(--primary); }
+    .chk-action-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chk-action-btn.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .chk-action-btn.success { background: #059669; color: #fff; border-color: #059669; }
+    .chk-action-btn.warn { background: #d97706; color: #fff; border-color: #d97706; }
+    .chk-action-btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    .chk-quiz-zone {
+      min-height: 62px;
+      padding: 0.65rem;
+      border: 2px dashed #0d9488;
+      border-radius: 14px;
+      background: rgba(13,148,136,0.05);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chk-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+    .chk-overview-item {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.65rem 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .chk-overview-item:hover { border-color: #0d9488; }
+    .chk-overview-item.active {
+      border-color: #0d9488;
+      background: rgba(13,148,136,0.1);
+    }
+
   </style>
 </head>
 <body>
@@ -2491,6 +2820,9 @@
         </button>
         <button class="icon-btn" id="btn-open-cloze-nav" onclick="openClozePractice()" style="background: linear-gradient(135deg, rgba(124,58,237,0.22), rgba(219,39,119,0.2)); border-color: rgba(167,139,250,0.45);" title="常用固定句型挖空練習：看可替換文字、意思解析、自由造句與測驗">
           <i class="fas fa-pen-to-square"></i> ✍️ 挖空替換
+        </button>
+        <button class="icon-btn" id="btn-open-chunks-nav" onclick="openChunksFlashcards()" style="background: linear-gradient(135deg, rgba(15,118,110,0.26), rgba(2,132,199,0.24)); border-color: rgba(94,234,212,0.5);" title="Chunks 語塊拆句記憶閃卡（含例句）：把句子拆解一組一組的，支援翻面、雪球堆疊與語塊拼句！">
+          <i class="fas fa-cubes"></i> 🧱 Chunks閃卡
         </button>
         <a class="icon-btn" href="sentence_memory_coach.html" style="text-decoration: none;" title="開啟英文句子脫稿記憶與簡報教練 App">
           <i class="fas fa-brain"></i> 🧠 背句教練
@@ -2586,6 +2918,9 @@
         <button type="button" id="btn-open-cloze-shelf" onclick="openClozePractice()" style="background: linear-gradient(135deg, #7c3aed, #db2777); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(124,58,237,0.32);" title="固定句型挖空替換練功：40 組高頻句型 × 160 組可替換文字與語意解析！">
           <i class="fas fa-pen-to-square"></i> ✍️ 挖空句型替換 (40組×4例)
         </button>
+        <button type="button" id="btn-open-chunks-shelf" onclick="openChunksFlashcards()" style="background: linear-gradient(135deg, #0f766e, #0284c7); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(15,118,110,0.34);" title="把英文句子拆解成一組一組語塊，以翻面閃卡、雪球堆疊與語塊重組方式快速記憶（含 50 組高頻語塊例句 + 全書櫃 27 部教材）！">
+          <i class="fas fa-cubes"></i> 🧱 Chunks 語塊閃卡 (拆句記憶)
+        </button>
         <button type="button" onclick="openGeminiAddModal(true)" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 6px rgba(79,70,229,0.28);" title="直接貼上手機 Gemini 產出的 YouTube 音樂、文章或工作講稿 JSON，立即新增到書櫃！">
           <i class="fas fa-wand-magic-sparkles"></i> 手機 Gemini 新增教材
         </button>
@@ -2618,6 +2953,9 @@
     </div>
     <div class="tab-pill" id="tab-cloze" onclick="switchTab('cloze')">
       <i class="fas fa-pen-to-square" style="color: #db2777;"></i> 挖空替換 <span class="badge-count" id="cloze-mastered-badge">0/57</span>
+    </div>
+    <div class="tab-pill" id="tab-chunks" onclick="switchTab('chunks')">
+      <i class="fas fa-cubes" style="color: #0f766e;"></i> Chunks 閃卡 <span class="badge-count" id="chunks-mastered-badge">0</span>
     </div>
     <div class="tab-pill" id="tab-pdf" onclick="switchTab('pdf')">
       <i class="fas fa-file-pdf" style="color: #dc2626;"></i> PDF 雙語講義
@@ -3112,6 +3450,129 @@
     </div>
   </div>
 
+
+  <!-- VIEW: Chunks Flashcards (#view-chunks) -->
+  <div class="container" id="view-chunks" style="display: none; grid-template-columns: minmax(0, 1fr); gap: 0.9rem;">
+    <!-- Hero & Deck Selector -->
+    <div class="chk-hero">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; flex-wrap: wrap;">
+        <div>
+          <h2><i class="fas fa-cubes"></i> 🧱 Chunks 語塊拆句記憶閃卡 (含例句)</h2>
+          <p>把長英文句子自動拆解成「一組一組好記憶的語塊（Chunks）」，搭配<strong>翻面偷看</strong>、<strong>雪球逐塊堆疊</strong>與<strong>語塊重組拼句</strong>三種閃卡記憶法，再也不必死背單字！</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+          <span class="chk-badge" id="chk-stats-pill" style="background: rgba(255,255,255,0.2); color: #fff;">✅ 已記住 0 / 0</span>
+        </div>
+      </div>
+
+      <div class="chk-source-tabs">
+        <button type="button" class="chk-src-btn active" id="btn-chk-src-book" onclick="setChunksSource('book')">
+          📚 書櫃課文拆句閃卡 (支援全 27 部教材)
+        </button>
+        <button type="button" class="chk-src-btn" id="btn-chk-src-curated" onclick="setChunksSource('curated')">
+          ⭐ 50 組高頻必背 Chunks 語塊庫 (含 100 句雙語例句)
+        </button>
+      </div>
+
+      <!-- Book Deck Controls -->
+      <div class="chk-controls-grid" id="chk-book-controls">
+        <select id="chk-book-select" class="filter-select" onchange="onChunksBookChange(this.value)" style="width: 100%; font-weight: 700;"></select>
+        <select id="chk-chap-select" class="filter-select" onchange="onChunksChapterChange(this.value)" style="width: 100%;"></select>
+        <select id="chk-filter-select" class="filter-select" onchange="rebuildChunksDeck()" style="width: 100%;">
+          <option value="all">📋 全部閃卡</option>
+          <option value="unmastered">🧠 尚未記住</option>
+          <option value="mastered">✅ 已記住</option>
+          <option value="starred">⭐ 收藏複習</option>
+        </select>
+        <input type="text" id="chk-search-input" class="search-input" placeholder="🔍 搜尋語塊、英文或中文..." oninput="rebuildChunksDeck()" style="width: 100%;">
+      </div>
+
+      <!-- Curated Deck Controls -->
+      <div class="chk-controls-grid" id="chk-curated-controls" style="display: none;">
+        <select id="chk-cat-select" class="filter-select" onchange="rebuildChunksDeck()" style="width: 100%; font-weight: 700;">
+          <option value="all">⭐ 全部分類 (50 組高頻 Chunks)</option>
+          <option value="daily">💬 日常生活道地口語 (18 組)</option>
+          <option value="work">💼 職場會議與簡報必用 (17 組)</option>
+          <option value="logic">🔗 萬用轉折與邏輯句塊 (15 組)</option>
+        </select>
+        <select id="chk-curated-filter" class="filter-select" onchange="rebuildChunksDeck()" style="width: 100%;">
+          <option value="all">📋 全部閃卡</option>
+          <option value="unmastered">🧠 尚未記住</option>
+          <option value="mastered">✅ 已記住</option>
+          <option value="starred">⭐ 收藏複習</option>
+        </select>
+        <input type="text" id="chk-curated-search" class="search-input" placeholder="🔍 搜尋高頻 Chunk 或例句..." oninput="rebuildChunksDeck()" style="width: 100%;">
+      </div>
+    </div>
+
+    <!-- Main Flashcard Stage Card -->
+    <div class="card">
+      <div class="chk-drill-bar">
+        <div class="chk-drill-pills">
+          <button type="button" class="chk-drill-pill active" id="btn-chk-drill-flip" onclick="setChunksDrillMode('flip')">🃏 翻面記憶</button>
+          <button type="button" class="chk-drill-pill" id="btn-chk-drill-snowball" onclick="setChunksDrillMode('snowball')">⛄ 雪球逐塊堆疊</button>
+          <button type="button" class="chk-drill-pill" id="btn-chk-drill-quiz" onclick="setChunksDrillMode('quiz')">🧩 語塊重組拼句</button>
+        </div>
+        <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center;">
+          <button type="button" class="speed-btn" id="btn-chk-dir" onclick="toggleChunksFrontDir()" title="切換正面提示語言">
+            🇹🇼 看中想英
+          </button>
+          <button type="button" class="speed-btn" id="btn-chk-speed" onclick="cycleChunksSpeed()" title="切換語塊發音速度">
+            🐢 0.85x
+          </button>
+          <button type="button" class="speed-btn" onclick="shuffleChunksDeck()" title="隨機洗牌考自己">
+            🔀 洗牌
+          </button>
+        </div>
+      </div>
+
+      <div class="chk-stage-wrap" id="chk-touch-stage">
+        <div id="chk-flashcard-box" class="chk-card"></div>
+
+        <!-- Audio & Navigation Bar -->
+        <div class="chk-actions-row" style="margin-top: 0.75rem; border-top: none; padding-top: 0;">
+          <button type="button" class="chk-action-btn" onclick="stepChunkCard(-1)" title="上一張閃卡 (←)">
+            <i class="fas fa-arrow-left"></i> 上一張
+          </button>
+          <button type="button" class="chk-action-btn teal" id="btn-chk-play-seq" onclick="playCurrentChunksSequentially()" title="一組一組慢慢唸給你聽，每組之間停頓並亮燈提示">
+            <i class="fas fa-layer-group"></i> 逐組慢讀
+          </button>
+          <button type="button" class="chk-action-btn primary" onclick="playCurrentChunkFullSentence()" title="流暢朗讀完整英文例句">
+            <i class="fas fa-volume-high"></i> 朗讀整句
+          </button>
+          <button type="button" class="chk-action-btn" id="btn-chk-flip-main" onclick="flipCurrentChunkCard()" title="翻面查看解答與拆解 (空白鍵)">
+            <i class="fas fa-rotate"></i> 翻面
+          </button>
+          <button type="button" class="chk-action-btn" onclick="stepChunkCard(1)" title="下一張閃卡 (→)">
+            下一張 <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Spaced Memory Rating Bar -->
+        <div class="chk-actions-row" style="margin-top: 0.5rem;">
+          <button type="button" class="chk-action-btn danger" onclick="rateCurrentChunkCard('again')" title="標記不熟並稍後再次出現">
+            😵 還不熟 (重考)
+          </button>
+          <button type="button" class="chk-action-btn warn" id="btn-chk-star" onclick="toggleStarCurrentChunkCard()" title="加入收藏清單方便重點複習">
+            ⭐ 收藏複習
+          </button>
+          <button type="button" class="chk-action-btn success" id="btn-chk-master" onclick="rateCurrentChunkCard('mastered')" title="標記已記住並自動切換下一張">
+            ✅ 已記住 (下一張)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deck Overview List -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <h3 style="margin: 0; font-size: 0.96rem;"><i class="fas fa-list-check" style="color: #0f766e;"></i> 本組 Chunks 閃卡清單 <span id="chk-deck-count-label" style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;"></span></h3>
+        <span style="font-size: 0.76rem; color: var(--text-muted);">👆 點擊任一卡片直接切換練習 ｜ 鍵盤支援 <code>←</code> <code>→</code> 切換、<code>Space</code> 翻面</span>
+      </div>
+      <div class="chk-overview-grid" id="chk-overview-list"></div>
+    </div>
+  </div>
+
   <!-- Sticky Bottom Control Dock for iPhone -->
   <div class="bottom-dock" id="bottom-dock-bar" style="display: none;">
     <div class="dock-inner">
@@ -3500,6 +3961,9 @@ window.ALL_BOOKS_DATA = {};
       if (planV) planV.style.display = 'none';
       const clzV = document.getElementById('view-cloze');
       if (clzV) clzV.style.display = 'none';
+      const chkV = document.getElementById('view-chunks');
+      if (chkV) chkV.style.display = 'none';
+      if (typeof stopChunksAudio === 'function') stopChunksAudio();
       document.getElementById('bottom-dock-bar').style.display = 'none';
       document.getElementById('btn-back-bookshelf').style.display = 'none';
       document.getElementById('btn-yt-link').style.display = 'none';
@@ -5351,6 +5815,9 @@ window.ALL_BOOKS_DATA = {};
       if (planView) planView.style.display = tab === 'plan' ? 'grid' : 'none';
       const clzView = document.getElementById('view-cloze');
       if (clzView) clzView.style.display = tab === 'cloze' ? 'grid' : 'none';
+      const chkView = document.getElementById('view-chunks');
+      if (chkView) chkView.style.display = tab === 'chunks' ? 'grid' : 'none';
+      if (tab !== 'chunks' && typeof stopChunksAudio === 'function') stopChunksAudio();
 
       if (tab === 'vocab') renderVocabView();
       if (tab === 'bookmarks') renderBookmarksView();
@@ -5358,6 +5825,7 @@ window.ALL_BOOKS_DATA = {};
       if (tab === 'patterns') initAndRenderPatternsView();
       if (tab === 'plan') initAndRenderStudyPlan();
       if (tab === 'cloze') initAndRenderClozeView();
+      if (tab === 'chunks') initAndRenderChunksView();
     };
 
     window.openPdfReader = function(targetBookId) {
@@ -11315,6 +11783,1123 @@ window.ALL_BOOKS_DATA = {};
         }
       };
     })();
+
+
+    // ====== Chunks Flashcards Engine (語塊拆句記憶閃卡 · 含例句) ======
+    const STORAGE_KEY_CHUNKS_PROG = 'agy_chunks_progress_v1';
+
+    const CURATED_CHUNKS_DATA = [
+      // --- Daily Spoken English (18) ---
+      { id: 'ck_d01', cat: 'daily', chunk: 'take it out on sb.', chi: '拿某人出氣、遷怒於某人', tip: '後面直接接人（me / him / her / your team），超常見的日常情緒溝通語塊！', examples: [
+        { eng: "Please don't take it out on me just because you had a bad day.", chi: "請不要因為你今天不順，就把氣出在我身上。" },
+        { eng: "I know you're stressed, but taking it out on Mr. Ji won't solve anything.", chi: "我知道你壓力很大，但拿季總出氣解決不了任何問題。" }
+      ]},
+      { id: 'ck_d02', cat: 'daily', chunk: 'put yourself in my shoes', chi: '換位思考、站在我的立場想想', tip: '比 think from my perspective 更道地自然，吵架或協商時極好用！', examples: [
+        { eng: "Just put yourself in my shoes for a second and you'll see why I'm upset.", chi: "只要站在我的立場想一秒鐘，你就會明白我為什麼難過。" },
+        { eng: "If you put yourself in their shoes, their decision actually makes a lot of sense.", chi: "如果你換位思考一下，他們的決定其實非常有道理。" }
+      ]},
+      { id: 'ck_d03', cat: 'daily', chunk: 'let it slide', chi: '就這樣算了、不予追究、放過這件事', tip: '口語超常用！let something slide = 睜一隻眼閉一隻眼／算了。', examples: [
+        { eng: "You only let it slide because we've been friends for years, didn't you?", chi: "你只是看在我們多年交情的面子上才算了，對吧？" },
+        { eng: "I can let it slide this once, but please don't let it happen again.", chi: "這次我可以就這樣算了，但請別再讓這種事發生了。" }
+      ]},
+      { id: 'ck_d04', cat: 'daily', chunk: 'work it out', chi: '一起想辦法解決、磨合好', tip: '無論是感情問題還是工作難題，都可以說 We will work it out together.', examples: [
+        { eng: "Whatever happens in the future, we'll work it out together.", chi: "不管未來發生什麼事，我們都會一起想辦法解決。" },
+        { eng: "Don't worry too much—give us a day and we'll work it out.", chi: "別太擔心，給我們一天時間，我們會搞定的。" }
+      ]},
+      { id: 'ck_d05', cat: 'daily', chunk: 'brush sb. off', chi: '敷衍打發某人、冷淡迴避', tip: '形容對方隨便應付你、不想認真面對你。', examples: [
+        { eng: "Are you seriously trying to brush me off with a few hundred dollars?", chi: "你該不會真的想拿幾百塊就打發我吧？" },
+        { eng: "Every time I ask about the schedule, he just brushes me off.", chi: "每次我問起時程，他就只是隨便敷衍我。" }
+      ]},
+      { id: 'ck_d06', cat: 'daily', chunk: 'get to the bottom of', chi: '查明真相、追根究底找出原因', tip: '遇到系統異常或誤會時，非常帥氣又有行動力的表達！', examples: [
+        { eng: "Don't panic—I promise I'll get to the bottom of this today.", chi: "別慌，我保證今天一定把這件事查個水落石出。" },
+        { eng: "We need to get to the bottom of why the orders got stuck in SAP.", chi: "我們必須追根究底找出訂單卡在 SAP 的真正原因。" }
+      ]},
+      { id: 'ck_d07', cat: 'daily', chunk: 'that works for me', chi: '我都可以、這個安排對我沒問題', tip: '約時間、談方案時，比 OK 更自然道地的母語回答！', examples: [
+        { eng: "Tuesday at ten o'clock? Sure, that works for me.", chi: "週二早上十點嗎？沒問題，我都可以。" },
+        { eng: "If you prefer to start with a small pilot, that works for me too.", chi: "如果你傾向先做小規模試行，對我來說也完全沒問題。" }
+      ]},
+      { id: 'ck_d08', cat: 'daily', chunk: 'figure out', chi: '搞清楚、想出辦法、弄明白', tip: '比 understand / solve 更口語萬用！I am figuring this out step by step.', examples: [
+        { eng: "Instead of saying I can't do this, say I'm figuring it out step by step.", chi: "別說「我做不到」，改說「我正在一步步想辦法搞定」。" },
+        { eng: "I still haven't figured out what to say when I see him tomorrow.", chi: "我還沒想好明天見到他時該說些什麼。" }
+      ]},
+      { id: 'ck_d09', cat: 'daily', chunk: 'read too much into', chi: '過度解讀、想太多', tip: 'Don\'t read too much into it. = 別想太多、別過度腦補！', examples: [
+        { eng: "He was just busy today, so don't read too much into his short reply.", chi: "他今天只是太忙了，別過度解讀他簡短的回覆。" },
+        { eng: "Isn't she afraid you'll read too much into it if she leaves you outside?", chi: "她把你留在外面，難道不怕你想太多嗎？" }
+      ]},
+      { id: 'ck_d10', cat: 'daily', chunk: 'take back what I said', chi: '收回我剛剛說的話', tip: '吵架冷靜下來道歉時最真誠的表達。', examples: [
+        { eng: "I spoke too harshly earlier, and I take back what I said.", chi: "我剛才語氣太重了，我收回我說過的話。" },
+        { eng: "You don't have to take any of that back—I know you didn't mean it.", chi: "你不用收回那些話，我知道你不是故意的。" }
+      ]},
+      { id: 'ck_d11', cat: 'daily', chunk: 'have nothing to lose', chi: '沒什麼好損失的、試試無妨', tip: '鼓勵自己或別人放手一試的黃金語塊。', examples: [
+        { eng: "It costs nothing to ask, and you really have nothing to lose.", chi: "問一下不用錢，而且你真的沒什麼好損失的。" },
+        { eng: "Why not apply for the project? You've got nothing to lose.", chi: "何不申請這個專案呢？試試看又沒損失。" }
+      ]},
+      { id: 'ck_d12', cat: 'daily', chunk: 'give sb. a hard time', chi: '為難某人、找某人麻煩', tip: '也可指開玩笑捉弄人，視語氣而定。', examples: [
+        { eng: "Did someone give you a hard time at the meeting today?", chi: "今天開會時是不是有人故意為難你了？" },
+        { eng: "Come on, stop giving me a hard time—I already said I was sorry.", chi: "拜託別再為難我了，我已經道過歉了。" }
+      ]},
+      { id: 'ck_d13', cat: 'daily', chunk: 'make a point of doing', chi: '特地／刻意去做某事', tip: '強調「特別放在心上、一定做到」。', examples: [
+        { eng: "I make a point of practicing spoken English for ten minutes every morning.", chi: "我每天早上都會特地撥出十分鐘練習英文口說。" },
+        { eng: "She made a point of thanking everyone who supported the project.", chi: "她特地向每一位支援這個專案的人表達了感謝。" }
+      ]},
+      { id: 'ck_d14', cat: 'daily', chunk: 'end up doing', chi: '最後竟然…、最終落得…', tip: '口語敘事神句！後面動詞記得加 -ing。', examples: [
+        { eng: "We planned a quick chat, but we ended up talking for two hours.", chi: "我們原本只打算聊一下，結果最後聊了兩個小時。" },
+        { eng: "If we don't test it first, we might end up fixing errors all week.", chi: "如果不先測試，我們最後可能整週都在修錯誤。" }
+      ]},
+      { id: 'ck_d15', cat: 'daily', chunk: 'get going / head out', chi: '動身、先走了、準備出門', tip: '結束聚會或會議時，比 I have to leave now 更自然親切！', examples: [
+        { eng: "It's getting late, so I should probably get going.", chi: "時間不早了，我大概得先走了。" },
+        { eng: "I'm heading out now—my family is still waiting for me at home.", chi: "我現在要出發回家了，家人還在家裡等我。" }
+      ]},
+      { id: 'ck_d16', cat: 'daily', chunk: 'run into sb.', chi: '巧遇、不期而遇', tip: '強調沒有約好、偶然碰見。', examples: [
+        { eng: "Guess who I just ran into at the coffee shop downstairs!", chi: "猜猜我剛才在樓下咖啡廳巧遇誰了！" },
+        { eng: "If you run into any issues with the new tool, just let me know.", chi: "如果你使用新工具時遇到任何問題，隨時告訴我。" }
+      ]},
+      { id: 'ck_d17', cat: 'daily', chunk: 'put up with', chi: '忍受、容忍（討厭的事或人）', tip: '比 tolerate 更道地，口語頻率極高！', examples: [
+        { eng: "I don't know how you can put up with such a noisy office every day.", chi: "我真不知道你怎麼能每天忍受這麼吵的辦公室。" },
+        { eng: "Nobody should have to put up with disrespect at work.", chi: "沒有人應該在職場上忍受不被尊重的對待。" }
+      ]},
+      { id: 'ck_d18', cat: 'daily', chunk: 'might as well', chi: '乾脆、不妨就…吧', tip: '表達「既然都這樣了，不如順便做某事」。', examples: [
+        { eng: "Since we're already here, we might as well grab dinner together.", chi: "既然我們人都在這裡了，乾脆一起吃個晚餐吧。" },
+        { eng: "If we're updating the file anyway, we might as well clean up the format.", chi: "反正都要更新這份檔案了，我們不妨順便整理一下格式。" }
+      ]},
+
+      // --- Workplace & Presentation Chunks (17) ---
+      { id: 'ck_w01', cat: 'work', chunk: 'walk you through', chi: '帶你一步步了解／講解細節', tip: '簡報與 Demo 開場神句！比 explain 更有引導感與專業度。', examples: [
+        { eng: "Now, let me walk you through the details of our automation plan.", chi: "現在，讓我帶您一步步了解我們自動化計畫的細節。" },
+        { eng: "I'd be happy to walk you through how the new dashboard works.", chi: "我很樂意帶您實際操作一次新儀表板的運作方式。" }
+      ]},
+      { id: 'ck_w02', cat: 'work', chunk: 'room for improvement', chi: '還有改善的空間', tip: '先肯定現有成果，再帶出新提案的經典商務語塊！', examples: [
+        { eng: "These tools have already saved us time, but there's still room for improvement.", chi: "這些工具已經為我們省了不少時間，但仍有進一步改善的空間。" },
+        { eng: "The current process works well, yet we see clear room for improvement.", chi: "目前的流程運作順暢，但我們仍看到明顯的優化空間。" }
+      ]},
+      { id: 'ck_w03', cat: 'work', chunk: 'on the same page', chi: '達成共識、資訊同步一致', tip: '跨部門開會確認彼此理解一致時必用！', examples: [
+        { eng: "Before we start the new process, let's make sure everyone is on the same page.", chi: "在啟動新流程之前，讓我們先確保大家都有共識。" },
+        { eng: "Thanks for the quick summary—now the whole team is on the same page.", chi: "謝謝你的快速摘要，現在整個團隊的資訊都同步了。" }
+      ]},
+      { id: 'ck_w04', cat: 'work', chunk: 'keep sb. in the loop', chi: '讓某人隨時掌握最新進度', tip: '寫 Email 或向主管匯報時超加分的地道說法！', examples: [
+        { eng: "Please keep me in the loop if there are any changes to the schedule.", chi: "如果時程有任何變動，請隨時讓我知道最新進度。" },
+        { eng: "I'll send a weekly update every Friday to keep management in the loop.", chi: "我每週五都會發一份週報，讓管理層隨時掌握狀況。" }
+      ]},
+      { id: 'ck_w05', cat: 'work', chunk: 'follow up on', chi: '追蹤、跟進（任務／問題／進度）', tip: '記得介系詞用 on！follow up on open tasks。', examples: [
+        { eng: "These automated reminders help everyone follow up on open tasks more consistently.", chi: "這些自動提醒能幫助大家更一致地追蹤未結案件。" },
+        { eng: "I've assigned Andy to follow up on the QN status and update us regularly.", chi: "我已指派 Andy 負責追蹤 QN 狀態並定期向我們回報。" }
+      ]},
+      { id: 'ck_w06', cat: 'work', chunk: 'take ownership of', chi: '主動承擔責任、展現當責精神', tip: '外商績效考核與提名優秀員工時最受重視的核心詞彙！', examples: [
+        { eng: "She's taken a lot of ownership and has been very supportive of the team.", chi: "她展現了高度的當責精神，並且非常支援團隊夥伴。" },
+        { eng: "Each region can take ownership of its own data while syncing to one master file.", chi: "各區域可以自主管理自身資料，同時同步至同一份主檔。" }
+      ]},
+      { id: 'ck_w07', cat: 'work', chunk: 'clarify one thing', chi: '釐清確認一件事', tip: '在會議中禮貌提問、釐清風險或權責時的完美切入句！', examples: [
+        { eng: "I'd like to clarify one thing: does this change apply to all R-parts?", chi: "我想先釐清一件事：這項變更適用於所有的 R-parts 嗎？" },
+        { eng: "Just to clarify one thing before we wrap up, who will handle the approval?", chi: "在結束前確認一下，最後的核准會由誰來負責？" }
+      ]},
+      { id: 'ck_w08', cat: 'work', chunk: 'start with a pilot', chi: '先從小規模先導試行開始', tip: '面對高風險流程變更時，最顯現資深主管思維的穩健提案語塊！', examples: [
+        { eng: "I'd prefer to complete SAP testing first and then start with one or two parts as a pilot.", chi: "我傾向先完成 SAP 測試，再挑選一兩個料號作為先導試行。" },
+        { eng: "Let's start with a small pilot next month so we can catch issues early.", chi: "我們下個月先做小規模試點，這樣可以提早發現問題。" }
+      ]},
+      { id: 'ck_w09', cat: 'work', chunk: 'proactively identify issues', chi: '主動提前辨識問題', tip: '展現「從被動救火轉為主動預防」的升級價值！', examples: [
+        { eng: "Our goal is to develop a dashboard that can proactively identify issues requiring action.", chi: "我們的目標是開發一套能主動辨識待處理異常的儀表板。" },
+        { eng: "By checking the metrics daily, we can proactively identify issues before they escalate.", chi: "透過每天檢視指標，我們能在問題擴大前就主動發現。" }
+      ]},
+      { id: 'ck_w10', cat: 'work', chunk: 'reduce repetitive manual work', chi: '減少重複性人工作業', tip: '自動化簡報最核心的效益亮點句塊！', examples: [
+        { eng: "I've developed several tools to help our team reduce repetitive manual work.", chi: "我開發了多項工具，協助團隊減少重複性的人工作業。" },
+        { eng: "Automating daily reports helps reduce repetitive manual work and human errors.", chi: "將日常報表自動化有助於減少重複勞務與人為失誤。" }
+      ]},
+      { id: 'ck_w11', cat: 'work', chunk: 'spend more time on higher-value tasks', chi: '把更多時間花在更高價值的任務上', tip: '把「省時間」昇華為「創造高價值」的必勝簡報金句！', examples: [
+        { eng: "My goal is to help the team spend more time on higher-value tasks.", chi: "我的目標是讓團隊能把更多時間投入在更高價值的任務上。" },
+        { eng: "Once routine checks are automated, we can spend more time on higher-value tasks.", chi: "一旦例行核對自動化，我們就能專注在更有價值的任務。" }
+      ]},
+      { id: 'ck_w12', cat: 'work', chunk: 'get back to you', chi: '稍後回覆你、確認後再告訴你', tip: '會議當下不確定答案時，最專業從容的緩衝說法！', examples: [
+        { eng: "Let me double-check the exact numbers and get back to you by tomorrow.", chi: "讓我再次核對確切數字，明天前一定回覆您。" },
+        { eng: "That's a great question—I'll check with Purchasing and get back to you.", chi: "這是個好問題，我向採購部門確認後再回覆您。" }
+      ]},
+      { id: 'ck_w13', cat: 'work', chunk: 'from scratch', chi: '從零開始、從頭打造', tip: '形容從無到有建立工具、流程或簡報。', examples: [
+        { eng: "Instead of building everything from scratch, we can connect our existing macros.", chi: "與其全部從零打造，我們可以直接整合現有的巨集工具。" },
+        { eng: "She learned Python and built the entire extraction tool from scratch.", chi: "她自學 Python，並從零開始打造了整套資料擷取工具。" }
+      ]},
+      { id: 'ck_w14', cat: 'work', chunk: 'catch up on', chi: '趕上進度、處理積壓的工作或郵件', tip: '行程規劃或出差開會時非常道地的口語！', examples: [
+        { eng: "After these meetings, we'll have an hour of free time so everyone can catch up on emails.", chi: "這些會議結束後，我們會留一小時空檔讓大家處理積壓郵件。" },
+        { eng: "I took Friday afternoon to catch up on all the documentation.", chi: "我利用週五下午把積壓的文件進度都補齊了。" }
+      ]},
+      { id: 'ck_w15', cat: 'work', chunk: 'make sense', chi: '合理、有道理、聽得懂', tip: '開會確認對方聽懂：Does that make sense?；表示認同：That makes total sense!', examples: [
+        { eng: "Testing the new process in SAP before shipping real parts makes total sense.", chi: "在實際出貨前先在 SAP 測試新流程，這完全合理。" },
+        { eng: "I just walked through the three rules—does everything make sense so far?", chi: "我剛剛說明了這三條規則，到目前為止大家都能理解嗎？" }
+      ]},
+      { id: 'ck_w16', cat: 'work', chunk: 'touch base', chi: '簡短聯絡一下、對焦一下近況', tip: '輕鬆專業的職場用語，常用於約短會或寫追蹤信。', examples: [
+        { eng: "Let's touch base next Monday to review the pilot results.", chi: "我們下週一簡單碰個面，對焦一下試點測試的結果吧。" },
+        { eng: "I'm just writing to touch base on the nomination form.", chi: "我寫信是想簡單確認一下提名表的進度。" }
+      ]},
+      { id: 'ck_w17', cat: 'work', chunk: 'be happy to take any questions', chi: '很樂意回答各位的任何問題', tip: '英文簡報結尾最自然大方的收尾語塊！', examples: [
+        { eng: "Thank you for your time—I'd be happy to take any questions or hear your feedback.", chi: "感謝各位的時間，我很樂意回答任何問題或聽取您的回饋。" },
+        { eng: "That's our FY27 roadmap, and I'm happy to take any questions now.", chi: "以上就是我們的 FY27 藍圖，現在歡迎大家提問。" }
+      ]},
+
+      // --- Transitions & Logic Chunks (15) ---
+      { id: 'ck_l01', cat: 'logic', chunk: 'as far as I know', chi: '據我所知', tip: '發表資訊時保留適度彈性，不會把話說死！', examples: [
+        { eng: "As far as I know, all team members have completed their course selections.", chi: "據我所知，所有團隊成員都已經完成選課了。" },
+        { eng: "As far as I know, the system update won't affect our daily report.", chi: "據我所知，這次系統更新不會影響我們的日常報表。" }
+      ]},
+      { id: 'ck_l02', cat: 'logic', chunk: 'in the long run', chi: '從長遠來看', tip: '說服主管投資時間做自動化或學習新技能時的絕佳語塊！', examples: [
+        { eng: "Building this interface takes effort now, but it will save huge time in the long run.", chi: "現在打造這個介面雖然花心力，但從長遠來看能省下大量時間。" },
+        { eng: "Practicing ten minutes every day beats cramming in the long run.", chi: "從長遠來看，每天練十分鐘遠勝於臨時抱佛腳。" }
+      ]},
+      { id: 'ck_l03', cat: 'logic', chunk: 'instead of doing', chi: '與其…不如…、而不是…', tip: '簡報做「舊做法 vs. 新做法」對比時超好用！記得 of 後面接 V-ing。', examples: [
+        { eng: "Instead of switching between separate tools, we can complete the process in one interface.", chi: "與其在好幾個獨立工具間切換，我們可以在單一介面完成流程。" },
+        { eng: "Instead of waiting until problems become urgent, we can spot them early.", chi: "與其等到問題變得緊急才處理，我們可以提早發現。" }
+      ]},
+      { id: 'ck_l04', cat: 'logic', chunk: 'it depends on', chi: '這取決於…、要看…而定', tip: '回答開放式問題時最萬用的開場語塊！', examples: [
+        { eng: "Whether an email should be formal or friendly depends on who you're writing to.", chi: "電子郵件該正式還是親切，取決於你的收件對象是誰。" },
+        { eng: "The repair cycle time depends on which vendor has available capacity.", chi: "維修週期時間取決於哪家供應商目前有產能。" }
+      ]},
+      { id: 'ck_l05', cat: 'logic', chunk: 'when it comes to', chi: '一提到…、說到…', tip: '自然切換話題的神級轉場塊，後面可接名詞或 V-ing！', examples: [
+        { eng: "When it comes to learning English, consistency matters more than speed.", chi: "說到學英文，持之以恆比速度更重要。" },
+        { eng: "When it comes to SAP setup, we always want to test before going live.", chi: "一提到 SAP 設定，我們總是希望在上線前先測試完畢。" }
+      ]},
+      { id: 'ck_l06', cat: 'logic', chunk: 'not only ... but also', chi: '不僅…而且還…', tip: '強調雙重價值的經典結構！', examples: [
+        { eng: "The tool shows not only which SA is available, but also why an SA isn't available.", chi: "這套工具不僅顯示哪份 SA 可用，也說明為什麼不可用。" },
+        { eng: "Good self-talk not only boosts confidence, but also improves daily execution.", chi: "正向自我對話不僅提升自信，也能增強日常執行力。" }
+      ]},
+      { id: 'ck_l07', cat: 'logic', chunk: 'as long as', chi: '只要…（就…）', tip: '表達前提條件，口語出現頻率極高！', examples: [
+        { eng: "As long as you keep showing up for two minutes a day, you're making progress.", chi: "只要你每天持續出現練習兩分鐘，你就在不斷進步。" },
+        { eng: "As long as the table is set up correctly, the SO will be created automatically.", chi: "只要這張表格設定正確，SO 就會自動建立。" }
+      ]},
+      { id: 'ck_l08', cat: 'logic', chunk: 'even though', chi: '即使、儘管', tip: '引導讓步子句，語氣自然流暢。', examples: [
+        { eng: "Even though these seem like small improvements, together they save a lot of time.", chi: "儘管這些看起來都是小改善，但累積起來能省下非常多時間。" },
+        { eng: "Even though you feel nervous at first, speaking aloud gets easier with practice.", chi: "即使一開始會覺得緊張，開口說英文只要多練習就會越來越輕鬆。" }
+      ]},
+      { id: 'ck_l09', cat: 'logic', chunk: 'the reason is that', chi: '原因是…', tip: '清楚交代背後原因，讓口說邏輯井然有序！', examples: [
+        { eng: "The reason is that each region has slightly different SAP requirements.", chi: "原因是每個區域的 SAP 規範都略有不同。" },
+        { eng: "The reason it took so long is that returning traffic overwhelmed the servers.", chi: "之所以花這麼久，是因為湧回的流量讓伺服器不堪負荷。" }
+      ]},
+      { id: 'ck_l10', cat: 'logic', chunk: 'on the other hand', chi: '另一方面', tip: '提出正反兩面觀點時的標準轉折塊。', examples: [
+        { eng: "The outage was stressful; on the other hand, unplugging gave people a mental break.", chi: "系統當機令人焦慮；但另一方面，暫時斷網也讓大家獲得心靈喘息。" },
+        { eng: "Excel macros are fast; on the other hand, Python gives us a cleaner interface.", chi: "Excel 巨集很快；但另一方面，Python 能提供更簡潔的介面。" }
+      ]},
+      { id: 'ck_l11', cat: 'logic', chunk: 'in other words', chi: '換句話說', tip: '用來白話總結複雜概念，聽眾瞬間聽懂！', examples: [
+        { eng: "In other words, we want to move from manual tracking to proactive monitoring.", chi: "換句話說，我們想從人工追蹤邁向主動預警監控。" },
+        { eng: "In other words, you don't need hours a day—you just need a better system.", chi: "換句話說，你不需要每天苦讀好幾小時，只需要更好的系統。" }
+      ]},
+      { id: 'ck_l12', cat: 'logic', chunk: 'to be honest', chi: '老實說、坦白講', tip: '日常聊天與 1-on-1 談話中最能拉近距離的開場塊！', examples: [
+        { eng: "To be honest, I was a little worried about the impact at first.", chi: "老實說，一開始我對這項影響有點擔心。" },
+        { eng: "To be honest, breaking long sentences into chunks makes memorizing much easier.", chi: "坦白說，把長句拆成語塊真的讓記憶輕鬆多了。" }
+      ]},
+      { id: 'ck_l13', cat: 'logic', chunk: 'at the end of the day', chi: '說到底、歸根究柢', tip: '用來做核心結論的超道地母語片語！', examples: [
+        { eng: "At the end of the day, our priority is making each tool practical for the team.", chi: "歸根究柢，我們的首要目標是讓每個工具都對團隊真正實用。" },
+        { eng: "At the end of the day, clear communication prevents most misunderstandings.", chi: "說到底，清晰的溝通能避免絕大多數的誤會。" }
+      ]},
+      { id: 'ck_l14', cat: 'logic', chunk: 'no matter what / how', chi: '無論如何、不管…', tip: '展現決心或強調不變原則。', examples: [
+        { eng: "No matter how busy the week gets, try not to miss two days in a row.", chi: "不管這週有多忙，盡量不要連續兩天中斷練習。" },
+        { eng: "No matter what challenges come up, we'll handle them step by step.", chi: "無論遇到什麼挑戰，我們都會一步一步穩健解決。" }
+      ]},
+      { id: 'ck_l15', cat: 'logic', chunk: 'that being said', chi: '話雖如此、不過即便如此', tip: '高階商務轉折語塊，比 but 更優雅有說服力！', examples: [
+        { eng: "The first version works well; that being said, we can make it much smoother.", chi: "第一版運作良好；話雖如此，我們還能讓它更加流暢。" },
+        { eng: "AI tools are helpful; that being said, human judgment is still essential.", chi: "AI 工具很有幫助；但話雖如此，人類的判斷依然不可或缺。" }
+      ]}
+    ];
+
+    let chunksState = {
+      source: 'book',       // 'book' | 'curated'
+      drillMode: 'flip',    // 'flip' | 'snowball' | 'quiz'
+      frontDir: 'chi',      // 'chi' (看中想英) | 'eng' (看英拆解)
+      speed: 0.85,
+      bookId: '',
+      chapKey: '',
+      deck: [],
+      idx: 0,
+      flipped: false,
+      peekedSet: {},
+      snowballStep: 1,
+      snowballPlaying: false,
+      seqPlaying: false,
+      quizShuffled: [],
+      quizPicked: [],
+      quizDone: false,
+      progress: {}          // { cardId: { mastered: bool, starred: bool } }
+    };
+    let chkAudioTimer = null;
+
+    function loadChunksProgress() {
+      try {
+        chunksState.progress = JSON.parse(localStorage.getItem(STORAGE_KEY_CHUNKS_PROG) || '{}');
+      } catch (e) {
+        chunksState.progress = {};
+      }
+    }
+
+    function saveChunksProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHUNKS_PROG, JSON.stringify(chunksState.progress));
+      } catch (e) {}
+      updateChunksBadges();
+    }
+
+    function stopChunksAudio() {
+      if (chkAudioTimer) {
+        clearTimeout(chkAudioTimer);
+        chkAudioTimer = null;
+      }
+      chunksState.seqPlaying = false;
+      chunksState.snowballPlaying = false;
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.chk-speaking').forEach(el => el.classList.remove('chk-speaking'));
+      const seqBtn = document.getElementById('btn-chk-play-seq');
+      if (seqBtn) seqBtn.innerHTML = '<i class="fas fa-layer-group"></i> 逐組慢讀';
+      const sbBtn = document.getElementById('btn-chk-sb-auto');
+      if (sbBtn) sbBtn.innerHTML = '<i class="fas fa-play"></i> 自動雪球連播';
+    }
+
+    // Smart Linguistic Sentence -> Chunks Splitter (把英文句子自動拆解成一組一組自然語塊)
+    window.splitSentenceIntoChunks = function(sentence) {
+      const clean = (sentence || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const words = clean.split(' ');
+      if (words.length <= 4) return [clean];
+
+      // Step 1: Split on strong punctuation boundaries first (, ; : — – . ? !)
+      const punctSegs = [];
+      let buf = [];
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        buf.push(w);
+        const endsPunct = /[,;:—–.?!]["'\)]?$/.test(w);
+        if (endsPunct && i < words.length - 1) {
+          punctSegs.push(buf.join(' '));
+          buf = [];
+        }
+      }
+      if (buf.length) punctSegs.push(buf.join(' '));
+
+      // Step 2: Further split any long segment (> 5 words) at natural clause/preposition boundaries
+      const BREAK_BEFORE = new Set([
+        'because', 'although', 'though', 'while', 'when', 'whenever', 'where', 'if',
+        'unless', 'until', 'before', 'after', 'since', 'whether', 'whereas', 'however',
+        'but', 'so', 'yet', 'and', 'or', 'that', 'which', 'who', 'whose',
+        'to', 'for', 'with', 'without', 'about', 'from', 'into', 'onto', 'through',
+        'between', 'during', 'instead', 'according', 'including', 'except', 'against',
+        'across', 'under', 'over', 'within', 'behind', 'beyond', 'around', 'toward', 'towards'
+      ]);
+
+      const refined = [];
+      punctSegs.forEach(seg => {
+        const sw = seg.split(' ');
+        if (sw.length <= 5) {
+          refined.push(seg);
+          return;
+        }
+        let cur = [];
+        for (let i = 0; i < sw.length; i++) {
+          const w = sw[i];
+          const wLow = w.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+          const remaining = sw.length - i;
+          // Break before natural conjunction/preposition if current chunk already has >= 3 words and remaining >= 2 words
+          if (cur.length >= 3 && remaining >= 2 && BREAK_BEFORE.has(wLow)) {
+            refined.push(cur.join(' '));
+            cur = [w];
+          } else if (cur.length >= 6 && remaining >= 3) {
+            // Soft balance break if a clause is very long without prepositions
+            refined.push(cur.join(' '));
+            cur = [w];
+          } else {
+            cur.push(w);
+          }
+        }
+        if (cur.length) refined.push(cur.join(' '));
+      });
+
+      // Step 3: Merge tiny orphan fragments (1 word, or 2 tiny function words) with neighbor
+      const merged = [];
+      for (let i = 0; i < refined.length; i++) {
+        const seg = refined[i].trim();
+        if (!seg) continue;
+        const wc = seg.split(' ').length;
+        if (merged.length > 0 && (wc === 1 || (wc === 2 && seg.length <= 7 && merged[merged.length - 1].split(' ').length <= 4))) {
+          merged[merged.length - 1] += ' ' + seg;
+        } else {
+          merged.push(seg);
+        }
+      }
+      if (merged.length > 1 && merged[0].split(' ').length === 1) {
+        merged[1] = merged[0] + ' ' + merged[1];
+        merged.shift();
+      }
+      return merged;
+    };
+
+    function escapeHtmlChk(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.openChunksFlashcards = function(preferSource) {
+      stopAllAudio();
+      stopChunksAudio();
+      loadChunksProgress();
+      if (preferSource) chunksState.source = preferSource;
+
+      const shelf = document.getElementById('view-bookshelf');
+      if (shelf && shelf.style.display !== 'none') {
+        shelf.style.display = 'none';
+        document.getElementById('main-tabs-bar').style.display = 'flex';
+        document.getElementById('btn-back-bookshelf').style.display = 'inline-flex';
+        document.getElementById('bottom-dock-bar').style.display = 'none';
+        document.getElementById('btn-yt-link').style.display = 'none';
+        document.getElementById('btn-open-add').style.display = 'none';
+        document.getElementById('app-header-title').textContent = '🧱 Chunks 語塊閃卡';
+      }
+      switchTab('chunks');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.initAndRenderChunksView = function() {
+      loadChunksProgress();
+      populateChunksBookSelectors();
+      syncChunksSourceUI();
+      rebuildChunksDeck(true);
+    };
+
+    function populateChunksBookSelectors() {
+      const bookSel = document.getElementById('chk-book-select');
+      const chapSel = document.getElementById('chk-chap-select');
+      if (!bookSel || !chapSel) return;
+
+      const catalog = (typeof BOOK_CATALOG !== 'undefined' && BOOK_CATALOG.length > 0) ? BOOK_CATALOG : [];
+      if (!chunksState.bookId || !catalog.some(b => b.id === chunksState.bookId)) {
+        chunksState.bookId = (typeof activeBookId !== 'undefined' && catalog.some(b => b.id === activeBookId))
+          ? activeBookId
+          : (catalog[0] ? catalog[0].id : '');
+      }
+
+      bookSel.innerHTML = '';
+      catalog.forEach((b, i) => {
+        const opt = document.createElement('option');
+        opt.value = b.id;
+        opt.textContent = `📚 ${String(i + 1).padStart(2, '0')}. ${b.shortTitle || b.title}`;
+        if (b.id === chunksState.bookId) opt.selected = true;
+        bookSel.appendChild(opt);
+      });
+
+      const bData = (window.ALL_BOOKS_DATA && window.ALL_BOOKS_DATA[chunksState.bookId]) || window.bookData || {};
+      const chKeys = Object.keys(bData);
+      if (!chunksState.chapKey || !bData[chunksState.chapKey]) {
+        chunksState.chapKey = (chunksState.bookId === activeBookId && currentChapterKey && bData[currentChapterKey])
+          ? currentChapterKey
+          : (chKeys[0] || '');
+      }
+
+      chapSel.innerHTML = '';
+      chKeys.forEach((k, i) => {
+        const ch = bData[k];
+        const cnt = (ch && ch.sentences) ? ch.sentences.length : 0;
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = `[${i + 1}/${chKeys.length}] ${ch.title || k} (${cnt}句)`;
+        if (k === chunksState.chapKey) opt.selected = true;
+        chapSel.appendChild(opt);
+      });
+    }
+
+    function syncChunksSourceUI() {
+      const isBook = chunksState.source === 'book';
+      const btnB = document.getElementById('btn-chk-src-book');
+      const btnC = document.getElementById('btn-chk-src-curated');
+      const ctrlB = document.getElementById('chk-book-controls');
+      const ctrlC = document.getElementById('chk-curated-controls');
+      if (btnB) btnB.classList.toggle('active', isBook);
+      if (btnC) btnC.classList.toggle('active', !isBook);
+      if (ctrlB) ctrlB.style.display = isBook ? 'grid' : 'none';
+      if (ctrlC) ctrlC.style.display = isBook ? 'none' : 'grid';
+    }
+
+    window.setChunksSource = function(src) {
+      stopChunksAudio();
+      chunksState.source = src;
+      syncChunksSourceUI();
+      rebuildChunksDeck(false);
+    };
+
+    window.onChunksBookChange = function(bid) {
+      stopChunksAudio();
+      chunksState.bookId = bid;
+      chunksState.chapKey = '';
+      populateChunksBookSelectors();
+      rebuildChunksDeck(false);
+    };
+
+    window.onChunksChapterChange = function(ck) {
+      stopChunksAudio();
+      chunksState.chapKey = ck;
+      rebuildChunksDeck(false);
+    };
+
+    window.setChunksDrillMode = function(mode) {
+      stopChunksAudio();
+      chunksState.drillMode = mode;
+      ['flip', 'snowball', 'quiz'].forEach(m => {
+        const el = document.getElementById('btn-chk-drill-' + m);
+        if (el) el.classList.toggle('active', m === mode);
+      });
+      resetActiveChunkCardState();
+      renderActiveChunkCard();
+    };
+
+    window.toggleChunksFrontDir = function() {
+      chunksState.frontDir = chunksState.frontDir === 'chi' ? 'eng' : 'chi';
+      const btn = document.getElementById('btn-chk-dir');
+      if (btn) btn.textContent = chunksState.frontDir === 'chi' ? '🇹🇼 看中想英' : '🇬🇧 看英語塊';
+      resetActiveChunkCardState();
+      renderActiveChunkCard();
+    };
+
+    window.cycleChunksSpeed = function() {
+      const speeds = [0.7, 0.85, 1.0];
+      const nextIdx = (speeds.indexOf(chunksState.speed) + 1) % speeds.length;
+      chunksState.speed = speeds[nextIdx];
+      const btn = document.getElementById('btn-chk-speed');
+      if (btn) btn.textContent = (chunksState.speed <= 0.75 ? '🐌 ' : (chunksState.speed < 1 ? '🐢 ' : '⚡ ')) + chunksState.speed + 'x';
+    };
+
+    window.shuffleChunksDeck = function() {
+      stopChunksAudio();
+      for (let i = chunksState.deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = chunksState.deck[i];
+        chunksState.deck[i] = chunksState.deck[j];
+        chunksState.deck[j] = tmp;
+      }
+      chunksState.idx = 0;
+      resetActiveChunkCardState();
+      renderActiveChunkCard();
+      renderChunksOverviewList();
+    };
+
+    window.rebuildChunksDeck = function(preserveIdx = false) {
+      stopChunksAudio();
+      const cards = [];
+
+      if (chunksState.source === 'curated') {
+        const cat = document.getElementById('chk-cat-select')?.value || 'all';
+        const flt = document.getElementById('chk-curated-filter')?.value || 'all';
+        const q = (document.getElementById('chk-curated-search')?.value || '').trim().toLowerCase();
+
+        CURATED_CHUNKS_DATA.forEach(item => {
+          if (cat !== 'all' && item.cat !== cat) return;
+          const prog = chunksState.progress[item.id] || {};
+          if (flt === 'mastered' && !prog.mastered) return;
+          if (flt === 'unmastered' && prog.mastered) return;
+          if (flt === 'starred' && !prog.starred) return;
+          if (q) {
+            const hay = (item.chunk + ' ' + item.chi + ' ' + item.tip + ' ' + item.examples.map(e => e.eng + ' ' + e.chi).join(' ')).toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          const primaryEx = item.examples[0];
+          cards.push({
+            id: item.id,
+            kind: 'curated',
+            cat: item.cat,
+            headlineChunk: item.chunk,
+            headlineChi: item.chi,
+            eng: primaryEx.eng,
+            chi: primaryEx.chi,
+            chunks: splitSentenceIntoChunks(primaryEx.eng),
+            tip: item.tip,
+            examples: item.examples.map(ex => ({
+              eng: ex.eng,
+              chi: ex.chi,
+              chunks: splitSentenceIntoChunks(ex.eng)
+            })),
+            tag: item.cat === 'daily' ? '💬 日常口語' : (item.cat === 'work' ? '💼 職場簡報' : '🔗 邏輯轉折')
+          });
+        });
+      } else {
+        const flt = document.getElementById('chk-filter-select')?.value || 'all';
+        const q = (document.getElementById('chk-search-input')?.value || '').trim().toLowerCase();
+        const bData = (window.ALL_BOOKS_DATA && window.ALL_BOOKS_DATA[chunksState.bookId]) || window.bookData || {};
+        const ch = bData[chunksState.chapKey];
+        const sents = (ch && ch.sentences) ? ch.sentences : [];
+
+        sents.forEach((s, sIdx) => {
+          const cardId = `bk_${chunksState.bookId}_${s.id}`;
+          const prog = chunksState.progress[cardId] || {};
+          if (flt === 'mastered' && !prog.mastered) return;
+          if (flt === 'unmastered' && prog.mastered) return;
+          if (flt === 'starred' && !prog.starred) return;
+          if (q) {
+            const hay = ((s.eng || '') + ' ' + (s.chi || '') + ' ' + (s.grammar || '') + ' ' + String(s.id)).toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          const nextSent = sents[sIdx + 1] || sents[sIdx - 1] || null;
+          const chunks = splitSentenceIntoChunks(s.eng || '');
+          cards.push({
+            id: cardId,
+            kind: 'book',
+            sid: s.id,
+            page: s.page || '',
+            eng: s.eng || '',
+            chi: s.chi || '',
+            chunks: chunks,
+            tip: s.grammar || '將長句拆成語塊一組一組唸，先慢後快，記憶效果比背單字快 3 倍！',
+            contextEx: nextSent ? { eng: nextSent.eng, chi: nextSent.chi, id: nextSent.id } : null,
+            words: s.words || {},
+            tag: s.page ? `⏱️ ${s.page}` : `#${s.id}`
+          });
+        });
+      }
+
+      chunksState.deck = cards;
+      if (!preserveIdx || chunksState.idx >= cards.length) {
+        chunksState.idx = 0;
+      }
+      resetActiveChunkCardState();
+      updateChunksBadges();
+      renderActiveChunkCard();
+      renderChunksOverviewList();
+    };
+
+    function resetActiveChunkCardState() {
+      chunksState.flipped = false;
+      chunksState.peekedSet = {};
+      chunksState.snowballStep = 1;
+      chunksState.quizDone = false;
+      chunksState.quizPicked = [];
+
+      const card = chunksState.deck[chunksState.idx];
+      if (card && card.chunks) {
+        const arr = card.chunks.map((text, origIdx) => ({ text, origIdx }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        chunksState.quizShuffled = arr;
+      } else {
+        chunksState.quizShuffled = [];
+      }
+    }
+
+    function updateChunksBadges() {
+      const total = chunksState.deck.length;
+      const mastered = chunksState.deck.filter(c => chunksState.progress[c.id]?.mastered).length;
+      const statsPill = document.getElementById('chk-stats-pill');
+      if (statsPill) statsPill.textContent = `✅ 已記住 ${mastered} / ${total}`;
+      const tabBadge = document.getElementById('chunks-mastered-badge');
+      if (tabBadge) {
+        const allM = Object.values(chunksState.progress).filter(p => p && p.mastered).length;
+        tabBadge.textContent = total > 0 ? `${mastered}/${total}` : `${allM}`;
+      }
+      const deckLabel = document.getElementById('chk-deck-count-label');
+      if (deckLabel) deckLabel.textContent = `(共 ${total} 張 · 已記住 ${mastered} 張)`;
+    }
+
+    window.speakChunkText = function(text, rateOverride, onDone) {
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = (typeof getSelectedVoice === 'function') ? getSelectedVoice() : null;
+      if (v) u.voice = v;
+      u.lang = 'en-US';
+      u.rate = rateOverride || chunksState.speed || 0.85;
+      u.onend = () => { if (onDone) onDone(); };
+      u.onerror = () => { if (onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    };
+
+    window.clickChunkChip = function(chunkIdx, el) {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card || !card.chunks[chunkIdx]) return;
+      stopChunksAudio();
+      if (chunksState.drillMode === 'flip' && !chunksState.flipped && chunksState.frontDir === 'chi') {
+        chunksState.peekedSet[chunkIdx] = true;
+        renderActiveChunkCard();
+      }
+      const target = document.querySelector(`#chk-flashcard-box [data-cidx="${chunkIdx}"]`);
+      if (target) target.classList.add('chk-speaking');
+      speakChunkText(card.chunks[chunkIdx], chunksState.speed, () => {
+        if (target) target.classList.remove('chk-speaking');
+      });
+    };
+
+    window.playCurrentChunksSequentially = function() {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card || !card.chunks || card.chunks.length === 0) return;
+
+      if (chunksState.seqPlaying) {
+        stopChunksAudio();
+        return;
+      }
+
+      if (chunksState.drillMode === 'flip' && !chunksState.flipped) {
+        chunksState.flipped = true;
+        renderActiveChunkCard();
+      }
+      stopChunksAudio();
+      chunksState.seqPlaying = true;
+      const seqBtn = document.getElementById('btn-chk-play-seq');
+      if (seqBtn) seqBtn.innerHTML = '<i class="fas fa-stop"></i> 停止慢讀';
+
+      let step = 0;
+      function playStep() {
+        if (!chunksState.seqPlaying) return;
+        document.querySelectorAll('#chk-flashcard-box .chk-speaking').forEach(e => e.classList.remove('chk-speaking'));
+        if (step < card.chunks.length) {
+          const el = document.querySelector(`#chk-flashcard-box [data-cidx="${step}"]`);
+          if (el) el.classList.add('chk-speaking');
+          const txt = card.chunks[step];
+          step++;
+          speakChunkText(txt, chunksState.speed, () => {
+            if (!chunksState.seqPlaying) return;
+            chkAudioTimer = setTimeout(playStep, 550);
+          });
+        } else {
+          // After reading every chunk individually, read the complete sentence smoothly once!
+          chkAudioTimer = setTimeout(() => {
+            if (!chunksState.seqPlaying) return;
+            speakChunkText(card.eng, Math.min(1.0, chunksState.speed + 0.08), () => {
+              stopChunksAudio();
+            });
+          }, 450);
+        }
+      }
+      playStep();
+    };
+
+    window.playCurrentChunkFullSentence = function() {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card) return;
+      stopChunksAudio();
+      const box = document.getElementById('chk-full-sentence-display');
+      const u = new SpeechSynthesisUtterance(card.eng);
+      const v = (typeof getSelectedVoice === 'function') ? getSelectedVoice() : null;
+      if (v) u.voice = v;
+      u.lang = 'en-US';
+      u.rate = chunksState.speed;
+      if (box && typeof attachTtsWordHighlight === 'function') {
+        attachTtsWordHighlight(u, card.eng, [box]);
+      }
+      u.onend = () => { if (typeof clearWordHighlight === 'function') clearWordHighlight(); };
+      u.onerror = () => { if (typeof clearWordHighlight === 'function') clearWordHighlight(); };
+      window.speechSynthesis.speak(u);
+    };
+
+    window.flipCurrentChunkCard = function() {
+      if (chunksState.drillMode === 'flip') {
+        chunksState.flipped = !chunksState.flipped;
+        renderActiveChunkCard();
+      } else if (chunksState.drillMode === 'snowball') {
+        advanceSnowballStep();
+      } else if (chunksState.drillMode === 'quiz') {
+        chunksState.quizDone = true;
+        const card = chunksState.deck[chunksState.idx];
+        if (card) chunksState.quizPicked = card.chunks.map((_, i) => i);
+        renderActiveChunkCard();
+      }
+    };
+
+    window.advanceSnowballStep = function() {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card) return;
+      stopChunksAudio();
+      if (chunksState.snowballStep < card.chunks.length) {
+        chunksState.snowballStep++;
+      } else {
+        chunksState.snowballStep = 1;
+      }
+      renderActiveChunkCard();
+      const builtText = card.chunks.slice(0, chunksState.snowballStep).join(' ');
+      speakChunkText(builtText, chunksState.speed);
+    };
+
+    window.toggleAutoSnowball = function() {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card || !card.chunks.length) return;
+      if (chunksState.snowballPlaying) {
+        stopChunksAudio();
+        return;
+      }
+      stopChunksAudio();
+      chunksState.snowballPlaying = true;
+      chunksState.snowballStep = 1;
+      const btn = document.getElementById('btn-chk-sb-auto');
+      if (btn) btn.innerHTML = '<i class="fas fa-stop"></i> 停止雪球連播';
+
+      function runSb() {
+        if (!chunksState.snowballPlaying) return;
+        renderActiveChunkCard();
+        const btn2 = document.getElementById('btn-chk-sb-auto');
+        if (btn2) btn2.innerHTML = '<i class="fas fa-stop"></i> 停止雪球連播';
+        const built = card.chunks.slice(0, chunksState.snowballStep).join(' ');
+        const lastEl = document.querySelector(`#chk-flashcard-box [data-cidx="${chunksState.snowballStep - 1}"]`);
+        if (lastEl) lastEl.classList.add('chk-speaking');
+        speakChunkText(built, chunksState.speed, () => {
+          if (!chunksState.snowballPlaying) return;
+          if (chunksState.snowballStep < card.chunks.length) {
+            chunksState.snowballStep++;
+            chkAudioTimer = setTimeout(runSb, 750);
+          } else {
+            stopChunksAudio();
+          }
+        });
+      }
+      runSb();
+    };
+
+    window.pickQuizChunk = function(origIdx, btnEl) {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card || chunksState.quizDone) return;
+      const expectedIdx = chunksState.quizPicked.length;
+      if (origIdx === expectedIdx) {
+        chunksState.quizPicked.push(origIdx);
+        speakChunkText(card.chunks[origIdx], chunksState.speed);
+        if (chunksState.quizPicked.length === card.chunks.length) {
+          chunksState.quizDone = true;
+          setTimeout(() => speakChunkText(card.eng, chunksState.speed), 600);
+        }
+        renderActiveChunkCard();
+      } else {
+        if (btnEl) {
+          btnEl.classList.remove('chk-wrong');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('chk-wrong');
+        }
+      }
+    };
+
+    window.resetQuizChunk = function() {
+      stopChunksAudio();
+      resetActiveChunkCardState();
+      renderActiveChunkCard();
+    };
+
+    window.stepChunkCard = function(delta) {
+      if (chunksState.deck.length === 0) return;
+      stopChunksAudio();
+      chunksState.idx = (chunksState.idx + delta + chunksState.deck.length) % chunksState.deck.length;
+      resetActiveChunkCardState();
+      renderActiveChunkCard();
+      renderChunksOverviewList();
+    };
+
+    window.jumpToChunkCard = function(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= chunksState.deck.length) return;
+      stopChunksAudio();
+      chunksState.idx = targetIdx;
+      resetActiveChunkCardState();
+      renderActiveChunkCard();
+      renderChunksOverviewList();
+      const box = document.getElementById('chk-flashcard-box');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    window.rateCurrentChunkCard = function(rating) {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card) return;
+      const prev = chunksState.progress[card.id] || {};
+      if (rating === 'mastered') {
+        chunksState.progress[card.id] = Object.assign({}, prev, { mastered: true });
+        saveChunksProgress();
+        stepChunkCard(1);
+      } else if (rating === 'again') {
+        chunksState.progress[card.id] = Object.assign({}, prev, { mastered: false, starred: true });
+        saveChunksProgress();
+        // Move card 3 spots later in deck for immediate spaced review!
+        if (chunksState.deck.length > 3) {
+          const [removed] = chunksState.deck.splice(chunksState.idx, 1);
+          const insertPos = Math.min(chunksState.deck.length, chunksState.idx + 3);
+          chunksState.deck.splice(insertPos, 0, removed);
+          if (chunksState.idx >= chunksState.deck.length) chunksState.idx = 0;
+        } else {
+          chunksState.idx = (chunksState.idx + 1) % chunksState.deck.length;
+        }
+        resetActiveChunkCardState();
+        renderActiveChunkCard();
+        renderChunksOverviewList();
+      }
+    };
+
+    window.toggleStarCurrentChunkCard = function() {
+      const card = chunksState.deck[chunksState.idx];
+      if (!card) return;
+      const prev = chunksState.progress[card.id] || {};
+      chunksState.progress[card.id] = Object.assign({}, prev, { starred: !prev.starred });
+      saveChunksProgress();
+      renderActiveChunkCard();
+      renderChunksOverviewList();
+    };
+
+    function renderWordSpansForChunks(engText) {
+      return (engText || '').trim().split(/\s+/).filter(Boolean).map((w, wi) => `<span data-widx="${wi}">${escapeHtmlChk(w)}</span>`).join(' ');
+    }
+
+    function renderExamplesBlock(card) {
+      if (card.kind === 'curated' && card.examples) {
+        return card.examples.map((ex, ei) => {
+          const safeExEng = ex.eng.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const chipsHtml = ex.chunks.map((ck, ci) => {
+            const safeCk = ck.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `<span class="chk-mini-chip chk-c${ci % 6}" onclick="event.stopPropagation(); speakChunkText('${safeCk}')" title="點擊朗讀此語塊">${ci + 1}. ${escapeHtmlChk(ck)}</span>`;
+          }).join('');
+          return `
+            <div class="chk-example-box">
+              <div class="chk-example-title">
+                <span>📌 真實例句 ${ei + 1}（點擊各色塊可單獨聽發音）</span>
+                <button type="button" class="speed-btn" onclick="event.stopPropagation(); speakChunkText('${safeExEng}')" style="padding: 0.14rem 0.55rem; font-size: 0.74rem;">
+                  <i class="fas fa-volume-high"></i> 朗讀例句
+                </button>
+              </div>
+              <div class="chk-example-eng">${escapeHtmlChk(ex.eng)}</div>
+              <div class="chk-example-chi">${escapeHtmlChk(ex.chi)}</div>
+              <div class="chk-mini-chunks">${chipsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      let extraHtml = '';
+      if (card.tip) {
+        extraHtml += `<div style="font-size: 0.83rem; color: #b45309; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.28); border-radius: 10px; padding: 0.55rem 0.8rem; line-height: 1.5;">💡 ${escapeHtmlChk(card.tip)}</div>`;
+      }
+      if (card.contextEx && card.contextEx.eng) {
+        const safeCtx = card.contextEx.eng.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        extraHtml += `
+          <div class="chk-example-box">
+            <div class="chk-example-title">
+              <span>🔗 上下文延伸例句 (#${card.contextEx.id})</span>
+              <button type="button" class="speed-btn" onclick="event.stopPropagation(); speakChunkText('${safeCtx}')" style="padding: 0.14rem 0.55rem; font-size: 0.74rem;">
+                <i class="fas fa-volume-high"></i> 聽上下文
+              </button>
+            </div>
+            <div class="chk-example-eng">${escapeHtmlChk(card.contextEx.eng)}</div>
+            <div class="chk-example-chi">${escapeHtmlChk(card.contextEx.chi || '')}</div>
+          </div>
+        `;
+      }
+      return extraHtml;
+    }
+
+    function renderActiveChunkCard() {
+      const box = document.getElementById('chk-flashcard-box');
+      if (!box) return;
+
+      if (chunksState.deck.length === 0) {
+        box.className = 'chk-card';
+        box.innerHTML = `<div style="text-align: center; padding: 2.2rem 1rem; color: var(--text-muted); font-weight: 700;">目前篩選條件下沒有閃卡，請切換「全部閃卡」或選擇其他書櫃章節！</div>`;
+        return;
+      }
+
+      const card = chunksState.deck[chunksState.idx];
+      const prog = chunksState.progress[card.id] || {};
+      const starBtn = document.getElementById('btn-chk-star');
+      if (starBtn) starBtn.innerHTML = prog.starred ? '🌟 已收藏複習' : '⭐ 收藏複習';
+      const masterBtn = document.getElementById('btn-chk-master');
+      if (masterBtn) masterBtn.innerHTML = prog.mastered ? '✅ 已掌握 (下一張)' : '✅ 已記住 (下一張)';
+
+      const metaBar = `
+        <div class="chk-card-meta">
+          <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+            <span class="chk-badge" style="background: var(--primary-light); color: var(--primary);">${chunksState.idx + 1} / ${chunksState.deck.length}</span>
+            <span class="chk-badge" style="background: rgba(13,148,136,0.12); color: #0f766e;">${escapeHtmlChk(card.tag)}</span>
+            <span class="chk-badge" style="background: rgba(99,102,241,0.12); color: #4338ca;">🧱 共拆解 ${card.chunks.length} 組語塊</span>
+          </div>
+          <div style="display: flex; gap: 0.35rem; align-items: center;">
+            ${prog.mastered ? '<span class="chk-badge" style="background: #dcfce7; color: #166534;">✅ 已記住</span>' : ''}
+            ${prog.starred ? '<span class="chk-badge" style="background: #fef3c7; color: #92400e;">⭐ 收藏</span>' : ''}
+          </div>
+        </div>
+      `;
+
+      // MODE 1: FLIP FLASHCARD
+      if (chunksState.drillMode === 'flip') {
+        box.className = 'chk-card' + (chunksState.flipped ? ' flipped' : '');
+        const flipBtn = document.getElementById('btn-chk-flip-main');
+        if (flipBtn) flipBtn.innerHTML = chunksState.flipped ? '<i class="fas fa-rotate"></i> 翻回正面' : '<i class="fas fa-rotate"></i> 翻面看解答';
+
+        if (!chunksState.flipped) {
+          // FRONT
+          const promptBlock = chunksState.frontDir === 'chi'
+            ? (card.kind === 'curated'
+                ? `<div class="chk-prompt-chi"><div style="font-size: 0.78rem; color: #0d9488; margin-bottom: 0.25rem;">🎯 看中文回想高頻 Chunk 與例句</div><div style="font-size: 1.25rem; color: var(--primary);">${escapeHtmlChk(card.headlineChi)}</div><div style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.3rem;">例句：${escapeHtmlChk(card.chi)}</div></div>`
+                : `<div class="chk-prompt-chi"><div style="font-size: 0.78rem; color: #0d9488; margin-bottom: 0.25rem;">🎯 看中文試著一組一組說出英文（點擊下方任一虛線框可偷看並聽發音）</div>${escapeHtmlChk(card.chi || '（點擊下方色塊查看英文語塊）')}</div>`)
+            : (card.kind === 'curated'
+                ? `<div class="chk-prompt-chi"><div style="font-size: 0.78rem; color: #0d9488; margin-bottom: 0.25rem;">🧱 高頻必背 Chunk（點擊發音，翻面看中文與 2 個實戰例句）</div><div style="font-size: 1.45rem; color: var(--primary); cursor: pointer;" onclick="speakChunkText('${card.headlineChunk.replace(/'/g, "\\'")}')">🔊 ${escapeHtmlChk(card.headlineChunk)}</div></div>`
+                : `<div class="chk-prompt-chi" style="font-size: 0.84rem; color: var(--text-muted);">👆 點擊任一彩色語塊單獨聽發音，或點「🔄 翻面」看中文翻譯與解析</div>`);
+
+          const chunksHtml = card.chunks.map((ck, ci) => {
+            const isHidden = (chunksState.frontDir === 'chi') && !chunksState.peekedSet[ci];
+            if (isHidden) {
+              return `<button type="button" class="chk-chip chk-hidden" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊偷看第 ${ci + 1} 組語塊並發音"><span class="chk-chip-num">${ci + 1}</span> 👁️ 偷看第 ${ci + 1} 組</button>`;
+            }
+            return `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊聽這組語塊發音"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`;
+          }).join('');
+
+          box.innerHTML = `
+            ${metaBar}
+            ${promptBlock}
+            <div class="chk-chunks-flow">${chunksHtml}</div>
+            <div style="text-align: center; font-size: 0.78rem; color: var(--text-muted);">
+              💡 點擊任意色塊可「單組慢速發音」；點擊下方「🔄 翻面」查看完整例句與雙語拆解
+            </div>
+          `;
+        } else {
+          // BACK
+          const headlineBar = card.kind === 'curated'
+            ? `<div style="text-align: center; padding: 0.55rem 0.9rem; background: linear-gradient(135deg, rgba(13,148,136,0.12), rgba(79,70,229,0.1)); border-radius: 12px; border: 1.5px solid #0d9488;">
+                 <div style="font-size: 1.32rem; font-weight: 900; color: var(--primary); cursor: pointer;" onclick="speakChunkText('${card.headlineChunk.replace(/'/g, "\\'")}')">🔊 ${escapeHtmlChk(card.headlineChunk)}</div>
+                 <div style="font-size: 0.96rem; font-weight: 700; color: var(--text-main); margin-top: 0.2rem;">${escapeHtmlChk(card.headlineChi)}</div>
+                 <div style="font-size: 0.8rem; color: #b45309; margin-top: 0.25rem;">💡 ${escapeHtmlChk(card.tip)}</div>
+               </div>`
+            : '';
+
+          const chunksHtml = card.chunks.map((ck, ci) =>
+            `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊聽第 ${ci + 1} 組發音"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`
+          ).join('');
+
+          const fullSentHtml = card.kind === 'book'
+            ? `<div style="background: var(--bg-color); border-radius: 12px; padding: 0.8rem 0.95rem; border: 1px solid var(--border-color);">
+                 <div id="chk-full-sentence-display" style="font-size: 1.06rem; font-weight: 800; color: var(--text-main); line-height: 1.55;">${renderWordSpansForChunks(card.eng)}</div>
+                 <div style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.5;">${escapeHtmlChk(card.chi)}</div>
+               </div>`
+            : `<div id="chk-full-sentence-display" style="display:none;">${renderWordSpansForChunks(card.eng)}</div>`;
+
+          box.innerHTML = `
+            ${metaBar}
+            ${headlineBar}
+            ${card.kind === 'book' ? `<div class="chk-chunks-flow">${chunksHtml}</div>` : ''}
+            ${fullSentHtml}
+            ${renderExamplesBlock(card)}
+          `;
+        }
+        return;
+      }
+
+      // MODE 2: SNOWBALL CHUNK BUILDING (雪球逐塊堆疊記憶法)
+      if (chunksState.drillMode === 'snowball') {
+        box.className = 'chk-card flipped';
+        const flipBtn = document.getElementById('btn-chk-flip-main');
+        if (flipBtn) flipBtn.innerHTML = chunksState.snowballStep < card.chunks.length ? '<i class="fas fa-plus"></i> 堆疊下一組' : '<i class="fas fa-rotate-left"></i> 重新堆疊';
+
+        const visibleChunks = card.chunks.slice(0, chunksState.snowballStep);
+        const remainingCount = card.chunks.length - chunksState.snowballStep;
+
+        const chipsHtml = card.chunks.map((ck, ci) => {
+          if (ci < chunksState.snowballStep) {
+            return `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`;
+          }
+          return `<span class="chk-chip chk-hidden" style="opacity:0.55; cursor:default;"><span class="chk-chip-num">${ci + 1}</span> 🔒 待解鎖</span>`;
+        }).join('');
+
+        const builtSentence = visibleChunks.join(' ');
+        box.innerHTML = `
+          ${metaBar}
+          <div class="chk-prompt-chi">
+            <div style="font-size: 0.78rem; color: #0d9488; margin-bottom: 0.2rem;">⛄ 雪球堆疊法（進度：第 ${chunksState.snowballStep} / ${card.chunks.length} 組）— 每加一組就從頭跟著唸一次！</div>
+            ${card.kind === 'curated' ? `<strong style="color:var(--primary);">${escapeHtmlChk(card.headlineChunk)}</strong> (${escapeHtmlChk(card.headlineChi)}) · ` : ''}${escapeHtmlChk(card.chi)}
+          </div>
+          <div class="chk-chunks-flow">${chipsHtml}</div>
+          <div style="background: var(--bg-color); border: 1.5px solid #0d9488; border-radius: 12px; padding: 0.85rem 1rem; text-align: center;">
+            <div style="font-size: 0.75rem; color: #0d9488; font-weight: 800; margin-bottom: 0.25rem;">🗣️ 目前累積朗讀句子：</div>
+            <div id="chk-full-sentence-display" style="font-size: 1.12rem; font-weight: 800; color: var(--text-main); line-height: 1.55;">${renderWordSpansForChunks(builtSentence)}</div>
+            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap;">
+              <button type="button" class="chk-action-btn primary" onclick="advanceSnowballStep()">
+                ${remainingCount > 0 ? `<i class="fas fa-plus"></i> 堆疊下一組 (+1，剩 ${remainingCount} 組)` : '<i class="fas fa-rotate-left"></i> 從第 1 組重新堆疊'}
+              </button>
+              <button type="button" class="chk-action-btn teal" id="btn-chk-sb-auto" onclick="toggleAutoSnowball()">
+                <i class="fas fa-play"></i> 自動雪球連播
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // MODE 3: QUIZ REORDER (語塊重組拼句測驗)
+      if (chunksState.drillMode === 'quiz') {
+        box.className = 'chk-card' + (chunksState.quizDone ? ' flipped' : '');
+        const flipBtn = document.getElementById('btn-chk-flip-main');
+        if (flipBtn) flipBtn.innerHTML = '<i class="fas fa-eye"></i> 直接看答案';
+
+        const answerChips = chunksState.quizPicked.length > 0
+          ? chunksState.quizPicked.map((origIdx, pos) =>
+              `<span class="chk-chip chk-c${origIdx % 6}" style="cursor:pointer;" onclick="speakChunkText('${card.chunks[origIdx].replace(/'/g, "\\'")}')"><span class="chk-chip-num">${pos + 1}</span> ${escapeHtmlChk(card.chunks[origIdx])}</span>`
+            ).join('')
+          : `<span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">👆 請依正確順序點擊下方打亂的語塊，拼回完整英文句子！</span>`;
+
+        const poolChips = chunksState.quizShuffled.map(item => {
+          const used = chunksState.quizPicked.includes(item.origIdx);
+          return `<button type="button" class="chk-chip chk-c${item.origIdx % 6} ${used ? 'chk-used' : ''}" onclick="pickQuizChunk(${item.origIdx}, this)">${escapeHtmlChk(item.text)}</button>`;
+        }).join('');
+
+        const doneBanner = chunksState.quizDone
+          ? `<div style="background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; border-radius: 12px; padding: 0.65rem 0.9rem; text-align: center; font-weight: 800; font-size: 0.9rem;">
+               🎉 太棒了！語塊重組 100% 正確！
+               <div id="chk-full-sentence-display" style="margin-top: 0.25rem; font-size: 1rem; color: #14532d;">${renderWordSpansForChunks(card.eng)}</div>
+             </div>`
+          : `<div id="chk-full-sentence-display" style="display:none;">${renderWordSpansForChunks(card.eng)}</div>`;
+
+        box.innerHTML = `
+          ${metaBar}
+          <div class="chk-prompt-chi">
+            <div style="font-size: 0.78rem; color: #7c3aed; margin-bottom: 0.2rem;">🧩 語塊重組測驗：看中文將下方打亂的語塊依序拼出英文</div>
+            ${card.kind === 'curated' ? `<strong style="color:var(--primary);">${escapeHtmlChk(card.headlineChi)}</strong> · ` : ''}${escapeHtmlChk(card.chi)}
+          </div>
+          <div class="chk-quiz-zone">${answerChips}</div>
+          ${doneBanner}
+          <div class="chk-chunks-flow">${poolChips}</div>
+          <div style="text-align: center;">
+            <button type="button" class="speed-btn" onclick="resetQuizChunk()"><i class="fas fa-rotate-left"></i> 重新洗牌拼一次</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderChunksOverviewList() {
+      const listEl = document.getElementById('chk-overview-list');
+      if (!listEl) return;
+      if (chunksState.deck.length === 0) {
+        listEl.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">尚無可顯示的閃卡。</div>';
+        return;
+      }
+      listEl.innerHTML = chunksState.deck.map((c, i) => {
+        const prog = chunksState.progress[c.id] || {};
+        const titleLine = c.kind === 'curated' ? `${c.headlineChunk} — ${c.headlineChi}` : c.chunks.join('  /  ');
+        return `
+          <div class="chk-overview-item ${i === chunksState.idx ? 'active' : ''}" onclick="jumpToChunkCard(${i})">
+            <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">
+              <span>#${i + 1} · ${escapeHtmlChk(c.tag)} (${c.chunks.length}組)</span>
+              <span>${prog.mastered ? '✅' : ''}${prog.starred ? '⭐' : ''}</span>
+            </div>
+            <div style="font-size: 0.86rem; font-weight: 700; color: var(--text-main); line-height: 1.4;">${escapeHtmlChk(titleLine)}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.38;">${escapeHtmlChk(c.chi)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Touch Swipe & Keyboard Shortcuts for Chunks Flashcard Stage
+    (function setupChunksGesturesAndKeys() {
+      let sx = 0, sy = 0;
+      document.addEventListener('touchstart', e => {
+        const st = document.getElementById('chk-touch-stage');
+        if (!st || !st.contains(e.target)) return;
+        sx = e.changedTouches[0].screenX;
+        sy = e.changedTouches[0].screenY;
+      }, { passive: true });
+      document.addEventListener('touchend', e => {
+        const st = document.getElementById('chk-touch-stage');
+        if (!st || !st.contains(e.target)) return;
+        const dx = e.changedTouches[0].screenX - sx;
+        const dy = e.changedTouches[0].screenY - sy;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+          if (dx < 0) stepChunkCard(1);
+          else stepChunkCard(-1);
+        }
+      }, { passive: true });
+      document.addEventListener('keydown', e => {
+        const view = document.getElementById('view-chunks');
+        if (!view || view.style.display === 'none') return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.code === 'ArrowRight') { e.preventDefault(); stepChunkCard(1); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); stepChunkCard(-1); }
+        else if (e.code === 'Space') { e.preventDefault(); flipCurrentChunkCard(); }
+      });
+    })();
+
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
