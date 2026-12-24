@@ -2785,6 +2785,214 @@
       background: rgba(13,148,136,0.1);
     }
 
+    /* ====== Chunks Visual Memory Icons & Sentence Pattern Diagrams ====== */
+    .chk-legend-drawer {
+      display: none;
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.72rem 0.88rem;
+      margin-bottom: 0.85rem;
+    }
+    .chk-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.42rem;
+      margin-top: 0.45rem;
+    }
+    .chk-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+    }
+
+    /* Role-based semantic chunk themes */
+    .chk-r-core     { background: #e0e7ff; color: #312e81; border-color: #818cf8; }
+    .chk-r-ask      { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+    .chk-r-reason   { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .chk-r-contrast { background: #ffe4e6; color: #9f1239; border-color: #fb7185; }
+    .chk-r-cond     { background: #ede9fe; color: #5b21b6; border-color: #a78bfa; }
+    .chk-r-time     { background: #ccfbf1; color: #115e59; border-color: #2dd4bf; }
+    .chk-r-goal     { background: #dcfce7; color: #166534; border-color: #4ade80; }
+    .chk-r-detail   { background: #cffafe; color: #155e75; border-color: #22d3ee; }
+    .chk-r-opener   { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
+    .chk-r-clause   { background: #dbeafe; color: #1e40af; border-color: #60a5fa; }
+
+    body.dark-mode .chk-r-core     { background: rgba(79,70,229,0.28); color: #e0e7ff; border-color: #818cf8; }
+    body.dark-mode .chk-r-ask      { background: rgba(2,132,199,0.28); color: #e0f2fe; border-color: #38bdf8; }
+    body.dark-mode .chk-r-reason   { background: rgba(217,119,6,0.28); color: #fef3c7; border-color: #f59e0b; }
+    body.dark-mode .chk-r-contrast { background: rgba(225,29,72,0.28); color: #ffe4e6; border-color: #fb7185; }
+    body.dark-mode .chk-r-cond     { background: rgba(124,58,237,0.28); color: #ede9fe; border-color: #a78bfa; }
+    body.dark-mode .chk-r-time     { background: rgba(13,148,136,0.28); color: #ccfbf1; border-color: #2dd4bf; }
+    body.dark-mode .chk-r-goal     { background: rgba(5,150,105,0.28); color: #dcfce7; border-color: #4ade80; }
+    body.dark-mode .chk-r-detail   { background: rgba(8,145,178,0.28); color: #cffafe; border-color: #22d3ee; }
+    body.dark-mode .chk-r-opener   { background: rgba(234,88,12,0.28); color: #ffedd5; border-color: #fb923c; }
+    body.dark-mode .chk-r-clause   { background: rgba(37,99,235,0.28); color: #dbeafe; border-color: #60a5fa; }
+
+    /* Enhanced chip with role micro-header */
+    .chk-chip.has-role {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      padding: 0.45rem 0.78rem 0.55rem;
+      text-align: left;
+    }
+    .chk-chip-role-row {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.69rem;
+      font-weight: 800;
+      opacity: 0.9;
+      line-height: 1.1;
+    }
+    .chk-chip-text-row {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.32;
+    }
+    .chk-flow-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      opacity: 0.65;
+      font-size: 0.92rem;
+      font-weight: 900;
+      align-self: center;
+      user-select: none;
+    }
+
+    /* Visual Memory Icon Banner */
+    .chk-visual-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.78rem;
+      padding: 0.68rem 0.9rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(13,148,136,0.1), rgba(79,70,229,0.09));
+      border: 1.5px solid rgba(13,148,136,0.34);
+    }
+    .chk-visual-icon-orb {
+      min-width: 58px;
+      height: 52px;
+      padding: 0 0.45rem;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.48rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .chk-visual-scene {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    .chk-visual-scene small {
+      display: block;
+      font-size: 0.72rem;
+      color: #0d9488;
+      font-weight: 800;
+      margin-bottom: 0.14rem;
+    }
+
+    /* Sentence Pattern Blueprint Flowchart */
+    .chk-blueprint-box {
+      background: var(--bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.72rem 0.85rem;
+    }
+    .chk-blueprint-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .chk-blueprint-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+    }
+    .chk-bp-node {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.16rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      min-width: 84px;
+      text-align: center;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .chk-bp-node.clickable { cursor: pointer; }
+    .chk-bp-node.clickable:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+    .chk-bp-node.bp-key {
+      border-width: 2px;
+      box-shadow: 0 2px 10px rgba(13,148,136,0.22);
+    }
+    .chk-bp-role {
+      font-size: 0.68rem;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+    .chk-bp-text {
+      font-size: 0.84rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .chk-bp-slot {
+      border-style: dashed !important;
+      background: var(--card-bg) !important;
+      color: var(--text-main) !important;
+      border-color: #0d9488 !important;
+    }
+
+    /* Quiz skeleton slot hints */
+    .chk-quiz-skeleton {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .chk-skel-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1.5px dashed;
+      opacity: 0.88;
+    }
+    .chk-skel-slot.filled {
+      border-style: solid;
+      opacity: 1;
+    }
+
+
 
     /* ====== 1-Minute Topic Speaking Challenge (#view-speaking1m) ====== */
     .sp1m-hero {
@@ -3758,11 +3966,19 @@
           <button type="button" class="speed-btn" id="btn-chk-speed" onclick="cycleChunksSpeed()" title="切換語塊發音速度">
             🐢 0.85x
           </button>
+          <button type="button" class="speed-btn active" id="btn-chk-visual" onclick="toggleChunksVisualMode()" title="開啟或關閉視覺記憶圖示與句型結構圖解">
+            🎨 句型圖解: 開
+          </button>
+          <button type="button" class="speed-btn" id="btn-chk-legend" onclick="toggleChunksLegend()" title="展開 10 種句型角色色彩圖示圖例">
+            🧭 圖例
+          </button>
           <button type="button" class="speed-btn" onclick="shuffleChunksDeck()" title="隨機洗牌考自己">
             🔀 洗牌
           </button>
         </div>
       </div>
+
+      <div id="chk-legend-drawer" class="chk-legend-drawer"></div>
 
       <div class="chk-stage-wrap" id="chk-touch-stage">
         <div id="chk-flashcard-box" class="chk-card"></div>
@@ -12385,6 +12601,7 @@ window.ALL_BOOKS_DATA = {};
       source: 'book',       // 'book' | 'curated'
       drillMode: 'flip',    // 'flip' | 'snowball' | 'quiz'
       frontDir: 'chi',      // 'chi' (看中想英) | 'eng' (看英拆解)
+      showVisuals: true,    // Visual icons + sentence pattern diagrams
       speed: 0.85,
       bookId: '',
       chapKey: '',
@@ -12401,6 +12618,308 @@ window.ALL_BOOKS_DATA = {};
       progress: {}          // { cardId: { mastered: bool, starred: bool } }
     };
     let chkAudioTimer = null;
+
+
+    // ====== Chunks Visual Memory & Sentence Pattern Blueprint Engine ======
+    const CHUNK_ROLE_DEFS = {
+      core:     { icon: '👤', label: '核心主句', desc: '誰做了什麼（句子的主幹）', cls: 'chk-r-core' },
+      ask:      { icon: '❓', label: '疑問提問', desc: '開頭提問或禮貌確認', cls: 'chk-r-ask' },
+      opener:   { icon: '💬', label: '語氣開場', desc: '老實說／據我所知／換句話說', cls: 'chk-r-opener' },
+      time:     { icon: '⏰', label: '時間順序', desc: '何時發生、先後節奏', cls: 'chk-r-time' },
+      cond:     { icon: '🔀', label: '條件假設', desc: '如果／只要／無論如何', cls: 'chk-r-cond' },
+      contrast: { icon: '🔄', label: '轉折對比', desc: '但是／雖然／與其…不如', cls: 'chk-r-contrast' },
+      reason:   { icon: '⚡', label: '原因理由', desc: '因為／原因是…', cls: 'chk-r-reason' },
+      goal:     { icon: '🎯', label: '目的結果', desc: '為了／所以／最後竟然', cls: 'chk-r-goal' },
+      detail:   { icon: '📍', label: '方式細節', desc: '在哪裡、用什麼方式／對象', cls: 'chk-r-detail' },
+      clause:   { icon: '🔗', label: '補充說明', desc: '連接子句補充細節', cls: 'chk-r-clause' }
+    };
+
+    const CHUNKS_VISUAL_META = {
+      // --- Daily (18) ---
+      ck_d01: { icon: '😤➡️🧑', scene: '畫面聯想：把頭上的烏雲怒氣 😤 直接倒在無辜的人 🧑 身上',
+        formula: [{ role: 'opener', label: '勸阻/主詞', text: "Don't / 主詞" }, { role: 'contrast', label: '🔑 核心語塊', text: 'take it out on', key: true }, { role: 'detail', label: '📦 對象槽位', text: '[某人 me / him]', slot: true }] },
+      ck_d02: { icon: '👟🔄👀', scene: '畫面聯想：脫下自己的鞋，穿上對方的鞋子 👟 用他的眼睛 👀 看世界',
+        formula: [{ role: 'core', label: '🔑 核心語塊', text: 'put yourself in', key: true }, { role: 'detail', label: '📦 立場槽位', text: '[my / their] shoes', slot: true }, { role: 'goal', label: '🎯 結果', text: "and you'll see..." }] },
+      ck_d03: { icon: '🛝💨😌', scene: '畫面聯想：讓這件小事像溜滑梯 🛝 一樣直接滑走，不再抓著追究',
+        formula: [{ role: 'core', label: '主詞', text: 'I can / You only' }, { role: 'goal', label: '🔑 核心語塊', text: 'let it slide', key: true }, { role: 'time', label: '⏰ 條件/次數', text: '[this once / because...]', slot: true }] },
+      ck_d04: { icon: '🧩🤝✨', scene: '畫面聯想：兩人一起把打結的拼圖 🧩 慢慢解開並拼好 ✨',
+        formula: [{ role: 'cond', label: '前提', text: 'Whatever happens,' }, { role: 'core', label: '主詞', text: "we'll" }, { role: 'goal', label: '🔑 核心語塊', text: 'work it out', key: true }, { role: 'detail', label: '📍 方式', text: '[together]', slot: true }] },
+      ck_d05: { icon: '🧹👋😒', scene: '畫面聯想：像拿刷子 🧹 把灰塵隨手掃掉一樣，冷淡打發某人',
+        formula: [{ role: 'core', label: '主詞', text: 'He / Are you trying to' }, { role: 'contrast', label: '🔑 核心語塊', text: 'brush [某人] off', key: true }, { role: 'detail', label: '📍 用什麼敷衍', text: '[with ...]', slot: true }] },
+      ck_d06: { icon: '🤿🔍⚓', scene: '畫面聯想：潛水到海底最深處 ⚓ 拿放大鏡 🔍 找出真正原因',
+        formula: [{ role: 'core', label: '行動', text: 'We need to / I will' }, { role: 'goal', label: '🔑 核心語塊', text: 'get to the bottom of', key: true }, { role: 'clause', label: '📦 真相問題', text: '[this / why...]', slot: true }] },
+      ck_d07: { icon: '📅✅👍', scene: '畫面聯想：對方丟出一個時間表 📅，你點頭亮綠燈 ✅ 說這很適合我',
+        formula: [{ role: 'ask', label: '提議時間/方案', text: '[Tuesday at 10?]' }, { role: 'opener', label: '親切肯定', text: 'Sure,' }, { role: 'goal', label: '🔑 核心語塊', text: 'that works for me', key: true }] },
+      ck_d08: { icon: '🧠💡🧩', scene: '畫面聯想：在迷宮裡把線索拼起來 🧠 突然燈泡亮起 💡 想通了',
+        formula: [{ role: 'core', label: '主詞狀態', text: "I'm / haven't" }, { role: 'goal', label: '🔑 核心語塊', text: 'figure(d) out', key: true }, { role: 'clause', label: '📦 對象/疑問詞', text: '[it / what to say / how to...]', slot: true }] },
+      ck_d09: { icon: '🔎🤯💭', scene: '畫面聯想：拿超強放大鏡 🔎 盯著簡短訊息，腦袋過度演內心戲 🤯',
+        formula: [{ role: 'opener', label: '提醒', text: "Don't" }, { role: 'contrast', label: '🔑 核心語塊', text: 'read too much into', key: true }, { role: 'detail', label: '📦 事情/反應', text: '[it / his short reply]', slot: true }] },
+      ck_d10: { icon: '🗣️⏪🙏', scene: '畫面聯想：把剛說出口太衝的話 🗣️ 按倒帶鍵 ⏪ 誠懇收回',
+        formula: [{ role: 'reason', label: '承認失言', text: 'I spoke too harshly,' }, { role: 'core', label: '🔑 核心語塊', text: 'I take back what I said', key: true }] },
+      ck_d11: { icon: '🎲🛡️✨', scene: '畫面聯想：放手擲骰子 🎲 旁邊有防護盾 🛡️——試了完全沒風險！',
+        formula: [{ role: 'ask', label: '鼓勵嘗試', text: 'Why not try?' }, { role: 'core', label: '主詞', text: 'You' }, { role: 'goal', label: '🔑 核心語塊', text: 'have nothing to lose', key: true }] },
+      ck_d12: { icon: '😤🧱😓', scene: '畫面聯想：在別人前進的路上刻意搬磚頭 🧱 擋路找麻煩',
+        formula: [{ role: 'core', label: '主詞', text: 'Someone / Stop' }, { role: 'contrast', label: '🔑 核心語塊', text: 'give [某人] a hard time', key: true }, { role: 'detail', label: '📍 場合', text: '[at the meeting]', slot: true }] },
+      ck_d13: { icon: '📌🗓️✅', scene: '畫面聯想：拿圖釘 📌 把這件事牢牢釘在行事曆上，特地一定要做到',
+        formula: [{ role: 'core', label: '主詞', text: 'I / She' }, { role: 'goal', label: '🔑 核心語塊', text: 'make a point of', key: true }, { role: 'detail', label: '📦 動詞 V-ing', text: '[doing sth.]', slot: true }] },
+      ck_d14: { icon: '🛣️↪️😮', scene: '畫面聯想：原本走直路 🛣️ 卻彎進意想不到的終點 ↪️「最後竟然…」',
+        formula: [{ role: 'contrast', label: '原本計畫', text: 'We planned A, but' }, { role: 'goal', label: '🔑 核心語塊', text: 'ended up', key: true }, { role: 'detail', label: '📦 意外結果 V-ing', text: '[talking for 2 hours]', slot: true }] },
+      ck_d15: { icon: '⌚🚪👋', scene: '畫面聯想：看一眼手錶 ⌚ 溫柔走向門口 🚪 跟大家揮手道別',
+        formula: [{ role: 'time', label: '時間原因', text: "It's getting late, so" }, { role: 'core', label: '主詞', text: 'I should' }, { role: 'goal', label: '🔑 核心語塊', text: 'get going / head out', key: true }] },
+      ck_d16: { icon: '🚶‍♂️💥🚶‍♀️', scene: '畫面聯想：在街角轉彎處沒約好卻突然「碰！」💥 巧遇熟人或問題',
+        formula: [{ role: 'core', label: '主詞', text: 'I just / If you' }, { role: 'time', label: '🔑 核心語塊', text: 'run (ran) into', key: true }, { role: 'detail', label: '📦 人或問題', text: '[an old friend / any issues]', slot: true }] },
+      ck_d17: { icon: '🏋️‍♂️😤💢', scene: '畫面聯想：咬牙扛著頭頂上的重物 🏋️‍♂️ 硬是忍受不想忍的噪音或態度',
+        formula: [{ role: 'core', label: '主詞', text: "I can't / Nobody should" }, { role: 'contrast', label: '🔑 核心語塊', text: 'put up with', key: true }, { role: 'detail', label: '📦 忍受對象', text: '[such noise / disrespect]', slot: true }] },
+      ck_d18: { icon: '🤷‍♂️➡️✨', scene: '畫面聯想：聳聳肩 🤷‍♂️「既然都來了，乾脆順便做吧！」',
+        formula: [{ role: 'reason', label: '既然已經…', text: "Since we're already here," }, { role: 'goal', label: '🔑 核心語塊', text: 'we might as well', key: true }, { role: 'core', label: '📦 原形動詞 V', text: '[grab dinner]', slot: true }] },
+
+      // --- Workplace (17) ---
+      ck_w01: { icon: '🗺️🚶‍♂️➡️', scene: '畫面聯想：拿著地圖 🗺️ 牽著聽眾一步一步走過整個簡報流程',
+        formula: [{ role: 'opener', label: '開場引導', text: 'Let me / Happy to' }, { role: 'core', label: '🔑 核心語塊', text: 'walk you through', key: true }, { role: 'detail', label: '📦 簡報內容', text: '[our plan / how it works]', slot: true }] },
+      ck_w02: { icon: '📊⬆️✨', scene: '畫面聯想：進度條已經 80% 📊 上方還留有一塊閃亮的升級空間 ⬆️',
+        formula: [{ role: 'core', label: '先肯定現況', text: 'It works well,' }, { role: 'contrast', label: '溫和轉折', text: "but there's still" }, { role: 'goal', label: '🔑 核心語塊', text: 'room for improvement', key: true }] },
+      ck_w03: { icon: '📖🤝📖', scene: '畫面聯想：所有人把書本翻到完全同一頁 📖 眼神對焦達成共識',
+        formula: [{ role: 'goal', label: '確認目的', text: "Let's make sure" }, { role: 'core', label: '主詞', text: 'everyone is' }, { role: 'detail', label: '🔑 核心語塊', text: 'on the same page', key: true }] },
+      ck_w04: { icon: '🔄📩👀', scene: '畫面聯想：把主管拉進同一個訊息迴圈 🔄 裡，有更新立刻同步',
+        formula: [{ role: 'core', label: '請求/承諾', text: "Please / I'll" }, { role: 'goal', label: '🔑 核心語塊', text: 'keep [某人] in the loop', key: true }, { role: 'cond', label: '🔀 條件', text: '[if anything changes]', slot: true }] },
+      ck_w05: { icon: '📌🔎📋', scene: '畫面聯想：拿放大鏡盯著待辦清單 📋 持續往下追蹤直到結案',
+        formula: [{ role: 'core', label: '主詞', text: 'We / I will' }, { role: 'goal', label: '🔑 核心語塊', text: 'follow up on', key: true }, { role: 'detail', label: '📦 追蹤項目', text: '[open tasks / status]', slot: true }] },
+      ck_w06: { icon: '🛡️👑💪', scene: '畫面聯想：主動接下盾牌 🛡️ 把任務當成自己的王國一樣扛責到底',
+        formula: [{ role: 'core', label: '主詞', text: 'She / Each team' }, { role: 'goal', label: '🔑 核心語塊', text: 'take(s) ownership of', key: true }, { role: 'detail', label: '📦 負責範疇', text: '[difficult tasks / data]', slot: true }] },
+      ck_w07: { icon: '🙋‍♂️🔦❓', scene: '畫面聯想：禮貌舉手 🙋‍♂️ 打開手電筒 🔦 把模糊的角落照亮確認清楚',
+        formula: [{ role: 'opener', label: '禮貌切入', text: "I'd like to / Just to" }, { role: 'ask', label: '🔑 核心語塊', text: 'clarify one thing:', key: true }, { role: 'clause', label: '📦 具體問題', text: '[does this apply to...?]', slot: true }] },
+      ck_w08: { icon: '🛫🧪✅', scene: '畫面聯想：大飛機全面起飛前，先派一架小測試機 🛫 做試飛驗證 🧪',
+        formula: [{ role: 'time', label: '先測試', text: 'Test first, then' }, { role: 'goal', label: '🔑 核心語塊', text: 'start with a pilot', key: true }, { role: 'detail', label: '📍 試點範圍', text: '[using 1-2 items]', slot: true }] },
+      ck_w09: { icon: '📡🚨🛡️', scene: '畫面聯想：架起雷達 📡 在火災發生前就提早偵測到紅燈訊號 🚨',
+        formula: [{ role: 'core', label: '工具/團隊', text: 'The dashboard can' }, { role: 'goal', label: '🔑 核心語塊', text: 'proactively identify issues', key: true }, { role: 'time', label: '⏰ 時機', text: '[before they escalate]', slot: true }] },
+      ck_w10: { icon: '🤖✂️🔁', scene: '畫面聯想：派機器人 🤖 拿剪刀 ✂️ 剪掉每天重複打轉的苦工 🔁',
+        formula: [{ role: 'core', label: '自動化工具', text: 'This tool helps' }, { role: 'goal', label: '🔑 核心語塊', text: 'reduce repetitive manual work', key: true }, { role: 'detail', label: '✨ 附加效益', text: '[and human errors]', slot: true }] },
+      ck_w11: { icon: '⏳➡️💎', scene: '畫面聯想：把省下來的沙漏時間 ⏳ 轉移投入到鑽石級高價值任務 💎',
+        formula: [{ role: 'goal', label: '核心目標', text: 'Help the team' }, { role: 'core', label: '🔑 核心語塊', text: 'spend more time on', key: true }, { role: 'detail', label: '💎 價值對象', text: 'higher-value tasks', key: true }] },
+      ck_w12: { icon: '🔍⏳📬', scene: '畫面聯想：先核對資料 🔍 再把準確答案裝進信封 📬 準時回傳給對方',
+        formula: [{ role: 'core', label: '先核對', text: 'Let me check, and' }, { role: 'goal', label: '🔑 核心語塊', text: 'get back to you', key: true }, { role: 'time', label: '⏰ 回覆期限', text: '[by tomorrow]', slot: true }] },
+      ck_w13: { icon: '🧱0️⃣🏗️', scene: '畫面聯想：站在空地 0️⃣ 上一塊磚一塊磚從地基開始自己蓋起大樓 🏗️',
+        formula: [{ role: 'core', label: '動作', text: 'build / write [sth.]' }, { role: 'detail', label: '🔑 核心語塊', text: 'from scratch', key: true }] },
+      ck_w14: { icon: '🏃‍♂️📬✅', scene: '畫面聯想：快步跑起來 🏃‍♂️ 把落後積壓的信件與進度通通追平 ✅',
+        formula: [{ role: 'time', label: '空檔時間', text: 'Take an hour to' }, { role: 'goal', label: '🔑 核心語塊', text: 'catch up on', key: true }, { role: 'detail', label: '📦 積壓項目', text: '[emails / work / rest]', slot: true }] },
+      ck_w15: { icon: '🧩💡👌', scene: '畫面聯想：兩片拼圖「喀！」一聲完美吻合 🧩 聽起來完全合情合理',
+        formula: [{ role: 'core', label: '主詞/整件事', text: 'That / Doing A' }, { role: 'goal', label: '🔑 核心語塊', text: 'makes (total) sense', key: true }, { role: 'ask', label: '❓ 問句版', text: 'Does that make sense?' }] },
+      ck_w16: { icon: '⚾🤝⏱️', scene: '畫面聯想：像棒球跑者輕踩一下壘包 ⚾ 快速碰個面確認近況不拖泥帶水',
+        formula: [{ role: 'opener', label: '發起', text: "Let's / Just writing to" }, { role: 'core', label: '🔑 核心語塊', text: 'touch base', key: true }, { role: 'time', label: '⏰ 時間/主題', text: '[next Monday / on X]', slot: true }] },
+      ck_w17: { icon: '🎤😊❓', scene: '畫面聯想：簡報完美落地 🎤 微笑張開雙手歡迎台下發問 ❓',
+        formula: [{ role: 'opener', label: '致謝收尾', text: 'Thank you—' }, { role: 'goal', label: '🔑 核心語塊', text: "I'm happy to take any questions", key: true }] },
+
+      // --- Transitions & Logic (15) ---
+      ck_l01: { icon: '🔭🧠💬', scene: '畫面聯想：拿望遠鏡 🔭 在自己目前看得到的範圍內客觀分享資訊',
+        formula: [{ role: 'opener', label: '🔑 開場緩衝', text: 'As far as I know,', key: true }, { role: 'core', label: '📦 事實主句', text: '[everyone has finished...]', slot: true }] },
+      ck_l02: { icon: '🏃‍♂️📈🌅', scene: '畫面聯想：跑馬拉松長跑 🏃‍♂️ 眼光放遠看地平線上的長期曲線 📈',
+        formula: [{ role: 'contrast', label: '眼前投入', text: 'Takes effort now, but' }, { role: 'goal', label: '長期回報', text: 'it pays off' }, { role: 'time', label: '🔑 核心語塊', text: 'in the long run', key: true }] },
+      ck_l03: { icon: '❌🅰️➡️✅🅱️', scene: '畫面聯想：把舊路 A 打叉 ❌，箭頭果斷切換到更好的新路 B ✅',
+        formula: [{ role: 'contrast', label: '🔑 捨棄舊法', text: 'Instead of [舊做法 V-ing],', key: true }, { role: 'goal', label: '✅ 改採新法', text: '[we can do B]', slot: true }] },
+      ck_l04: { icon: '⚖️🔀🎯', scene: '畫面聯想：天秤 ⚖️ 左右擺動——答案不是死的，要看右邊那個關鍵變數 🎯',
+        formula: [{ role: 'core', label: '主詞', text: 'It / The time' }, { role: 'cond', label: '🔑 核心語塊', text: 'depends on', key: true }, { role: 'clause', label: '📦 決定因素', text: '[who / which / how...]', slot: true }] },
+      ck_l05: { icon: '🎬🔦👉', scene: '畫面聯想：把舞台聚光燈 🔦 轉向某個主題👉「一說到這個領域…」',
+        formula: [{ role: 'opener', label: '🔑 聚焦話題', text: 'When it comes to [主題/V-ing],', key: true }, { role: 'core', label: '📦 核心觀點', text: '[consistency matters most]', slot: true }] },
+      ck_l06: { icon: '➕🅰️➕🅱️', scene: '畫面聯想：雙重加乘 ➕ 不但有好處 A，還附贈驚喜好處 B！',
+        formula: [{ role: 'core', label: '主詞+動詞', text: 'It shows' }, { role: 'goal', label: '🔑 第一優點', text: 'not only [A],', key: true }, { role: 'goal', label: '🔑 第二優點', text: 'but also [B]', key: true }] },
+      ck_l07: { icon: '🔑🚪➡️✨', scene: '畫面聯想：只要手上有這把關鍵鑰匙 🔑，後面那扇成功之門 🚪 就會開',
+        formula: [{ role: 'cond', label: '🔑 唯一條件', text: 'As long as [條件子句],', key: true }, { role: 'goal', label: '✨ 必然結果', text: "[you're making progress]", slot: true }] },
+      ck_l08: { icon: '🌧️🚶‍♂️☀️', scene: '畫面聯想：即使外面下著雨 🌧️，依然撐傘堅定往前走 🚶‍♂️',
+        formula: [{ role: 'contrast', label: '🔑 讓步事實', text: 'Even though [困難/小事],', key: true }, { role: 'core', label: '💪 依然成立', text: '[they save a lot of time]', slot: true }] },
+      ck_l09: { icon: '🎯⬅️⚡', scene: '畫面聯想：把結論箭頭往回指，直接點出背後真正的電力來源 ⚡（原因）',
+        formula: [{ role: 'reason', label: '🔑 揭曉原因', text: 'The reason is that', key: true }, { role: 'clause', label: '📦 完整原因句', text: '[each region is different]', slot: true }] },
+      ck_l10: { icon: '🤚⚖️✋', scene: '畫面聯想：攤開左手說優點 🤚，再翻開右手 ✋ 呈現另一個面向',
+        formula: [{ role: 'core', label: '面向 A', text: '[Point A];' }, { role: 'contrast', label: '🔑 翻轉視角', text: 'on the other hand,', key: true }, { role: 'clause', label: '面向 B', text: '[Point B]', slot: true }] },
+      ck_l11: { icon: '🔄💬💡', scene: '畫面聯想：把複雜的專業術語丟進翻譯機 🔄 吐出一句秒懂的大白話 💡',
+        formula: [{ role: 'opener', label: '🔑 白話總結', text: 'In other words,', key: true }, { role: 'goal', label: '📦 精簡核心', text: '[we want proactive monitoring]', slot: true }] },
+      ck_l12: { icon: '🫶💬✨', scene: '畫面聯想：手放胸口 🫶 真誠敞開心房，說出心裡最真實的感受',
+        formula: [{ role: 'opener', label: '🔑 真誠開場', text: 'To be honest,', key: true }, { role: 'core', label: '📦 內心想法', text: '[I was a little worried]', slot: true }] },
+      ck_l13: { icon: '🌅🎯🏁', scene: '畫面聯想：一天結束夕陽西下 🌅，濾掉所有雜音後最核心的終點 🏁',
+        formula: [{ role: 'opener', label: '🔑 終極結論', text: 'At the end of the day,', key: true }, { role: 'goal', label: '📦 最重要原則', text: '[our priority is...]', slot: true }] },
+      ck_l14: { icon: '⛰️🛡️🚶', scene: '畫面聯想：不管前方山多高 ⛰️，內心的原則與決心都不會改變 🛡️',
+        formula: [{ role: 'cond', label: '🔑 無條件前提', text: 'No matter [what/how ...],', key: true }, { role: 'core', label: '💪 不變行動', text: "[we'll handle it]", slot: true }] },
+      ck_l15: { icon: '👍↪️🎯', scene: '畫面聯想：先點讚肯定對方 👍，再優雅轉彎 ↪️ 帶出更進階的觀點',
+        formula: [{ role: 'core', label: '先肯定', text: '[A is great];' }, { role: 'contrast', label: '🔑 優雅轉折', text: 'that being said,', key: true }, { role: 'goal', label: '進階觀點', text: '[B is still essential]', slot: true }] }
+    };
+
+    // Smart Linguistic Role Classifier for ANY English chunk (works on all 27 books + curated examples!)
+    window.analyzeChunkRole = function(chunkText, idx, totalChunks) {
+      const raw = (chunkText || '').trim();
+      const low = raw.toLowerCase().replace(/^["'“”‘’(\[]+/, '');
+
+      // 1. Discourse / Attitude Openers
+      if (/^(to be honest|honestly|actually|basically|frankly|by the way|in other words|as far as|at the end of the day|generally speaking|in fact|personally|from my experience|in my opinion|first of all|to wrap up|to sum up|for example|for instance|of course|well,|so,|now,|look,|listen,|hey,|hi,|excuse me|thank you|thanks)/.test(low)) {
+        return CHUNK_ROLE_DEFS.opener;
+      }
+      // 2. Contrast / Concession / Alternative
+      if (/^(but\b|however\b|although\b|though\b|even though\b|whereas\b|yet\b|instead of\b|on the other hand\b|that being said\b|rather than\b|despite\b|in spite of\b|except\b|still\b|otherwise\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.contrast;
+      }
+      // 3. Reason / Cause
+      if (/^(because\b|since\b|due to\b|the reason\b|thanks to\b|as a result of\b|seeing that\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.reason;
+      }
+      // 4. Condition / Hypothesis
+      if (/^(if\b|unless\b|whether\b|as long as\b|no matter\b|in case\b|provided\b|suppose\b|assuming\b|even if\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.cond;
+      }
+      // 5. Time / Sequence
+      if (/^(when\b|whenever\b|while\b|before\b|after\b|until\b|till\b|once\b|as soon as\b|during\b|then\b|first\b|second\b|finally\b|recently\b|lately\b|yesterday\b|tomorrow\b|today\b|last\b|next\b|every\b|in the long run\b|right now\b|at first\b|meanwhile\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.time;
+      }
+      // 6. Purpose / Result
+      if (/^(to\s+[a-z]+|in order to\b|so that\b|so\b|therefore\b|thus\b|that way\b|which means\b|end up\b|ended up\b|for\s+[a-z]+ing\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.goal;
+      }
+      // 7. Questions
+      if ((idx === 0 && /^(what|why|how|where|when|who|whose|which|do|does|did|is|are|was|were|can|could|would|will|should|have|has)\b/.test(low)) || (idx === totalChunks - 1 && /\?["'”]?$/.test(raw) && totalChunks === 1)) {
+        return CHUNK_ROLE_DEFS.ask;
+      }
+      // 8. Relative / Connector Clauses
+      if (/^(that\b|which\b|who\b|whose\b|where\b|and\b|or\b|not only\b|but also\b|as well as\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.clause;
+      }
+      // 9. Prepositional Detail (Where / How / With whom)
+      if (/^(in\b|at\b|on\b|with\b|without\b|about\b|from\b|into\b|onto\b|through\b|between\b|among\b|for\b|by\b|about\b|over\b|under\b|around\b|toward|towards|against\b|across\b|behind\b|within\b|including\b|regarding\b|according to\b)/.test(low)) {
+        return CHUNK_ROLE_DEFS.detail;
+      }
+      // 10. Default Core Subject + Verb
+      return CHUNK_ROLE_DEFS.core;
+    };
+
+    window.toggleChunksVisualMode = function() {
+      chunksState.showVisuals = !chunksState.showVisuals;
+      const btn = document.getElementById('btn-chk-visual');
+      if (btn) {
+        btn.textContent = chunksState.showVisuals ? '🎨 句型圖解: 開' : '🎨 句型圖解: 關';
+        btn.classList.toggle('active', chunksState.showVisuals);
+      }
+      renderActiveChunkCard();
+      renderChunksOverviewList();
+    };
+
+    window.toggleChunksLegend = function() {
+      const el = document.getElementById('chk-legend-drawer');
+      if (!el) return;
+      const opening = el.style.display !== 'block';
+      el.style.display = opening ? 'block' : 'none';
+      if (opening && !el.dataset.rendered) {
+        const itemsHtml = Object.values(CHUNK_ROLE_DEFS).map(r =>
+          `<div class="chk-legend-item ${r.cls}" title="${escapeHtmlChk(r.desc)}">
+             <span style="font-size: 0.95rem;">${r.icon}</span>
+             <div>
+               <div>${escapeHtmlChk(r.label)}</div>
+               <div style="font-size: 0.67rem; font-weight: 600; opacity: 0.85;">${escapeHtmlChk(r.desc)}</div>
+             </div>
+           </div>`
+        ).join('');
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <strong style="font-size: 0.82rem; color: var(--primary);">🧭 一眼看懂英文句型角色圖示（顏色＋圖示固定對應，幫助大腦建立視覺記憶！）</strong>
+            <button type="button" class="speed-btn" onclick="toggleChunksLegend()" style="font-size:0.72rem; padding:0.15rem 0.5rem;">收起</button>
+          </div>
+          <div class="chk-legend-grid">${itemsHtml}</div>
+        `;
+        el.dataset.rendered = '1';
+      }
+    };
+
+    function renderVisualMemoryBanner(card, compactFront = false) {
+      if (!chunksState.showVisuals) return '';
+      if (card.kind === 'curated') {
+        const vm = CHUNKS_VISUAL_META[card.id];
+        if (!vm) return '';
+        return `
+          <div class="chk-visual-banner">
+            <div class="chk-visual-icon-orb" title="視覺聯想記憶圖示">${vm.icon}</div>
+            <div class="chk-visual-scene">
+              <small>🧠 視覺畫面聯想記憶${compactFront ? '（看圖回想英文語塊！）' : ''}</small>
+              ${escapeHtmlChk(vm.scene)}
+            </div>
+          </div>
+        `;
+      }
+      // For Book sentences: generate an instant high-level Sentence Blueprint summary pill strip on front/back
+      if (!compactFront && card.chunks && card.chunks.length > 0) {
+        const roles = card.chunks.map((ck, ci) => analyzeChunkRole(ck, ci, card.chunks.length));
+        const trail = roles.map(r => `${r.icon} ${r.label}`).join(' ➜ ');
+        return `
+          <div class="chk-blueprint-box">
+            <div class="chk-blueprint-title">
+              <span>🗺️ 本句型結構路線圖（點擊任一積木即可單獨聽發音）</span>
+              <span style="font-size:0.72rem; color:var(--text-muted);">${escapeHtmlChk(trail)}</span>
+            </div>
+            <div class="chk-blueprint-flow">
+              ${card.chunks.map((ck, ci) => {
+                const r = roles[ci];
+                const safeCk = ck.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const shortTxt = ck.length > 26 ? ck.slice(0, 26) + '…' : ck;
+                const arrow = ci < card.chunks.length - 1
+                  ? `<span class="chk-flow-arrow" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7H15M15 7L10 2M15 7L10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+                  : '';
+                return `<div class="chk-bp-node clickable ${r.cls}" onclick="event.stopPropagation(); clickChunkChip(${ci}, this)" title="點擊朗讀：${escapeHtmlChk(ck)}">
+                          <span class="chk-bp-role">${ci + 1}. ${r.icon} ${escapeHtmlChk(r.label)}</span>
+                          <span class="chk-bp-text">${escapeHtmlChk(shortTxt)}</span>
+                        </div>${arrow}`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderCuratedPatternBlueprint(card) {
+      if (!chunksState.showVisuals || card.kind !== 'curated') return '';
+      const vm = CHUNKS_VISUAL_META[card.id];
+      if (!vm || !vm.formula || !vm.formula.length) return '';
+      const nodesHtml = vm.formula.map((step, si) => {
+        const def = CHUNK_ROLE_DEFS[step.role] || CHUNK_ROLE_DEFS.core;
+        const extraCls = step.slot ? 'chk-bp-slot' : (step.key ? 'bp-key ' + def.cls : def.cls);
+        const arrow = si < vm.formula.length - 1
+          ? `<span class="chk-flow-arrow" aria-hidden="true"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7H15M15 7L10 2M15 7L10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+          : '';
+        return `<div class="chk-bp-node ${extraCls}">
+                  <span class="chk-bp-role">${def.icon} ${escapeHtmlChk(step.label)}</span>
+                  <span class="chk-bp-text">${escapeHtmlChk(step.text)}</span>
+                </div>${arrow}`;
+      }).join('');
+      return `
+        <div class="chk-blueprint-box">
+          <div class="chk-blueprint-title">
+            <span>🧩 句型套用公式圖解（虛線框 = 可自由替換的槽位，換字就能造新句！）</span>
+          </div>
+          <div class="chk-blueprint-flow">${nodesHtml}</div>
+        </div>
+      `;
+    }
+
+    function buildRoleAwareChunkChip(ck, ci, totalChunks, isHidden = false) {
+      const r = analyzeChunkRole(ck, ci, totalChunks);
+      if (!chunksState.showVisuals) {
+        if (isHidden) {
+          return `<button type="button" class="chk-chip chk-hidden" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊偷看第 ${ci + 1} 組語塊並發音"><span class="chk-chip-num">${ci + 1}</span> 👁️ 偷看第 ${ci + 1} 組</button>`;
+        }
+        return `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊聽這組語塊發音"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`;
+      }
+      if (isHidden) {
+        return `<button type="button" class="chk-chip chk-hidden has-role" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊偷看第 ${ci + 1} 組語塊並發音">
+                  <span class="chk-chip-role-row"><span class="chk-chip-num">${ci + 1}</span> ${r.icon} ${escapeHtmlChk(r.label)}</span>
+                  <span class="chk-chip-text-row" style="font-size:0.84rem;">👁️ 偷看這組英文</span>
+                </button>`;
+      }
+      return `<button type="button" class="chk-chip has-role ${r.cls}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="${escapeHtmlChk(r.label)}（${escapeHtmlChk(r.desc)}）— 點擊聽發音">
+                <span class="chk-chip-role-row"><span class="chk-chip-num">${ci + 1}</span> ${r.icon} ${escapeHtmlChk(r.label)}</span>
+                <span class="chk-chip-text-row">${escapeHtmlChk(ck)}</span>
+              </button>`;
+    }
+
+    function joinChunkChipsWithArrows(chipsArr) {
+      if (!chunksState.showVisuals) return chipsArr.join('');
+      const arrowSvg = `<span class="chk-flow-arrow" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7H15M15 7L10 2M15 7L10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+      return chipsArr.join(arrowSvg);
+    }
+
 
     function loadChunksProgress() {
       try {
@@ -13017,8 +13536,12 @@ window.ALL_BOOKS_DATA = {};
           const safeExEng = ex.eng.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
           const chipsHtml = ex.chunks.map((ck, ci) => {
             const safeCk = ck.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            if (chunksState.showVisuals) {
+              const r = analyzeChunkRole(ck, ci, ex.chunks.length);
+              return `<span class="chk-mini-chip ${r.cls}" onclick="event.stopPropagation(); speakChunkText('${safeCk}')" title="${escapeHtmlChk(r.label)} — 點擊朗讀此語塊">${r.icon} ${escapeHtmlChk(ck)}</span>`;
+            }
             return `<span class="chk-mini-chip chk-c${ci % 6}" onclick="event.stopPropagation(); speakChunkText('${safeCk}')" title="點擊朗讀此語塊">${ci + 1}. ${escapeHtmlChk(ck)}</span>`;
-          }).join('');
+          }).join(chunksState.showVisuals ? ' <span style="opacity:0.5;font-weight:900;align-self:center;">➜</span> ' : '');
           return `
             <div class="chk-example-box">
               <div class="chk-example-title">
@@ -13104,16 +13627,14 @@ window.ALL_BOOKS_DATA = {};
                 ? `<div class="chk-prompt-chi"><div style="font-size: 0.78rem; color: #0d9488; margin-bottom: 0.25rem;">🧱 高頻必背 Chunk（點擊發音，翻面看中文與 2 個實戰例句）</div><div style="font-size: 1.45rem; color: var(--primary); cursor: pointer;" onclick="speakChunkText('${card.headlineChunk.replace(/'/g, "\\'")}')">🔊 ${escapeHtmlChk(card.headlineChunk)}</div></div>`
                 : `<div class="chk-prompt-chi" style="font-size: 0.84rem; color: var(--text-muted);">👆 點擊任一彩色語塊單獨聽發音，或點「🔄 翻面」看中文翻譯與解析</div>`);
 
-          const chunksHtml = card.chunks.map((ck, ci) => {
+          const chunksHtml = joinChunkChipsWithArrows(card.chunks.map((ck, ci) => {
             const isHidden = (chunksState.frontDir === 'chi') && !chunksState.peekedSet[ci];
-            if (isHidden) {
-              return `<button type="button" class="chk-chip chk-hidden" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊偷看第 ${ci + 1} 組語塊並發音"><span class="chk-chip-num">${ci + 1}</span> 👁️ 偷看第 ${ci + 1} 組</button>`;
-            }
-            return `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊聽這組語塊發音"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`;
-          }).join('');
+            return buildRoleAwareChunkChip(ck, ci, card.chunks.length, isHidden);
+          }));
 
           box.innerHTML = `
             ${metaBar}
+            ${renderVisualMemoryBanner(card, true)}
             ${promptBlock}
             <div class="chk-chunks-flow">${chunksHtml}</div>
             <div style="text-align: center; font-size: 0.78rem; color: var(--text-muted);">
@@ -13130,9 +13651,9 @@ window.ALL_BOOKS_DATA = {};
                </div>`
             : '';
 
-          const chunksHtml = card.chunks.map((ck, ci) =>
-            `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)" title="點擊聽第 ${ci + 1} 組發音"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`
-          ).join('');
+          const chunksHtml = joinChunkChipsWithArrows(card.chunks.map((ck, ci) =>
+            buildRoleAwareChunkChip(ck, ci, card.chunks.length, false)
+          ));
 
           const fullSentHtml = card.kind === 'book'
             ? `<div style="background: var(--bg-color); border-radius: 12px; padding: 0.8rem 0.95rem; border: 1px solid var(--border-color);">
@@ -13144,6 +13665,8 @@ window.ALL_BOOKS_DATA = {};
           box.innerHTML = `
             ${metaBar}
             ${headlineBar}
+            ${renderVisualMemoryBanner(card, false)}
+            ${renderCuratedPatternBlueprint(card)}
             ${card.kind === 'book' ? `<div class="chk-chunks-flow">${chunksHtml}</div>` : ''}
             ${fullSentHtml}
             ${renderExamplesBlock(card)}
@@ -13161,16 +13684,20 @@ window.ALL_BOOKS_DATA = {};
         const visibleChunks = card.chunks.slice(0, chunksState.snowballStep);
         const remainingCount = card.chunks.length - chunksState.snowballStep;
 
-        const chipsHtml = card.chunks.map((ck, ci) => {
+        const chipsHtml = joinChunkChipsWithArrows(card.chunks.map((ck, ci) => {
           if (ci < chunksState.snowballStep) {
-            return `<button type="button" class="chk-chip chk-c${ci % 6}" data-cidx="${ci}" onclick="clickChunkChip(${ci}, this)"><span class="chk-chip-num">${ci + 1}</span> ${escapeHtmlChk(ck)}</button>`;
+            return buildRoleAwareChunkChip(ck, ci, card.chunks.length, false);
           }
-          return `<span class="chk-chip chk-hidden" style="opacity:0.55; cursor:default;"><span class="chk-chip-num">${ci + 1}</span> 🔒 待解鎖</span>`;
-        }).join('');
+          const r = analyzeChunkRole(ck, ci, card.chunks.length);
+          return chunksState.showVisuals
+            ? `<span class="chk-chip chk-hidden has-role" style="opacity:0.62; cursor:default;"><span class="chk-chip-role-row"><span class="chk-chip-num">${ci + 1}</span> ${r.icon} ${escapeHtmlChk(r.label)}</span><span class="chk-chip-text-row" style="font-size:0.82rem;">🔒 待解鎖</span></span>`
+            : `<span class="chk-chip chk-hidden" style="opacity:0.55; cursor:default;"><span class="chk-chip-num">${ci + 1}</span> 🔒 待解鎖</span>`;
+        }));
 
         const builtSentence = visibleChunks.join(' ');
         box.innerHTML = `
           ${metaBar}
+          ${card.kind === 'curated' ? renderVisualMemoryBanner(card, true) : ''}
           <div class="chk-prompt-chi">
             <div style="font-size: 0.78rem; color: #0d9488; margin-bottom: 0.2rem;">⛄ 雪球堆疊法（進度：第 ${chunksState.snowballStep} / ${card.chunks.length} 組）— 每加一組就從頭跟著唸一次！</div>
             ${card.kind === 'curated' ? `<strong style="color:var(--primary);">${escapeHtmlChk(card.headlineChunk)}</strong> (${escapeHtmlChk(card.headlineChi)}) · ` : ''}${escapeHtmlChk(card.chi)}
@@ -13198,14 +13725,35 @@ window.ALL_BOOKS_DATA = {};
         const flipBtn = document.getElementById('btn-chk-flip-main');
         if (flipBtn) flipBtn.innerHTML = '<i class="fas fa-eye"></i> 直接看答案';
 
+        const skeletonHtml = chunksState.showVisuals
+          ? `<div class="chk-quiz-skeleton">
+               <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted);">🗺️ 句型順序提示：</span>
+               ${card.chunks.map((ck, ci) => {
+                 const r = analyzeChunkRole(ck, ci, card.chunks.length);
+                 const filled = ci < chunksState.quizPicked.length;
+                 const sep = ci < card.chunks.length - 1 ? '<span style="opacity:0.45;font-weight:900;">➜</span>' : '';
+                 return `<span class="chk-skel-slot ${r.cls} ${filled ? 'filled' : ''}">${filled ? '✅' : (ci + 1) + '.'} ${r.icon} ${escapeHtmlChk(r.label)}</span>${sep}`;
+               }).join('')}
+             </div>`
+          : '';
+
         const answerChips = chunksState.quizPicked.length > 0
-          ? chunksState.quizPicked.map((origIdx, pos) =>
-              `<span class="chk-chip chk-c${origIdx % 6}" style="cursor:pointer;" onclick="speakChunkText('${card.chunks[origIdx].replace(/'/g, "\\'")}')"><span class="chk-chip-num">${pos + 1}</span> ${escapeHtmlChk(card.chunks[origIdx])}</span>`
-            ).join('')
-          : `<span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">👆 請依正確順序點擊下方打亂的語塊，拼回完整英文句子！</span>`;
+          ? joinChunkChipsWithArrows(chunksState.quizPicked.map((origIdx, pos) => {
+              const txt = card.chunks[origIdx];
+              const safeTxt = txt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+              const r = analyzeChunkRole(txt, origIdx, card.chunks.length);
+              return chunksState.showVisuals
+                ? `<span class="chk-chip has-role ${r.cls}" style="cursor:pointer;" onclick="speakChunkText('${safeTxt}')"><span class="chk-chip-role-row"><span class="chk-chip-num">${pos + 1}</span> ${r.icon} ${escapeHtmlChk(r.label)}</span><span class="chk-chip-text-row">${escapeHtmlChk(txt)}</span></span>`
+                : `<span class="chk-chip chk-c${origIdx % 6}" style="cursor:pointer;" onclick="speakChunkText('${safeTxt}')"><span class="chk-chip-num">${pos + 1}</span> ${escapeHtmlChk(txt)}</span>`;
+            }))
+          : `<span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">👆 請依上方句型順序點擊下方打亂的語塊，拼回完整英文句子！</span>`;
 
         const poolChips = chunksState.quizShuffled.map(item => {
           const used = chunksState.quizPicked.includes(item.origIdx);
+          const r = analyzeChunkRole(item.text, item.origIdx, card.chunks.length);
+          if (chunksState.showVisuals) {
+            return `<button type="button" class="chk-chip has-role ${r.cls} ${used ? 'chk-used' : ''}" onclick="pickQuizChunk(${item.origIdx}, this)"><span class="chk-chip-role-row">${r.icon} ${escapeHtmlChk(r.label)}</span><span class="chk-chip-text-row">${escapeHtmlChk(item.text)}</span></button>`;
+          }
           return `<button type="button" class="chk-chip chk-c${item.origIdx % 6} ${used ? 'chk-used' : ''}" onclick="pickQuizChunk(${item.origIdx}, this)">${escapeHtmlChk(item.text)}</button>`;
         }).join('');
 
@@ -13218,10 +13766,12 @@ window.ALL_BOOKS_DATA = {};
 
         box.innerHTML = `
           ${metaBar}
+          ${card.kind === 'curated' ? renderVisualMemoryBanner(card, true) : ''}
           <div class="chk-prompt-chi">
             <div style="font-size: 0.78rem; color: #7c3aed; margin-bottom: 0.2rem;">🧩 語塊重組測驗：看中文將下方打亂的語塊依序拼出英文</div>
             ${card.kind === 'curated' ? `<strong style="color:var(--primary);">${escapeHtmlChk(card.headlineChi)}</strong> · ` : ''}${escapeHtmlChk(card.chi)}
           </div>
+          ${skeletonHtml}
           <div class="chk-quiz-zone">${answerChips}</div>
           ${doneBanner}
           <div class="chk-chunks-flow">${poolChips}</div>
@@ -13241,11 +13791,16 @@ window.ALL_BOOKS_DATA = {};
       }
       listEl.innerHTML = chunksState.deck.map((c, i) => {
         const prog = chunksState.progress[c.id] || {};
-        const titleLine = c.kind === 'curated' ? `${c.headlineChunk} — ${c.headlineChi}` : c.chunks.join('  /  ');
+        const vm = c.kind === 'curated' ? CHUNKS_VISUAL_META[c.id] : null;
+        const iconPrefix = (chunksState.showVisuals && vm) ? `${vm.icon} ` : '';
+        const roleIcons = (chunksState.showVisuals && c.kind === 'book')
+          ? ' · ' + c.chunks.map((ck, ci) => analyzeChunkRole(ck, ci, c.chunks.length).icon).join('➜')
+          : '';
+        const titleLine = c.kind === 'curated' ? `${iconPrefix}${c.headlineChunk} — ${c.headlineChi}` : c.chunks.join('  /  ');
         return `
           <div class="chk-overview-item ${i === chunksState.idx ? 'active' : ''}" onclick="jumpToChunkCard(${i})">
             <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">
-              <span>#${i + 1} · ${escapeHtmlChk(c.tag)} (${c.chunks.length}組)</span>
+              <span>#${i + 1} · ${escapeHtmlChk(c.tag)} (${c.chunks.length}組${roleIcons})</span>
               <span>${prog.mastered ? '✅' : ''}${prog.starred ? '⭐' : ''}</span>
             </div>
             <div style="font-size: 0.86rem; font-weight: 700; color: var(--text-main); line-height: 1.4;">${escapeHtmlChk(titleLine)}</div>
