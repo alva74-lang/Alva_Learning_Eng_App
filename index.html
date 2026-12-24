@@ -928,7 +928,7 @@
     }
 
     @media print {
-      .navbar, .main-tabs, .bottom-dock, #pdf-toolbar-card, #pdf-iframe-wrap, #view-bookshelf, #view-practice, #view-vocab, #view-bookmarks, #view-chunks {
+      .navbar, .main-tabs, .bottom-dock, #pdf-toolbar-card, #pdf-iframe-wrap, #view-bookshelf, #view-practice, #view-vocab, #view-bookmarks, #view-chunks, #view-speaking1m {
         display: none !important;
       }
       #view-pdf, #pdf-doc-container {
@@ -2785,6 +2785,235 @@
       background: rgba(13,148,136,0.1);
     }
 
+
+    /* ====== 1-Minute Topic Speaking Challenge (#view-speaking1m) ====== */
+    .sp1m-hero {
+      background: linear-gradient(135deg, #ea580c 0%, #db2777 52%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .sp1m-hero h2 { margin: 0; font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .sp1m-hero p { margin: 0.32rem 0 0; font-size: 0.83rem; color: #ffedd5; line-height: 1.48; }
+
+    .sp1m-cat-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+      align-items: center;
+    }
+    .sp1m-cat-btn {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 99px;
+      padding: 0.34rem 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sp1m-cat-btn.active {
+      background: #ffffff;
+      color: #c2410c;
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+
+    .sp1m-stage {
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .sp1m-topic-card {
+      background: var(--bg-color);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .sp1m-topic-eng {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .sp1m-topic-chi {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .sp1m-chunks-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .sp1m-target-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.dark-mode .sp1m-target-chip {
+      background: rgba(245,158,11,0.22);
+      color: #fde68a;
+      border-color: #f59e0b;
+    }
+    .sp1m-target-chip.hit {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      border-color: #22c55e !important;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.28);
+      transform: scale(1.04);
+    }
+    body.dark-mode .sp1m-target-chip.hit {
+      background: rgba(34,197,94,0.28) !important;
+      color: #bbf7d0 !important;
+    }
+
+    .sp1m-ideas-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.45rem;
+    }
+    .sp1m-idea-pill {
+      background: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 10px;
+      padding: 0.48rem 0.68rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .sp1m-timer-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(234,88,12,0.06), rgba(124,58,237,0.06));
+      border: 1.5px solid var(--border-color);
+    }
+    .sp1m-timer-panel.recording-live {
+      border-color: #ef4444;
+      background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(219,39,119,0.08));
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.16);
+    }
+    .sp1m-clock {
+      font-size: 2.6rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .sp1m-timer-panel.recording-live .sp1m-clock {
+      color: #dc2626;
+    }
+    .sp1m-bar-wrap {
+      width: 100%;
+      max-width: 520px;
+      height: 10px;
+      background: var(--border-color);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .sp1m-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+      transition: width 0.25s linear;
+    }
+
+    .sp1m-live-transcript {
+      width: 100%;
+      min-height: 92px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.78rem 0.95rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .sp1m-chunk-hl {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      padding: 0.06rem 0.35rem;
+      border-radius: 6px;
+      border-bottom: 2px solid #22c55e;
+    }
+    body.dark-mode .sp1m-chunk-hl {
+      background: rgba(34,197,94,0.28);
+      color: #bbf7d0;
+    }
+
+    .sp1m-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.55rem;
+      width: 100%;
+    }
+    .sp1m-metric-box {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+    }
+    .sp1m-metric-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .sp1m-metric-lbl {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .sp1m-sample-box {
+      background: rgba(13,148,136,0.06);
+      border: 1.5px solid rgba(13,148,136,0.35);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+    }
+
+    .sp1m-history-item {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.72rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
   </style>
 </head>
 <body>
@@ -2823,6 +3052,9 @@
         </button>
         <button class="icon-btn" id="btn-open-chunks-nav" onclick="openChunksFlashcards()" style="background: linear-gradient(135deg, rgba(15,118,110,0.26), rgba(2,132,199,0.24)); border-color: rgba(94,234,212,0.5);" title="Chunks 語塊拆句記憶閃卡（含例句）：把句子拆解一組一組的，支援翻面、雪球堆疊與語塊拼句！">
           <i class="fas fa-cubes"></i> 🧱 Chunks閃卡
+        </button>
+        <button class="icon-btn" id="btn-open-sp1m-nav" onclick="openSpeaking1Min()" style="background: linear-gradient(135deg, rgba(234,88,12,0.28), rgba(219,39,119,0.26)); border-color: rgba(251,146,60,0.55);" title="每日 1 分鐘主題口說實戰：隨機抽題＋指定必用 Chunks＋即時轉文字＋錄音回放！">
+          <i class="fas fa-microphone-lines"></i> 🎙️ 1分鐘口說
         </button>
         <a class="icon-btn" href="sentence_memory_coach.html" style="text-decoration: none;" title="開啟英文句子脫稿記憶與簡報教練 App">
           <i class="fas fa-brain"></i> 🧠 背句教練
@@ -2921,6 +3153,9 @@
         <button type="button" id="btn-open-chunks-shelf" onclick="openChunksFlashcards()" style="background: linear-gradient(135deg, #0f766e, #0284c7); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(15,118,110,0.34);" title="把英文句子拆解成一組一組語塊，以翻面閃卡、雪球堆疊與語塊重組方式快速記憶（含 50 組高頻語塊例句 + 全書櫃 27 部教材）！">
           <i class="fas fa-cubes"></i> 🧱 Chunks 語塊閃卡 (拆句記憶)
         </button>
+        <button type="button" id="btn-open-sp1m-shelf" onclick="openSpeaking1Min()" style="background: linear-gradient(135deg, #ea580c, #db2777); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.9rem; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(234,88,12,0.35);" title="每日 1 分鐘主題口說實戰：42 題生活與職場隨機抽題 ＋ 指定 2 個必用 Chunks 即時偵測 ＋ 語音錄音回放！">
+          <i class="fas fa-microphone-lines"></i> 🎙️ 1 分鐘主題口說 (42題實戰)
+        </button>
         <button type="button" onclick="openGeminiAddModal(true)" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; border-radius: 99px; padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 6px rgba(79,70,229,0.28);" title="直接貼上手機 Gemini 產出的 YouTube 音樂、文章或工作講稿 JSON，立即新增到書櫃！">
           <i class="fas fa-wand-magic-sparkles"></i> 手機 Gemini 新增教材
         </button>
@@ -2956,6 +3191,9 @@
     </div>
     <div class="tab-pill" id="tab-chunks" onclick="switchTab('chunks')">
       <i class="fas fa-cubes" style="color: #0f766e;"></i> Chunks 閃卡 <span class="badge-count" id="chunks-mastered-badge">0</span>
+    </div>
+    <div class="tab-pill" id="tab-speaking1m" onclick="switchTab('speaking1m')">
+      <i class="fas fa-microphone-lines" style="color: #ea580c;"></i> 1分鐘口說 <span class="badge-count" id="sp1m-count-badge">0次</span>
     </div>
     <div class="tab-pill" id="tab-pdf" onclick="switchTab('pdf')">
       <i class="fas fa-file-pdf" style="color: #dc2626;"></i> PDF 雙語講義
@@ -3573,6 +3811,146 @@
     </div>
   </div>
 
+
+  <!-- VIEW: 1-Minute Topic Speaking Challenge (#view-speaking1m) -->
+  <div class="container" id="view-speaking1m" style="display: none; grid-template-columns: minmax(0, 1fr); gap: 0.9rem;">
+    <!-- Hero -->
+    <div class="sp1m-hero">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; flex-wrap: wrap;">
+        <div>
+          <h2><i class="fas fa-microphone-lines"></i> 🎙️ 每日 1 分鐘主題口說實戰 (Output Challenge)</h2>
+          <p>突破「聽得懂卻說不出口」的最強訓練！隨機抽一題生活或職場情境，<strong>強制在 60 秒內用出指定的 2 個 Chunks 語塊</strong>，全程即時轉文字＋語音錄音回放，卡詞不准查字典、直接用簡單英文繞過去！</p>
+        </div>
+        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
+          <span class="chk-badge" id="sp1m-hero-streak" style="background: rgba(255,255,255,0.22); color: #fff;">🔥 累計完成 0 次</span>
+        </div>
+      </div>
+
+      <div class="sp1m-cat-row">
+        <button type="button" class="sp1m-cat-btn active" id="btn-sp1m-cat-all" onclick="setSp1mCategory('all')">🎲 全部題庫 (42題)</button>
+        <button type="button" class="sp1m-cat-btn" id="btn-sp1m-cat-work" onclick="setSp1mCategory('work')">💼 職場會議 & 1-on-1 (12)</button>
+        <button type="button" class="sp1m-cat-btn" id="btn-sp1m-cat-daily" onclick="setSp1mCategory('daily')">💬 日常生活 & 心情 (12)</button>
+        <button type="button" class="sp1m-cat-btn" id="btn-sp1m-cat-social" onclick="setSp1mCategory('social')">✈️ 旅遊 & 社交破冰 (9)</button>
+        <button type="button" class="sp1m-cat-btn" id="btn-sp1m-cat-opinion" onclick="setSp1mCategory('opinion')">🧠 觀點 & 臨場反應 (9)</button>
+        <button type="button" class="sp1m-cat-btn" id="btn-sp1m-cat-custom" onclick="toggleSp1mCustomDrawer()" style="background: rgba(15,23,42,0.32); border-color: rgba(255,255,255,0.5);">✏️ 自訂練習題目</button>
+      </div>
+
+      <!-- Custom Topic Drawer -->
+      <div id="sp1m-custom-drawer" style="display: none; margin-top: 0.75rem; background: rgba(15,23,42,0.28); border: 1px solid rgba(255,255,255,0.32); border-radius: 12px; padding: 0.75rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem;">
+          <input type="text" id="sp1m-custom-topic" class="search-input" placeholder="輸入你想演練的主題（如：向主管報告下週專案進度）" style="background: #fff; color: #0f172a;">
+          <input type="text" id="sp1m-custom-chunks" class="search-input" placeholder="指定必用 Chunks（逗號分隔，如：walk you through, on the same page）" style="background: #fff; color: #0f172a;">
+        </div>
+        <div style="margin-top: 0.5rem; display: flex; gap: 0.45rem; justify-content: flex-end;">
+          <button type="button" class="speed-btn" onclick="applySp1mCustomTopic()" style="background: #fff; color: #c2410c; font-weight: 800; border: none;">
+            ✅ 套用這題開始練
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Challenge Stage -->
+    <div class="card">
+      <div class="sp1m-stage">
+        <!-- Top Selector Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
+            <button type="button" class="chk-action-btn primary" onclick="pickRandomSp1mTopic()" title="隨機抽取一題新挑戰">
+              <i class="fas fa-dice"></i> 🎲 隨機抽新題
+            </button>
+            <button type="button" class="chk-action-btn" onclick="stepSp1mTopic(-1)" title="上一題"><i class="fas fa-chevron-left"></i></button>
+            <select id="sp1m-topic-select" class="filter-select" onchange="selectSp1mTopicById(this.value)" style="max-width: 280px; font-weight: 700;"></select>
+            <button type="button" class="chk-action-btn" onclick="stepSp1mTopic(1)" title="下一題"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
+            <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">⏱️ 計時：</span>
+            <button type="button" class="speed-btn" id="btn-sp1m-dur-30" onclick="setSp1mDuration(30)">30秒</button>
+            <button type="button" class="speed-btn active" id="btn-sp1m-dur-60" onclick="setSp1mDuration(60)">60秒</button>
+            <button type="button" class="speed-btn" id="btn-sp1m-dur-90" onclick="setSp1mDuration(90)">90秒</button>
+          </div>
+        </div>
+
+        <!-- Topic Prompt + Target Chunks + Idea Starters -->
+        <div class="sp1m-topic-card" id="sp1m-topic-display"></div>
+
+        <!-- Timer & Recording Control Panel -->
+        <div class="sp1m-timer-panel" id="sp1m-timer-panel">
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+            <div class="sp1m-clock" id="sp1m-clock-display">01:00</div>
+            <div id="sp1m-status-tag" class="chk-badge" style="background: var(--primary-light); color: var(--primary); font-size: 0.82rem;">準備好就按下「開始 1 分鐘口說」！</div>
+          </div>
+          <div class="sp1m-bar-wrap">
+            <div class="sp1m-bar-fill" id="sp1m-progress-fill"></div>
+          </div>
+          <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; justify-content: center;">
+            <button type="button" class="chk-action-btn danger" id="btn-sp1m-start" onclick="toggleSp1mRecording()" style="padding: 0.62rem 1.35rem; font-size: 0.94rem;">
+              <i class="fas fa-microphone"></i> 🎙️ 開始 1 分鐘口說
+            </button>
+            <button type="button" class="chk-action-btn" id="btn-sp1m-reset" onclick="resetSp1mSession()">
+              <i class="fas fa-rotate-left"></i> 重新計時
+            </button>
+            <button type="button" class="chk-action-btn teal" id="btn-sp1m-toggle-sample" onclick="toggleSp1mSampleAnswer()">
+              <i class="fas fa-lightbulb"></i> 偷看母語參考範本
+            </button>
+          </div>
+
+          <!-- Live Metrics -->
+          <div class="sp1m-metrics-grid">
+            <div class="sp1m-metric-box">
+              <div class="sp1m-metric-val" id="sp1m-stat-words">0</div>
+              <div class="sp1m-metric-lbl">🗣️ 已說英文單字數</div>
+            </div>
+            <div class="sp1m-metric-box">
+              <div class="sp1m-metric-val" id="sp1m-stat-wpm">0</div>
+              <div class="sp1m-metric-lbl">⚡ 語速 (字/分鐘 WPM)</div>
+            </div>
+            <div class="sp1m-metric-box">
+              <div class="sp1m-metric-val" id="sp1m-stat-chunks" style="color: #059669;">0 / 2</div>
+              <div class="sp1m-metric-lbl">🎯 必用 Chunks 達標</div>
+            </div>
+            <div class="sp1m-metric-box">
+              <div class="sp1m-metric-val" id="sp1m-stat-elapsed">0s</div>
+              <div class="sp1m-metric-lbl">⏱️ 實際開口秒數</div>
+            </div>
+          </div>
+
+          <!-- Live Transcript Box -->
+          <div style="width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">
+              <span>📝 即時語音轉文字（講出指定 Chunks 會自動亮綠燈！）</span>
+              <button type="button" class="speed-btn" id="btn-sp1m-save-record" onclick="saveCurrentSp1mRecord()" style="display: none; background: #059669; color: #fff; border-color: #059669;">
+                <i class="fas fa-floppy-disk"></i> 💾 儲存這次口說紀錄
+              </button>
+            </div>
+            <div class="sp1m-live-transcript" id="sp1m-transcript-box">
+              <span style="color: var(--text-muted);">🎙️ 按下「開始 1 分鐘口說」後，直接用英文自由講出來——不需要背稿，卡詞就用更簡單的字解釋過去！</span>
+            </div>
+          </div>
+
+          <!-- Self Audio Playback (when MediaRecorder recorded audio) -->
+          <div id="sp1m-audio-playback-wrap" style="display: none; width: 100%; background: var(--card-bg); border: 1.5px solid #0284c7; border-radius: 12px; padding: 0.65rem 0.85rem;">
+            <div style="font-size: 0.8rem; font-weight: 800; color: #0284c7; margin-bottom: 0.35rem;">
+              🎧 重聽自己的 1 分鐘口說錄音（聽出哪裡停頓或卡詞，下一次會順一倍！）：
+            </div>
+            <audio id="sp1m-audio-player" controls style="width: 100%; height: 38px;"></audio>
+          </div>
+        </div>
+
+        <!-- Reference Model Answer (Collapsed by default so user speaks first!) -->
+        <div id="sp1m-sample-wrap" class="sp1m-sample-box" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- Past Speaking History -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem;">
+        <h3 style="margin: 0; font-size: 0.96rem;"><i class="fas fa-clock-rotate-left" style="color: #ea580c;"></i> 我的 1 分鐘口說成長紀錄 <span id="sp1m-history-count" style="color: var(--text-muted); font-size: 0.82rem; font-weight: 600;"></span></h3>
+        <button type="button" class="speed-btn" onclick="clearSp1mHistory()" title="清除歷史紀錄" style="font-size: 0.74rem;">🗑️ 清空紀錄</button>
+      </div>
+      <div id="sp1m-history-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+    </div>
+  </div>
+
   <!-- Sticky Bottom Control Dock for iPhone -->
   <div class="bottom-dock" id="bottom-dock-bar" style="display: none;">
     <div class="dock-inner">
@@ -3964,6 +4342,9 @@ window.ALL_BOOKS_DATA = {};
       const chkV = document.getElementById('view-chunks');
       if (chkV) chkV.style.display = 'none';
       if (typeof stopChunksAudio === 'function') stopChunksAudio();
+      const sp1mV = document.getElementById('view-speaking1m');
+      if (sp1mV) sp1mV.style.display = 'none';
+      if (typeof stopSp1mRecording === 'function') stopSp1mRecording(false);
       document.getElementById('bottom-dock-bar').style.display = 'none';
       document.getElementById('btn-back-bookshelf').style.display = 'none';
       document.getElementById('btn-yt-link').style.display = 'none';
@@ -5818,6 +6199,9 @@ window.ALL_BOOKS_DATA = {};
       const chkView = document.getElementById('view-chunks');
       if (chkView) chkView.style.display = tab === 'chunks' ? 'grid' : 'none';
       if (tab !== 'chunks' && typeof stopChunksAudio === 'function') stopChunksAudio();
+      const sp1mView = document.getElementById('view-speaking1m');
+      if (sp1mView) sp1mView.style.display = tab === 'speaking1m' ? 'grid' : 'none';
+      if (tab !== 'speaking1m' && typeof stopSp1mRecording === 'function') stopSp1mRecording(false);
 
       if (tab === 'vocab') renderVocabView();
       if (tab === 'bookmarks') renderBookmarksView();
@@ -5826,6 +6210,7 @@ window.ALL_BOOKS_DATA = {};
       if (tab === 'plan') initAndRenderStudyPlan();
       if (tab === 'cloze') initAndRenderClozeView();
       if (tab === 'chunks') initAndRenderChunksView();
+      if (tab === 'speaking1m') initAndRenderSp1mView();
     };
 
     window.openPdfReader = function(targetBookId) {
@@ -12899,6 +13284,1095 @@ window.ALL_BOOKS_DATA = {};
         else if (e.code === 'Space') { e.preventDefault(); flipCurrentChunkCard(); }
       });
     })();
+
+
+
+    // ====== 1-Minute Topic Speaking Challenge Engine (#view-speaking1m) ======
+    const STORAGE_KEY_SP1M_HIST = 'agy_sp1m_history_v1';
+
+    const SP1M_TOPICS = [
+      // --- Workplace & 1-on-1 (12) ---
+      {
+        id: 'sp_w01', cat: 'work',
+        eng: 'Give a 1-minute update to your manager about an automation tool or improvement you worked on recently.',
+        chi: '用 1 分鐘向主管報告你最近完成的一項自動化工具或流程改善成果。',
+        chunks: [
+          { text: 'walk you through', match: ['walk you through', 'walking you through', 'walked you through'], chi: '帶您一步步了解' },
+          { text: 'reduce repetitive', match: ['reduce repetitive', 'reducing repetitive', 'reduced repetitive', 'manual work'], chi: '減少重複性人工' }
+        ],
+        ideas: ['1. 原本的痛點（以前要花多少時間手動做）', '2. 你做了什麼工具或改善', '3. 帶來的效益與下一步計畫'],
+        sample: "Today, I'd like to quickly walk you through an improvement we recently completed for our team. Previously, everyone had to spend a lot of time checking files and entering data manually. So I built an automation tool to reduce repetitive manual work and improve accuracy. Now, the team can finish the same task much faster, and our next step is to connect it with our other tools into one smooth workflow.",
+        sampleChi: "今天我想快速帶您了解我們團隊最近完成的一項改善。以前大家必須花很多時間手動檢查檔案和輸入資料，所以我開發了一套自動化工具來減少重複性人工作業並提升準確度。現在團隊能更快完成同樣的任務，下一步則是將它與其他工具整合成更順暢的流程。"
+      },
+      {
+        id: 'sp_w02', cat: 'work',
+        eng: 'A cross-functional team wants to change a process quickly, but you see a system risk. Explain your concern and suggest a safer approach.',
+        chi: '跨部門想快速更改作業流程，但你看到系統風險。請向對方說明你的顧慮，並提出更穩妥的做法。',
+        chunks: [
+          { text: 'clarify one thing', match: ['clarify one thing', 'clarify something', 'like to clarify'], chi: '先釐清一件事' },
+          { text: 'start with a pilot', match: ['start with a pilot', 'as a pilot', 'small pilot', 'pilot first'], chi: '先從小規模試點開始' }
+        ],
+        ideas: ['1. 先肯定對方出發點，禮貌提出想釐清的事', '2. 點出過去系統卡住的風險經驗', '3. 建議先測試再挑一兩個料號做 Pilot'],
+        sample: "Before we make this change, I'd like to clarify one thing because I'm a little concerned about the system impact. We've had issues in our ERP system before when the setup wasn't complete, and orders got stuck. So my suggestion is to test the new process in the system first, and then start with a pilot using just one or two items before rolling it out to everything.",
+        sampleChi: "在我們做這項變更前，我想先釐清一件事，因為我有點擔心系統面的影響。過去我們在系統設定尚未齊全時曾經遇過訂單卡住的情況，所以我建議先在系統裡測試新流程，接著只挑一兩個項目作為先導試點，確認沒問題再全面推廣。"
+      },
+      {
+        id: 'sp_w03', cat: 'work',
+        eng: 'In a 1-on-1 meeting, nominate a teammate for an Outstanding Employee Award and explain why they deserve it.',
+        chi: '在 1-on-1 會議中，向主管提名一位優秀的團隊夥伴角逐優秀員工獎，並具體說明理由。',
+        chunks: [
+          { text: 'take ownership', match: ['take ownership', 'taken a lot of ownership', 'takes ownership', 'taking ownership'], chi: '展現高度當責精神' },
+          { text: 'supportive of the team', match: ['supportive of the team', 'supportive', 'supports the team'], chi: '非常支援團隊' }
+        ],
+        ideas: ['1. 直接說出你想提名誰', '2. 舉 1～2 個她具體做得很好的專案或貢獻', '3. 說明你會如何協助她完成提名送件'],
+        sample: "For the upcoming award, I'd really like to nominate Sarah. She has done an amazing job over the past two quarters, especially with supporting cross-regional activities. More importantly, she always takes ownership of difficult tasks and has been very supportive of the team whenever someone needs help. I've already asked her to fill out the form, and I'll help her submit it this week.",
+        sampleChi: "針對即將到來的獎項，我非常想提名 Sarah。她在過去兩季表現得非常出色，特別是在支援跨區域協作事務上。更重要的是，她面對困難任務總是主動當責，只要夥伴需要幫忙都非常樂於支援。我已經請她填寫表格，這週會協助她送件。"
+      },
+      {
+        id: 'sp_w04', cat: 'work',
+        eng: 'Your manager asks why you want to build a new dashboard when the team already has a daily report.',
+        chi: '主管問你：「我們已經有日常報表了，為什麼還要花時間開發新的 Dashboard？」請用 1 分鐘說服他。',
+        chunks: [
+          { text: 'instead of', match: ['instead of'], chi: '與其…不如…' },
+          { text: 'proactively identify', match: ['proactively identify', 'proactive', 'identify issues'], chi: '主動提前發現問題' }
+        ],
+        ideas: ['1. 肯定現有日常報表的用途（看狀態）', '2. 點出痛點（還是要靠人工找問題）', '3. 說明新 Dashboard 能主動列出 Action Required 清單'],
+        sample: "Our current daily report is very helpful for checking the status of each order, but the team still has to scan through rows of data manually to spot problems. With the new dashboard, instead of spending time looking for issues, the system will proactively identify overdue tasks and at-risk orders for us. That way, everyone knows immediately what needs action first.",
+        sampleChi: "現有的日常報表對掌握每張訂單狀態很有幫助，但團隊還是得手動翻查大量資料才能找到問題。透過新的儀表板，與其花時間找問題，系統會主動幫我們辨識出逾期任務和高風險訂單，讓大家立刻知道該優先處理什麼。"
+      },
+      {
+        id: 'sp_w05', cat: 'work',
+        eng: 'You cannot answer a detailed technical question during a meeting. Handle it professionally and commit to a follow-up.',
+        chi: '開會時主管或客戶問了一個你當下沒有確切數字的細節問題，請專業地回應並承諾後續回覆。',
+        chunks: [
+          { text: 'get back to you', match: ['get back to you', 'back to you'], chi: '確認後回覆您' },
+          { text: 'keep you in the loop', match: ['keep you in the loop', 'in the loop'], chi: '隨時讓您掌握最新進度' }
+        ],
+        ideas: ['1. 肯定這是個好問題，不慌張也不亂猜', '2. 說明你需要跟哪個系統或部門核對', '3. 給出明確的回覆時間點'],
+        sample: "That's a really good question. I don't have the exact numbers in front of me right now, and I want to make sure I give you accurate information. Let me double-check the data with Purchasing right after this meeting, and I'll get back to you by tomorrow afternoon. I'll also keep you in the loop if anything changes.",
+        sampleChi: "這是個非常好的問題。我手邊現在沒有確切數字，而我想確保提供給您最準確的資訊。會後我立刻向採購部門核對資料，並在明天下午前回覆您；若期間有任何變動，我也會隨時讓您知道最新進度。"
+      },
+      {
+        id: 'sp_w06', cat: 'work',
+        eng: 'Summarize your top 2 priorities for next week so your team is aligned.',
+        chi: '在週會上用 1 分鐘簡報你下週最重要的兩大優先事項，確保團隊目標對焦一致。',
+        chunks: [
+          { text: 'on the same page', match: ['on the same page', 'same page'], chi: '達成共識、資訊同步' },
+          { text: 'follow up on', match: ['follow up on', 'following up on', 'follow up'], chi: '持續追蹤跟進' }
+        ],
+        ideas: ['1. 先講下週第一個重點目標', '2. 再講第二個需要跨人追蹤的項目', '3. 確認大家有沒有需要協助的地方'],
+        sample: "Just to make sure everyone is on the same page, I'd like to share my top two priorities for next week. First, I'll finish testing the new feature and share the results with the team. Second, I'll follow up on the open tasks from last week so nothing slips through the cracks. Please let me know if you need any support on your side.",
+        sampleChi: "為了確保大家目標同步一致，我想分享我下週的兩大優先事項。第一，我會完成新功能的測試並與團隊分享結果；第二，我會持續追蹤上週未結案的任務，確保沒有任何遺漏。如果你們那邊需要支援請隨時告訴我。"
+      },
+      {
+        id: 'sp_w07', cat: 'work',
+        eng: 'Explain how a teammate is struggling with a task and your coaching plan to help them improve.',
+        chi: '向主管客觀說明一位組員在任務追蹤上的盲點，以及你安排的輔導協助計畫。',
+        chunks: [
+          { text: 'the reason is that', match: ['the reason is that', 'the reason is'], chi: '原因是…' },
+          { text: 'work it out', match: ['work it out', 'working it out', 'improve'], chi: '一起想辦法解決改善' }
+        ],
+        ideas: ['1. 客觀說明交接或調整任務的決定', '2. 用具體行為描述觀察到的問題（不帶情緒）', '3. 說明安排資深夥伴指導的正面計畫'],
+        sample: "I recently asked David to help oversee the weekly follow-up tasks. The reason is that Sam hasn't been tracking them closely enough, and when he runs into something unfamiliar, he tends to stop instead of asking for help. I've asked David to coach him step by step so we can work it out together and help him build stronger communication habits.",
+        sampleChi: "我最近請 David 協助盯一下每週的追蹤任務。原因是 Sam 先前追蹤得不夠緊密，而且遇到不熟悉的事常會自己停擺而不是主動求助。所以我請 David 一步步指導他，一起把這個狀況改善好，並建立更好的溝通習慣。"
+      },
+      {
+        id: 'sp_w08', cat: 'work',
+        eng: 'Walk your overseas manager through a two-day schedule for their upcoming visit to Taiwan.',
+        chi: '向即將來台出差的海外主管介紹你為他安排的兩天行程（開會＋美食＋觀光）。',
+        chunks: [
+          { text: 'catch up on', match: ['catch up on', 'catch up'], chi: '處理積壓工作或郵件' },
+          { text: 'let me know what you prefer', match: ['what you prefer', 'what you\'d prefer', 'let me know'], chi: '告訴我您比較喜歡哪種' }
+        ],
+        ideas: ['1. 第一天行程：參觀辦公室、部門會議、烤鴨晚餐', '2. 第二天行程：工具展示 Demo、1-on-1、鼎泰豐與觀光', '3. 親切收尾詢問主管偏好'],
+        sample: "Regarding your visit to Taiwan, I've put together a relaxed two-day schedule. On Day 1, we'll tour the new office, meet with Purchasing and Logistics, and leave an hour for everyone to catch up on emails before having roast duck for dinner. On Day 2, I'll demo our new tool, followed by 1-on-1s and dinner at Din Tai Fung. Just let me know what you prefer and I'm happy to adjust anything.",
+        sampleChi: "關於您來台訪問，我規劃了一個節奏舒服的兩天行程。第一天先參觀新辦公室、跟採購與物流開會，並預留一小時讓大家處理郵件，晚上一起吃烤鴨。第二天展示我們的新工具，接著進行一對一會談，晚餐吃鼎泰豐。只要告訴我您的偏好，我都很樂意調整。"
+      },
+      {
+        id: 'sp_w09', cat: 'work',
+        eng: 'Pitch why your team should standardize email templates instead of writing every email from scratch.',
+        chi: '向團隊說明為什麼要建立標準化 Email 範本，而不是每次都從頭重寫。',
+        chunks: [
+          { text: 'from scratch', match: ['from scratch'], chi: '從零開始寫' },
+          { text: 'in the long run', match: ['in the long run', 'long run'], chi: '從長遠來看' }
+        ],
+        ideas: ['1. 指出每天重複寫類似提醒信很花時間', '2. 說明標準範本的好處（省時、減少遺漏、口氣一致）', '3. 強調長期累積的團隊效益'],
+        sample: "Right now, each of us writes similar follow-up emails from scratch every single day. It might only take five minutes per email, but across the whole team it adds up fast. Creating standard templates for common scenarios will make our communication clearer and save us hours in the long run.",
+        sampleChi: "目前我們每個人每天都在從零重寫類似的追蹤信件。雖然每封信可能只要五分鐘，但整個團隊累積起來非常可觀。為常見情境建立標準範本，能讓溝通更清楚，從長遠來看也能省下好幾個小時。"
+      },
+      {
+        id: 'sp_w10', cat: 'work',
+        eng: 'Share one thing that went well this week and one area where there is still room for improvement.',
+        chi: '分享一件這週工作上進行得很順利的事，以及一個還有改善空間的地方。',
+        chunks: [
+          { text: 'room for improvement', match: ['room for improvement'], chi: '還有改善的空間' },
+          { text: 'at the end of the day', match: ['at the end of the day', 'end of the day'], chi: '說到底、歸根究柢' }
+        ],
+        ideas: ['1. 本週亮點（完成了哪件事或收到什麼好回饋）', '2. 仍有優化空間的地方（資料清理或溝通節奏）', '3. 總結你的目標'],
+        sample: "This week went pretty smoothly—we completed our quarterly reviews on time and wrapped up the new contract lookup feature. That being said, there's still room for improvement in how we hand off data between tools. At the end of the day, my goal is to make daily operations simpler and less stressful for everyone.",
+        sampleChi: "這週整體很順利，我們準時完成了季度評估，也收尾了新的合約查找功能。話雖如此，在工具之間的資料交接上仍有改善空間。歸根究柢，我的目標是讓大家的日常作業更簡單、壓力更小。"
+      },
+      {
+        id: 'sp_w11', cat: 'work',
+        eng: 'Check in with a colleague from another region to align on an urgent task without sounding pushy.',
+        chi: '跟跨區同事確認一件有點急的任務進度，請用禮貌、不催逼但明確的語氣溝通。',
+        chunks: [
+          { text: 'touch base', match: ['touch base', 'touching base'], chi: '簡單對焦確認一下' },
+          { text: 'make sense', match: ['make sense', 'makes sense'], chi: '合理、沒問題' }
+        ],
+        ideas: ['1. 親切開場說只是簡單對焦一下進度', '2. 說明為什麼需要這項資訊（為了下一步作業）', '3. 詢問一個雙方都合理的時間點'],
+        sample: "Hi, I just wanted to touch base quickly on the open order we talked about yesterday. We're hoping to finalize the shipping details before Friday so the customer doesn't experience any delay. Would it make sense for us to sync for five minutes tomorrow morning, or just send over a quick update by email?",
+        sampleChi: "嗨，我想快速跟您對焦一下昨天提到的那張未結訂單。我們希望能在週五前敲定出貨細節，避免客戶延誤。明天早上花五分鐘同步一下，或者您用 Email 快速更新，這樣安排您覺得合理嗎？"
+      },
+      {
+        id: 'sp_w12', cat: 'work',
+        eng: 'You are presenting your annual project roadmap. Wrap up your talk confidently and invite questions.',
+        chi: '你剛講完年度專案藍圖簡報，請做一個簡短有力的總結並邀請大家提問。',
+        chunks: [
+          { text: 'higher-value tasks', match: ['higher-value tasks', 'higher value', 'important issues'], chi: '更高價值的任務' },
+          { text: 'happy to take any questions', match: ['take any questions', 'hear your feedback', 'any questions'], chi: '很樂意回答任何問題' }
+        ],
+        ideas: ['1. 一句話重申核心目標（省時＋提升準確度）', '2. 強調團隊能專注更高價值任務', '3. 大方感謝並開放提問'],
+        sample: "To wrap up, our annual roadmap is all about connecting our existing tools and moving from manual tracking to proactive monitoring. The goal isn't just to save time—it's to improve accuracy and help the team spend more time on higher-value tasks. Thank you all for listening, and I'm happy to take any questions or hear your feedback.",
+        sampleChi: "總結來說，我們的年度藍圖核心就是整合現有工具，從人工追蹤邁向主動監控。目標不只是省時間，更是提升準確度並讓團隊專注在更高價值的任務。謝謝大家聆聽，我很樂意回答各位的問題或聽取建議。"
+      },
+
+      // --- Daily Life & Personal Feelings (12) ---
+      {
+        id: 'sp_d01', cat: 'daily',
+        eng: 'How was your day today? Share one highlight and one small challenge you experienced.',
+        chi: '你今天過得怎麼樣？用 1 分鐘聊聊今天一件不錯的事，以及一個小小挑戰。',
+        chunks: [
+          { text: 'to be honest', match: ['to be honest'], chi: '老實說' },
+          { text: 'end up', match: ['end up', 'ended up', 'ending up'], chi: '最後竟然…' }
+        ],
+        ideas: ['1. 今天整體忙不忙、心情如何', '2. 原本計畫做什麼，結果最後變成怎樣', '3. 今晚打算怎麼放鬆'],
+        sample: "To be honest, today was a pretty busy day at work. I planned to finish my report before lunch, but I ended up spending an hour helping a teammate solve an unexpected issue. Even though it threw off my schedule a bit, it felt really good to fix the problem together. Tonight, I just want to relax, listen to some music, and get a good night's sleep.",
+        sampleChi: "老實說，今天上班還滿忙的。我原本打算中午前寫完報告，結果最後花了一小時幫同事解決一個突發問題。雖然稍微打亂了行程，但一起把問題搞定感覺很棒。今晚我只想好好放鬆、聽點音樂，早點睡覺。"
+      },
+      {
+        id: 'sp_d02', cat: 'daily',
+        eng: 'Talk about a recent drama, movie, or YouTube video you watched and why you liked it.',
+        chi: '聊聊你最近看的一部短劇、電影或 YouTube 影片，分享它的內容和吸引你的地方。',
+        chunks: [
+          { text: 'when it comes to', match: ['when it comes to'], chi: '說到…、一提到…' },
+          { text: 'figure out', match: ['figure out', 'figured out', 'figuring out'], chi: '搞清楚、發現' }
+        ],
+        ideas: ['1. 影片或劇的主題是什麼', '2. 讓你印象最深的一個片段或觀點', '3. 你從中學到了什麼英文或啟發'],
+        sample: "Recently, I watched a Chinese short drama with really natural English subtitles. When it comes to learning everyday spoken English, watching stories I actually enjoy works so much better than reading textbooks. Through the dialogue, I figured out how native speakers naturally express emotions like frustration, apologies, and care in daily life.",
+        sampleChi: "最近我看了一部英文字幕非常道地的華語短劇。說到學日常口語英文，看自己真正喜歡的故事比啃課本有效多了！透過劇中對話，我搞懂了母語者在日常生活中怎麼自然表達生氣、道歉和關心。"
+      },
+      {
+        id: 'sp_d03', cat: 'daily',
+        eng: 'What do you usually do when you feel stressed or overwhelmed after a tough day?',
+        chi: '當你經歷很累的一天、感到壓力很大時，你通常會怎麼讓自己放鬆？',
+        chunks: [
+          { text: 'take a step away', match: ['step away', 'take a break', 'unplug'], chi: '暫時抽離一下' },
+          { text: 'put things in perspective', match: ['perspective', 'my control', 'out of my control'], chi: '拉遠視角看事情' }
+        ],
+        ideas: ['1. 什麼情況最容易讓你覺得焦慮', '2. 你會立刻做什麼小動作（散步、深呼吸、斷網）', '3. 這樣做對你心情有什麼幫助'],
+        sample: "When I feel overwhelmed after a stressful day, the first thing I try to do is take a step away from my computer and phone. Going for a short walk outside really helps clear my head. I also remind myself to focus on what is within my control and put things in perspective, instead of worrying about things I can't change right now.",
+        sampleChi: "當忙碌一天感到壓力爆棚時，我做的第一件事就是暫時離開電腦和手機。到外面短暫散步一下真的很能清空大腦；我也會提醒自己專注在能控制的事、拉遠視角，而不是煩惱當下改變不了的事。"
+      },
+      {
+        id: 'sp_d04', cat: 'daily',
+        eng: 'Tell a friend about a small misunderstanding you had with someone and how you resolved it.',
+        chi: '跟朋友分享一次你和別人發生的小誤會，以及你們最後是怎麼化解的。',
+        chunks: [
+          { text: 'put yourself in my shoes', match: ['in my shoes', 'in their shoes', 'in her shoes', 'in his shoes'], chi: '換位思考' },
+          { text: 'work it out', match: ['work it out', 'worked it out'], chi: '溝通解決' }
+        ],
+        ideas: ['1. 當時發生了什麼小誤會', '2. 冷靜下來後雙方怎麼溝通', '3. 結果與學到的事'],
+        sample: "Last month, a friend and I had a small misunderstanding over a text message because the tone sounded a little cold. At first I felt upset, but then I tried to put myself in their shoes and realized they were probably just rushing between meetings. Once we actually talked on the phone, we laughed about it and worked it out in two minutes.",
+        sampleChi: "上個月我和朋友因為一則簡訊產生小誤會，因為文字口氣看起來有點冷淡。一開始我有點難過，但後來試著換位思考，發現對方大概只是在趕會議。實際通上電話聊開後，我們兩分鐘就笑著把誤會解開了。"
+      },
+      {
+        id: 'sp_d05', cat: 'daily',
+        eng: 'Recommend your favorite restaurant or comfort food and explain what makes it special.',
+        chi: '向朋友推薦一家你最喜歡的餐廳或療癒美食，說說它特別好吃的地方。',
+        chunks: [
+          { text: 'by far', match: ['by far'], chi: '顯然最…、遠勝其他' },
+          { text: 'might as well', match: ['might as well'], chi: '乾脆、不妨' }
+        ],
+        ideas: ['1. 這家店或這道菜是什麼', '2. 口感、味道或氣氛有什麼特色', '3. 什麼時候最適合去吃'],
+        sample: "If you ever visit Taiwan, Din Tai Fung is by far one of my favorite places to recommend. Their soup dumplings are super thin, juicy, and consistently delicious every single time. Since the line can be a bit long on weekends, you might as well go slightly earlier before noon and order the fried rice and stir-fried greens too!",
+        sampleChi: "如果你來台灣玩，鼎泰豐絕對是我最推薦的愛店之一。他們的小籠包皮薄多汁，而且每次去品質都一樣完美。因為週末排隊人潮比較多，乾脆中午前早點去，順便一定要點排骨蛋炒飯和炒青菜！"
+      },
+      {
+        id: 'sp_d06', cat: 'daily',
+        eng: 'Talk about a good habit you are trying to build right now and how you stay consistent.',
+        chi: '聊聊你目前正在培養的一個好習慣，以及你是怎麼讓自己持之以恆的。',
+        chunks: [
+          { text: 'as long as', match: ['as long as'], chi: '只要…' },
+          { text: 'make a point of', match: ['make a point of', 'made a point of'], chi: '特地去做某事' }
+        ],
+        ideas: ['1. 你正在培養什麼習慣（例如每天練 5 分鐘英文口說）', '2. 為什麼以前容易中斷，現在怎麼降低門檻', '3. 這個習慣帶給你的改變'],
+        sample: "Right now, I'm trying to build the habit of speaking English out loud every single day. I make a point of practicing for at least two to five minutes right after dinner, even when I'm tired. I've learned that as long as I keep the barrier low and don't miss two days in a row, it becomes much easier to stay consistent.",
+        sampleChi: "我現在正在培養每天大聲開口說英文的習慣。即使很累，我每天晚餐後都會特地撥出兩到五分鐘練習。我發現只要把開始的門檻放低、且不要連續兩天中斷，持之以恆就會變得輕鬆許多。"
+      },
+      {
+        id: 'sp_d07', cat: 'daily',
+        eng: 'Describe your ideal weekend from Saturday morning to Sunday evening.',
+        chi: '描述一下你心目中最完美的週末，從週六早上到週日晚上你會怎麼安排？',
+        chunks: [
+          { text: 'catch up on', match: ['catch up on', 'catch up'], chi: '補眠／追進度／聚舊' },
+          { text: 'that works for me', match: ['works for me', 'sounds great', 'perfect for me'], chi: '這樣對我來說最棒了' }
+        ],
+        ideas: ['1. 週六早上想做什麼（睡到自然醒、咖啡、運動）', '2. 下午或晚上的活動（逛街、美食、追劇）', '3. 週日如何收心準備新的一週'],
+        sample: "My ideal weekend starts with sleeping in on Saturday morning to catch up on rest, followed by a nice cup of coffee at home. In the afternoon, I'd love to go for a walk in the park or meet up with close friends for good food. On Sunday, a quiet afternoon with a good book and a light dinner—honestly, a simple, unhurried schedule like that works for me.",
+        sampleChi: "我最理想的週末是週六早上睡到自然醒補個眠，然後在家喝杯好咖啡。下午去公園散散步，或約好友吃頓好料；週日則是安靜看本好書、吃頓清爽的晚餐——老實說，這樣簡單不趕時間的步調對我來說最舒服了。"
+      },
+      {
+        id: 'sp_d08', cat: 'daily',
+        eng: 'What should you say if someone snaps at you because they are having a stressful day?',
+        chi: '如果某個人因為自己壓力大而對你口氣不好，你會怎麼冷靜又堅定地回應？',
+        chunks: [
+          { text: 'take it out on', match: ['take it out on', 'taking it out on'], chi: '拿某人出氣' },
+          { text: 'calm down', match: ['calm down', 'calmed down'], chi: '冷靜下來' }
+        ],
+        ideas: ['1. 先保持冷靜，不被對方情緒牽著走', '2. 溫和但明確地劃出界線', '3. 提議等冷靜後再一起解決問題'],
+        sample: "If someone snaps at me during a stressful moment, I try not to argue back right away. I'd say calmly, 'I know you're under a lot of pressure right now, but please don't take it out on me. Let's take five minutes to calm down, and then we can talk through the problem together.' Setting a polite boundary usually works much better than losing my temper.",
+        sampleChi: "如果有人在高壓時刻對我口氣很衝，我會試著不馬上回嘴。我會冷靜地說：「我知道你現在壓力很大，但請不要把氣出在我身上。我們先花五分鐘冷靜一下，再一起討論怎麼解決。」禮貌劃出界線通常比發脾氣有效得多。"
+      },
+      {
+        id: 'sp_d09', cat: 'daily',
+        eng: 'Talk about a small annoyance in daily life that you decided to just let slide.',
+        chi: '聊聊生活中一件曾讓你有點在意的小插曲，但最後你決定放下不管了。',
+        chunks: [
+          { text: 'let it slide', match: ['let it slide', 'letting it slide'], chi: '就這樣算了、不追究' },
+          { text: 'read too much into', match: ['read too much into', 'overthink'], chi: '過度解讀、想太多' }
+        ],
+        ideas: ['1. 發生了什麼日常小事', '2. 一開始你為什麼有點在意', '3. 後來為什麼決定放過自己、不內耗'],
+        sample: "Sometimes when someone forgets to reply to my message for a couple of days, my first reaction is to wonder if I said something wrong. But lately I've been practicing the 'Let Them' mindset—I remind myself not to read too much into it and just let it slide. Protecting my own peace of mind is much more important.",
+        sampleChi: "有時候別人隔了兩天才回我訊息，我的第一反應會忍不住想自己是不是說錯話了。但最近我在練習「隨他去」心態——提醒自己別過度腦補、就讓它過去吧！保護好自己的內心平靜重要得多。"
+      },
+      {
+        id: 'sp_d10', cat: 'daily',
+        eng: 'Describe your kitchen or living room at home and the item you use most every day.',
+        chi: '描述一下你家的客廳或廚房，以及你每天最常使用的一樣居家物品。',
+        chunks: [
+          { text: 'every single day', match: ['every single day', 'every day', 'on a daily basis'], chi: '每一天、天天' },
+          { text: 'make life easier', match: ['make life easier', 'makes life easier', 'so convenient', 'save time'], chi: '讓生活更輕鬆便利' }
+        ],
+        ideas: ['1. 這個空間給人的感覺（明亮、溫馨、整齊）', '2. 你最離不開的家電或物品（咖啡機、氣炸鍋、沙發等）', '3. 為什麼這麼喜歡它'],
+        sample: "My favorite space at home is definitely the kitchen area. It's compact and organized, so everything is easy to reach. The one item I use every single day is my coffee maker—starting the morning with a warm cup of coffee instantly puts me in a good mood. Simple appliances like that really make daily life easier.",
+        sampleChi: "我在家最喜歡的空間絕對是廚房。它不大但收納得很整齊，東西隨手都拿得到。我每天必用的東西就是咖啡機，早上用一杯熱咖啡開啟一天瞬間就有好心情。像這樣簡單的小家電真的讓生活輕鬆許多。"
+      },
+      {
+        id: 'sp_d11', cat: 'daily',
+        eng: 'Talk about a risk or new challenge you tried recently because you had nothing to lose.',
+        chi: '分享一件你最近抱著「試試又沒損失」的心態去嘗試的新挑戰。',
+        chunks: [
+          { text: 'nothing to lose', match: ['nothing to lose'], chi: '沒什麼好損失的' },
+          { text: 'even though', match: ['even though', 'although'], chi: '即使、儘管' }
+        ],
+        ideas: ['1. 你嘗試了什麼新事物（AI 工具、寫程式、用英文簡報等）', '2. 一開始有什麼擔心', '3. 嘗試後的意外收穫'],
+        sample: "A few months ago, I decided to try using AI tools to create a short video for a work presentation. Even though I had never made a video before, I told myself I had nothing to lose by trying. To my surprise, it turned out way better than I expected, and my manager and team really loved it!",
+        sampleChi: "幾個月前，我決定嘗試用 AI 工具為工作簡報做一支短片。儘管我以前從沒剪過影片，但我告訴自己試試看又沒損失。沒想到成品比我預期的好太多了，主管和團隊都非常喜歡！"
+      },
+      {
+        id: 'sp_d12', cat: 'daily',
+        eng: 'Share one piece of advice you would give to your younger self five years ago.',
+        chi: '如果能對五年前的自己說一句話，你最想給當時的自己什麼建議？',
+        chunks: [
+          { text: 'no matter what', match: ['no matter what', 'no matter how'], chi: '無論如何' },
+          { text: 'in the long run', match: ['in the long run', 'long run'], chi: '從長遠來看' }
+        ],
+        ideas: ['1. 五年前你在煩惱什麼', '2. 你想提醒自己不要害怕犯錯或過度焦慮', '3. 為什麼那些累積長期看來都值得'],
+        sample: "If I could talk to myself five years ago, I would say: stop worrying about being perfect before you start. No matter what skill you want to learn—whether it's English or coding—small daily steps always pay off in the long run. Trust yourself a little more and keep moving forward.",
+        sampleChi: "如果能跟五年前的自己對話，我會說：別再等到完美才開始！不管你想學什麼技能——無論是英文還是寫程式——每天一點點累積從長遠來看一定會有回報。多相信自己一點，繼續往前走吧。"
+      },
+
+      // --- Travel & Social Icebreakers (9) ---
+      {
+        id: 'sp_s01', cat: 'social',
+        eng: 'An overseas colleague is visiting Hsinchu for the first time. Recommend 2 places to visit and 1 local souvenir.',
+        chi: '一位外國同事第一次來新竹，請向他推薦 2 個景點以及 1 樣台灣特色伴手禮。',
+        chunks: [
+          { text: 'show you around', match: ['show you around', 'take you around', 'take you to'], chi: '帶你四處逛逛' },
+          { text: 'if you are interested', match: ['if you\'re interested', 'if you are interested', 'would like to'], chi: '如果你有興趣的話' }
+        ],
+        ideas: ['1. 推薦景點（新竹公園、十八尖山、清華大學）', '2. 推薦美食或伴手禮（鼎泰豐、噶瑪蘭威士忌、鳳梨酥）', '3. 主動表示很樂意帶他去'],
+        sample: "Welcome to Hsinchu! If you're interested in seeing the city after our meetings, I'd love to show you around. We could take a relaxing walk at Hsinchu Park or visit National Tsing Hua University, which has a really peaceful campus. Also, if you want to bring back a local souvenir, Taiwan's Kavalan whisky is world-famous—I can easily take you to a shop after dinner!",
+        sampleChi: "歡迎來到新竹！如果會後你有興趣逛逛這座城市，我很樂意帶你四處走走。我們可以去新竹公園輕鬆散步，或逛逛校園非常清幽的清華大學。另外如果想買台灣伴手禮，噶瑪蘭威士忌享譽國際，晚餐後我可以順路帶你去門市買！"
+      },
+      {
+        id: 'sp_s02', cat: 'social',
+        eng: 'Your flight at the airport is delayed by two hours. Ask the gate agent politely about boarding time and meal vouchers.',
+        chi: '你在機場遇到班機延誤兩小時，請禮貌地向登機門地勤詢問新登機時間以及是否有餐券。',
+        chunks: [
+          { text: 'excuse me', match: ['excuse me', 'hi there', 'sorry to bother'], chi: '不好意思打擾一下' },
+          { text: 'as far as you know', match: ['as far as', 'any update', 'estimated', 'know when'], chi: '請問目前有沒有最新時間' }
+        ],
+        ideas: ['1. 禮貌開場並說出航班延誤狀況', '2. 詢問預計何時開始登機、登機門會不會換', '3. 禮貌詢問是否有提供餐券或飲水'],
+        sample: "Excuse me, I'm on the flight to Tokyo that was just delayed. As far as you know, is there an updated boarding time yet, and will we still be leaving from the same gate? Also, since it's a two-hour delay, could you let me know if meal vouchers are available? Thank you so much for your help!",
+        sampleChi: "不好意思打擾一下，我是剛才延誤那班飛東京的旅客。請問目前有更新的登機時間嗎？還會在同一個登機門起飛嗎？另外因為延誤兩小時，方便請問有提供餐券嗎？非常謝謝您的協助！"
+      },
+      {
+        id: 'sp_s03', cat: 'social',
+        eng: 'Introduce yourself naturally to a new colleague from another country at a company dinner.',
+        chi: '在公司聚餐時，向一位來自其他國家的新同事自然大方地自我介紹並破冰。',
+        chunks: [
+          { text: 'in charge of', match: ['in charge of', 'work on', 'handle', 'focus on'], chi: '負責…業務' },
+          { text: 'nice to finally meet', match: ['nice to meet', 'finally meet', 'great to meet'], chi: '終於見到本人真開心' }
+        ],
+        ideas: ['1. 自我介紹名字與所在地區（台灣新竹）', '2. 用一句白話形容你負責的工作', '3. 反問對方剛來台灣覺得怎麼樣、有沒有吃過什麼美食'],
+        sample: "Hi! I'm Alex from the Taiwan team—it's so nice to finally meet you in person! I'm mainly in charge of our customer operations and building automation tools to make our team's workflow smoother. How are you enjoying your trip to Taiwan so far? Have you tried any local food yet?",
+        sampleChi: "嗨！我是台灣團隊的 Alex，終於見到本人真開心！我主要負責客戶營運支援以及開發自動化工具，讓團隊流程更順暢。你目前來台灣覺得怎麼樣？有試過什麼在地美食了嗎？"
+      },
+      {
+        id: 'sp_s04', cat: 'social',
+        eng: 'You are at a busy dinner party and need to leave early politely without making it awkward.',
+        chi: '你在一場熱鬧的聚餐中需要先提早離開，請練習如何自然、有禮貌地向大家道別。',
+        chunks: [
+          { text: 'get going', match: ['get going', 'head out', 'heading out'], chi: '要先動身離開了' },
+          { text: 'thanks for having me', match: ['thanks for', 'thank you for', 'great time', 'lovely evening'], chi: '謝謝招待／今晚很開心' }
+        ],
+        ideas: ['1. 表達今晚非常開心、食物很好吃', '2. 簡單說明要先離開的原因（明天一早有會／趕車）', '3. 溫暖道別並期待下次再聚'],
+        sample: "Everyone, I've had such a wonderful evening, and the food was amazing! I'm afraid I should get going now because I have an early morning meeting tomorrow. Thanks so much for organizing this—it was great catching up with all of you. Let's definitely do this again soon!",
+        sampleChi: "各位，今晚我過得超級開心，餐點也超好吃！不過因為明天一早有會，我得先動身離開了。非常謝謝大家籌辦這次聚會，跟大家敘舊真棒，下次一定要再約！"
+      },
+      {
+        id: 'sp_s05', cat: 'social',
+        eng: 'Recommend a great English song or podcast to a friend and explain why you enjoy listening to it.',
+        chi: '向朋友推薦一首你喜歡的英文歌或 Podcast 節目，說說你為什麼喜歡聽。',
+        chunks: [
+          { text: 'put me in a good mood', match: ['good mood', 'makes me feel', 'relax', 'enjoy'], chi: '讓我心情變好' },
+          { text: 'at the same time', match: ['at the same time', 'also'], chi: '同時還能…' }
+        ],
+        ideas: ['1. 介紹這首歌或 Podcast 的名稱', '2. 說明你通常在什麼時候聽（通勤、做家事）', '3. 為什麼推薦給朋友'],
+        sample: "Lately I've really been enjoying BBC's Office English podcast. I usually listen to an episode while commuting or getting ready in the morning. The hosts are friendly and funny, so it puts me in a good mood, and at the same time I pick up practical business phrases I can actually use at work.",
+        sampleChi: "我最近超愛聽 BBC 的《Office English》Podcast。我通常在通勤或早上準備出門時聽一集。主持人很親切幽默，聽了心情會變好，同時還能順便學到職場真正用得上的實用片語！"
+      },
+      {
+        id: 'sp_s06', cat: 'social',
+        eng: 'At a restaurant abroad, politely ask the server for a recommendation and mention one dietary preference.',
+        chi: '在國外餐廳點餐時，禮貌請服務生推薦招牌菜，並說明一個你的飲食偏好（例如不吃辣或少冰）。',
+        chunks: [
+          { text: 'what would you recommend', match: ['recommend', 'popular', 'signature'], chi: '請問您推薦什麼' },
+          { text: 'not too spicy', match: ['spicy', 'allergic', 'without', 'on the side', 'less ice'], chi: '不要太辣／飲食偏好' }
+        ],
+        ideas: ['1. 親切打招呼說這是第一次來', '2. 請對方推薦最受歡迎的主餐', '3. 說明自己的飲食偏好並道謝'],
+        sample: "Hi! It's our first time here and everything on the menu looks delicious. What would you recommend as your most popular dish? By the way, I prefer something that's not too spicy—could we also have the sauce on the side? Thank you!",
+        sampleChi: "嗨！我們是第一次來，菜單上每道看起來都好好吃。請問您最推薦哪道招牌菜呢？順帶一提，我比較喜歡不要太辣的口味，醬料方便另外放嗎？謝謝您！"
+      },
+      {
+        id: 'sp_s07', cat: 'social',
+        eng: 'Share one memorable travel experience—what went slightly wrong, and why it became a fun memory.',
+        chi: '分享一次難忘的旅行經驗：當時發生了什麼小插曲，最後卻變成有趣的回憶？',
+        chunks: [
+          { text: 'ran into', match: ['ran into', 'run into'], chi: '意外遇到' },
+          { text: 'turn out', match: ['turn out', 'turned out', 'turns out'], chi: '結果竟然…' }
+        ],
+        ideas: ['1. 去了哪裡旅行', '2. 當時遇到什麼意外狀況（迷路、下雨、錯過車）', '3. 為什麼事後回想覺得很棒'],
+        sample: "On one trip a couple of years ago, we ran into heavy rain right after getting off the train and had to duck into a tiny local cafe we hadn't planned to visit. It turned out to have the best handmade pastries and the warmest owner ever. Sometimes the unplanned detours become the best part of a trip!",
+        sampleChi: "幾年前有一次旅行，我們剛下火車就遇到大雨，只好隨便躲進一家原本沒排進行程的小咖啡店。結果那家的手工甜點超好吃，老闆也超熱情。有時候計畫外的插曲反而會變成整趟旅程最棒的回憶！"
+      },
+      {
+        id: 'sp_s08', cat: 'social',
+        eng: 'You bump into an old friend or former colleague on the street. Make warm small talk for 1 minute.',
+        chi: '在路上巧遇好久不見的老朋友或前同事，自然寒暄聊天 1 分鐘。',
+        chunks: [
+          { text: 'long time no see', match: ['long time', 'been a while', 'so good to see'], chi: '好久不見' },
+          { text: 'keep in touch', match: ['keep in touch', 'stay in touch', 'grab coffee'], chi: '保持聯絡／改天喝咖啡' }
+        ],
+        ideas: ['1. 驚喜打招呼：真巧！好久不見！', '2. 關心對方近況並分享自己最近在忙什麼', '3. 約改天喝杯咖啡保持聯絡'],
+        sample: "Hey! It's been such a long time—I can't believe I ran into you here! How have you been? Are you still working at the same company? Things on my side have been busy but exciting; I've been learning new automation skills lately. We should definitely keep in touch and grab coffee sometime next week!",
+        sampleChi: "嘿！好久不見，真不敢相信在這裡巧遇你！你最近過得好嗎？還在原本的公司嗎？我這邊滿忙的但很有趣，最近在學新的自動化技能。我們一定要保持聯絡，下週找時間一起喝杯咖啡吧！"
+      },
+      {
+        id: 'sp_s09', cat: 'social',
+        eng: 'Check in at a hotel front desk and ask about breakfast hours, Wi-Fi, and late check-out.',
+        chi: '在國外飯店櫃檯辦理入住，詢問早餐時間、Wi-Fi 密碼以及是否可以延遲退房。',
+        chunks: [
+          { text: 'reservation under', match: ['reservation', 'check in', 'booked'], chi: '用…名字訂的房' },
+          { text: 'is it possible to', match: ['possible to', 'could I', 'would it be possible'], chi: '請問方便…嗎？' }
+        ],
+        ideas: ['1. 報上訂房姓名辦理入住', '2. 詢問早餐供應時間與 Wi-Fi', '3. 詢問退房那天能否延後一小時退房'],
+        sample: "Hello! I'd like to check in—I have a reservation under Alex Chen for two nights. Could you let me know what time breakfast is served and how to connect to the Wi-Fi? Also, is it possible to request a late check-out around 1 PM on Sunday? Thanks a lot!",
+        sampleChi: "您好！我要辦理入住，我用 Alex Chen 的名字訂了兩晚。方便請問早餐幾點供應、Wi-Fi 怎麼連線嗎？另外，週日請問有可能申請延遲到下午一點退房嗎？非常感謝！"
+      },
+
+      // --- Opinions & Impromptu Thinking (9) ---
+      {
+        id: 'sp_o01', cat: 'opinion',
+        eng: 'Do you think AI tools will replace human jobs, or mostly help us work smarter? Share your view.',
+        chi: '你認為 AI 工具會取代人類工作，還是主要幫我們更聰明地工作？分享你的觀點。',
+        chunks: [
+          { text: 'on the other hand', match: ['on the other hand'], chi: '另一方面' },
+          { text: 'that being said', match: ['that being said', 'however', 'at the same time'], chi: '話雖如此' }
+        ],
+        ideas: ['1. 先亮出你的核心立場', '2. 舉一個 AI 幫你省下重複工作的例子', '3. 指出人類判斷與溝通依然無可取代'],
+        sample: "I think AI tools mostly help us work smarter rather than completely replacing people. In my own experience, AI is amazing for drafting ideas, summarizing information, and speeding up repetitive work. On the other hand, AI can still make mistakes if we don't double-check. That being said, human judgment, empathy, and cross-team communication will always be essential.",
+        sampleChi: "我認為 AI 工具主要是幫助我們更聰明地工作，而不是完全取代人類。以我自己的經驗來說，AI 非常擅長發想草稿、整理資訊和加速重複作業。另一方面，如果不核對它仍可能出錯。話雖如此，人類的判斷力、同理心和跨團隊溝通永遠不可或缺。"
+      },
+      {
+        id: 'sp_o02', cat: 'opinion',
+        eng: 'Is a sudden tech outage or disconnecting from email for a day completely bad, or is there a hidden benefit?',
+        chi: '系統突然當機或一整天斷開 Email，究竟完全是壞事，還是也有隱藏的好處？',
+        chunks: [
+          { text: 'it depends on', match: ['it depends on', 'depends on'], chi: '這取決於…' },
+          { text: 'mental break', match: ['mental break', 'mental health', 'rest', 'unplug'], chi: '心靈喘息／心理健康' }
+        ],
+        ideas: ['1. 承認當機對緊急業務確實有壓力', '2. 提出反面思考：現代人 24/7 在線太緊繃', '3. 總結偶爾斷聯對大腦其實有益'],
+        sample: "Honestly, it depends on how urgent your deadlines are that day! For businesses that rely on Outlook or Teams every minute, an outage is definitely stressful. However, being forced to unplug for a few hours also gives our brains a rare mental break from constant notifications. It reminds us that we need real rest, not just being plugged in 24/7.",
+        sampleChi: "老實說，這取決於你那天交期有多趕！對每分鐘都仰賴 Outlook 或 Teams 的企業來說，當機確實壓力很大。然而被迫斷線幾小時，也讓我們的大腦從無止盡的通知中獲得難得的心靈喘息，提醒我們不能 24 小時都處於開機緊繃狀態。"
+      },
+      {
+        id: 'sp_o03', cat: 'opinion',
+        eng: 'Why do you think studying English for 5 minutes every day works better than studying for 3 hours once a month?',
+        chi: '為什麼每天學 5 分鐘英文，效果比一個月只讀一次 3 小時好得多？',
+        chunks: [
+          { text: 'in other words', match: ['in other words'], chi: '換句話說' },
+          { text: 'in the long run', match: ['in the long run', 'long run'], chi: '從長遠來看' }
+        ],
+        ideas: ['1. 大腦需要高頻重複才會形成長期記憶', '2. 5 分鐘沒有心理阻力，容易開始', '3. 總結習慣系統勝過一時衝動'],
+        sample: "Studying for five minutes a day feels so easy that your brain doesn't look for excuses to avoid it. Once you start, momentum takes over and you often study even longer. In other words, language is a muscle, not an exam you can cram for. Short daily sessions build real fluency much faster in the long run.",
+        sampleChi: "每天只讀五分鐘感覺太輕鬆了，大腦不會找藉口逃避；而一旦開始，動能就會帶動你常常讀得更久。換句話說，語言是肌肉記憶，不是靠臨時抱佛腳就能應付的考試。每天短時間接觸，從長遠來看能更快練出真正流利度。"
+      },
+      {
+        id: 'sp_o04', cat: 'opinion',
+        eng: 'Which do you prefer: working from home or working in the office? Explain both sides.',
+        chi: '你比較喜歡在家遠距工作，還是進辦公室上班？請分析兩邊的優缺點。',
+        chunks: [
+          { text: 'not only', match: ['not only'], chi: '不僅…而且…' },
+          { text: 'on the other hand', match: ['on the other hand'], chi: '另一方面' }
+        ],
+        ideas: ['1. 遠距的好處（省通勤、專心處理深度工作）', '2. 進辦公室的好處（面對面溝通快、團隊感情）', '3. 結論：混合辦公最理想'],
+        sample: "I think a hybrid schedule gives us the best of both worlds. Working from home not only saves commuting time, but also gives me quiet focus for coding and complex analysis. On the other hand, coming into the office makes quick discussions and team bonding much easier. Having two or three days in the office feels like the perfect balance.",
+        sampleChi: "我認為混合辦公能兼顧兩者的優點。在家工作不僅省下通勤時間，也讓我在寫程式或做複雜分析時能安靜專注；另一方面，進辦公室讓快速討論和團隊凝聚變得容易得多。一週進辦公室兩三天感覺是最完美的平衡。"
+      },
+      {
+        id: 'sp_o05', cat: 'opinion',
+        eng: 'How does positive self-talk affect our confidence and daily execution?',
+        chi: '正向的「自我對話（Self-Talk）」如何影響我們的自信與日常執行力？',
+        chunks: [
+          { text: 'instead of', match: ['instead of'], chi: '與其…改說…' },
+          { text: 'step by step', match: ['step by step', 'next step'], chi: '一步一步來' }
+        ],
+        ideas: ['1. 腦中的負面語言會製造猶豫', '2. 舉例：把「我做不到」改成「我正在學怎麼做」', '3. 清晰的指令能讓自己立刻採取行動'],
+        sample: "The words we say to ourselves quietly shape how we act. When we use passive language like 'this is too hard' or 'maybe later,' it creates hesitation and kills execution. Instead of saying 'I can't do this,' telling myself 'I'm figuring this out step by step' immediately lowers my anxiety and helps me focus on the very next action.",
+        sampleChi: "我們對自己說的話會默默塑造行動。當我們用消極語言像是「這太難了」或「改天吧」，就會製造猶豫並扼殺執行力。與其說「我做不到」，告訴自己「我正在一步一步搞定它」，能立刻降低焦慮並把注意力拉回當下的下一步。"
+      },
+      {
+        id: 'sp_o06', cat: 'opinion',
+        eng: 'What makes someone a truly great manager or leader in the workplace?',
+        chi: '你認為在職場上，什麼特質能讓一個人成為真正優秀的主管或領導者？',
+        chunks: [
+          { text: 'as far as I know', match: ['as far as', 'in my opinion', 'from my experience', 'i believe'], chi: '就我的經驗／看法而言' },
+          { text: 'give clear direction', match: ['clear', 'trust', 'support', 'listen'], chi: '給予清晰方向與信任' }
+        ],
+        ideas: ['1. 願意傾聽並信任團隊，不微管理', '2. 清楚設定目標與權責，遇到問題願意一起扛', '3. 懂得肯定團隊的努力與成長'],
+        sample: "From my experience, the best leaders combine clarity with genuine trust. They set clear goals so everyone knows what matters most, and then they give the team space to own their work instead of micromanaging every detail. Just as important, a great manager listens carefully, supports you when challenges come up, and recognizes people's hard work.",
+        sampleChi: "就我的經驗而言，最棒的領導者同時具備清晰方向感與真誠信任。他們設定明確目標讓大家知道重點，接著給予團隊空間當責發揮，而不是微管理每個細節。同樣重要的是，好主管願意傾聽、在困難時力挺，並看見大家的努力。"
+      },
+      {
+        id: 'sp_o07', cat: 'opinion',
+        eng: 'When a mistake happens at work, what is the best way to handle it?',
+        chi: '在工作上不小心犯錯時，你認為最專業、最有效的處理方式是什麼？',
+        chunks: [
+          { text: 'come clean', match: ['come clean', 'be honest', 'own up', 'right away', 'as soon as'], chi: '第一時間坦白面對' },
+          { text: 'figure out', match: ['figure out', 'solution', 'prevent'], chi: '想出補救與預防辦法' }
+        ],
+        ideas: ['1. 第一時間誠實回報，不要隱瞞拖延', '2. 帶著補救方案一起說明', '3. 事後檢查如何調整流程避免再犯'],
+        sample: "Everyone makes mistakes at some point, and hiding them only makes things worse. The best approach is to come clean right away, take responsibility, and clearly explain the impact. Even better, come prepared with a solution so we can fix the issue quickly and figure out how to prevent it from happening again.",
+        sampleChi: "每個人難免都會犯錯，隱瞞只會讓情況更糟。最好的做法是第一時間誠實面對、負起責任並清楚說明影響；更好的是同時帶著解決方案前來，快速補救並想出避免再犯的方法。"
+      },
+      {
+        id: 'sp_o08', cat: 'opinion',
+        eng: 'How do you decide which tasks to do first when everything feels urgent?',
+        chi: '當所有事情看起來都很緊急時，你會怎麼決定先做哪一件？',
+        chunks: [
+          { text: 'at the end of the day', match: ['at the end of the day', 'end of the day'], chi: '歸根究柢' },
+          { text: 'narrow it down', match: ['narrow it down', 'prioritize', 'top two', 'top three'], chi: '聚焦篩選出最優先事項' }
+        ],
+        ideas: ['1. 先花兩分鐘把所有待辦寫下來，不要靠腦袋記', '2. 區分「真正影響客戶／交期」與「只是看起來急」', '3. 先把最關鍵的前兩項搞定'],
+        sample: "When everything feels urgent, my first step is to pause for two minutes and write every task down. Then I narrow it down to the top two items that actually impact customers or key deadlines. At the end of the day, trying to do ten things at once slows everything down—focusing on one critical task at a time gets much better results.",
+        sampleChi: "當所有事看起來都很趕時，我的第一步是先停下來花兩分鐘全部寫下來，接著聚焦篩選出真正影響客戶或關鍵交期的前兩項任務。歸根究柢，同時做十件事只會拖慢全部進度，一次專心解決一件關鍵任務效果好得多。"
+      },
+      {
+        id: 'sp_o09', cat: 'opinion',
+        eng: 'Do you think learning a foreign language is more about talent or about having the right system?',
+        chi: '你認為學外語靠的是天分，還是靠一套對的練習系統？說說你的看法。',
+        chunks: [
+          { text: 'the reason is that', match: ['the reason is that', 'the reason is'], chi: '原因是…' },
+          { text: 'as long as', match: ['as long as'], chi: '只要…' }
+        ],
+        ideas: ['1. 立場：絕對是靠對的系統與日常習慣，不是天分', '2. 原因：大多數人放棄是因為方法太枯燥', '3. 舉例：結合興趣＋拆成語塊＋每天開口 1 分鐘'],
+        sample: "I firmly believe learning English is about having the right system, not talent. The reason is that most people quit because memorizing isolated vocabulary lists feels exhausting and boring. As long as you connect English to topics you care about, learn in natural chunks, and speak out loud for even one minute a day, anyone can become fluent.",
+        sampleChi: "我堅信學英文靠的是對的系統，而不是天分。原因是大多數人放棄，是因為死背孤立單字表既枯燥又耗神。只要你把英文跟自己在乎的主題結合、用自然語塊學習，並且每天大聲開口說哪怕一分鐘，每個人都能變流利。"
+      }
+    ];
+
+    let sp1mState = {
+      cat: 'all',
+      durationSec: 60,
+      remainingSec: 60,
+      elapsedSec: 0,
+      activeTopic: SP1M_TOPICS[0],
+      isRunning: false,
+      timerHandle: null,
+      recInstance: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      audioBlobUrl: null,
+      finalText: '',
+      interimText: '',
+      hitMap: {},
+      history: []
+    };
+
+    function loadSp1mHistory() {
+      try {
+        sp1mState.history = JSON.parse(localStorage.getItem(STORAGE_KEY_SP1M_HIST) || '[]');
+      } catch (e) {
+        sp1mState.history = [];
+      }
+    }
+
+    function saveSp1mHistoryToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SP1M_HIST, JSON.stringify(sp1mState.history));
+      } catch (e) {}
+      updateSp1mBadges();
+    }
+
+    function updateSp1mBadges() {
+      const cnt = sp1mState.history.length;
+      const b1 = document.getElementById('sp1m-count-badge');
+      if (b1) b1.textContent = `${cnt}次`;
+      const b2 = document.getElementById('sp1m-hero-streak');
+      if (b2) b2.textContent = `🔥 累計完成 ${cnt} 次`;
+      const b3 = document.getElementById('sp1m-history-count');
+      if (b3) b3.textContent = `(共 ${cnt} 筆)`;
+    }
+
+    function getFilteredSp1mTopics() {
+      if (sp1mState.cat === 'all') return SP1M_TOPICS;
+      return SP1M_TOPICS.filter(t => t.cat === sp1mState.cat);
+    }
+
+    window.openSpeaking1Min = function() {
+      stopAllAudio();
+      if (typeof stopChunksAudio === 'function') stopChunksAudio();
+      loadSp1mHistory();
+
+      const shelf = document.getElementById('view-bookshelf');
+      if (shelf && shelf.style.display !== 'none') {
+        shelf.style.display = 'none';
+        document.getElementById('main-tabs-bar').style.display = 'flex';
+        document.getElementById('btn-back-bookshelf').style.display = 'inline-flex';
+        document.getElementById('bottom-dock-bar').style.display = 'none';
+        document.getElementById('btn-yt-link').style.display = 'none';
+        document.getElementById('btn-open-add').style.display = 'none';
+        document.getElementById('app-header-title').textContent = '🎙️ 1 分鐘主題口說實戰';
+      }
+      switchTab('speaking1m');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.initAndRenderSp1mView = function() {
+      loadSp1mHistory();
+      updateSp1mBadges();
+      populateSp1mTopicSelect();
+      renderSp1mTopicCard();
+      renderSp1mHistoryList();
+      updateSp1mClockUI();
+    };
+
+    window.setSp1mCategory = function(cat) {
+      stopSp1mRecording(false);
+      sp1mState.cat = cat;
+      ['all', 'work', 'daily', 'social', 'opinion'].forEach(c => {
+        const el = document.getElementById('btn-sp1m-cat-' + c);
+        if (el) el.classList.toggle('active', c === cat);
+      });
+      const list = getFilteredSp1mTopics();
+      if (list.length > 0) sp1mState.activeTopic = list[0];
+      populateSp1mTopicSelect();
+      resetSp1mSession();
+    };
+
+    window.toggleSp1mCustomDrawer = function() {
+      const d = document.getElementById('sp1m-custom-drawer');
+      if (d) d.style.display = d.style.display === 'none' ? 'block' : 'none';
+    };
+
+    window.applySp1mCustomTopic = function() {
+      const topicTxt = (document.getElementById('sp1m-custom-topic')?.value || '').trim();
+      const chunksRaw = (document.getElementById('sp1m-custom-chunks')?.value || '').trim();
+      if (!topicTxt) {
+        alert('請輸入您想演練的主題！');
+        return;
+      }
+      const chunkParts = chunksRaw
+        ? chunksRaw.split(/[,，、;；]/).map(s => s.trim()).filter(Boolean)
+        : ['walk you through', 'in the long run'];
+      sp1mState.activeTopic = {
+        id: 'sp_custom_' + Date.now(),
+        cat: 'custom',
+        eng: topicTxt,
+        chi: '自訂實戰題目：請在計時內用英文自由發揮，並把下方指定的語塊自然說出來！',
+        chunks: chunkParts.map(c => ({ text: c, match: [c.toLowerCase()], chi: '自訂必用語塊' })),
+        ideas: ['1. 先用一句話說出主題結論', '2. 補充 1～2 個具體例子或細節', '3. 簡短收尾或提出下一步'],
+        sample: '',
+        sampleChi: ''
+      };
+      const d = document.getElementById('sp1m-custom-drawer');
+      if (d) d.style.display = 'none';
+      resetSp1mSession();
+    };
+
+    function populateSp1mTopicSelect() {
+      const sel = document.getElementById('sp1m-topic-select');
+      if (!sel) return;
+      const list = getFilteredSp1mTopics();
+      sel.innerHTML = '';
+      list.forEach((t, i) => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        const shortChi = t.chi.length > 26 ? t.chi.slice(0, 26) + '...' : t.chi;
+        opt.textContent = `#${i + 1} ${shortChi}`;
+        if (sp1mState.activeTopic && t.id === sp1mState.activeTopic.id) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    window.selectSp1mTopicById = function(tid) {
+      const found = SP1M_TOPICS.find(t => t.id === tid);
+      if (!found) return;
+      stopSp1mRecording(false);
+      sp1mState.activeTopic = found;
+      resetSp1mSession();
+    };
+
+    window.pickRandomSp1mTopic = function() {
+      stopSp1mRecording(false);
+      const list = getFilteredSp1mTopics();
+      if (list.length <= 1) return;
+      let next = list[Math.floor(Math.random() * list.length)];
+      if (sp1mState.activeTopic && next.id === sp1mState.activeTopic.id) {
+        const curIdx = list.findIndex(t => t.id === sp1mState.activeTopic.id);
+        next = list[(curIdx + 1) % list.length];
+      }
+      sp1mState.activeTopic = next;
+      populateSp1mTopicSelect();
+      resetSp1mSession();
+    };
+
+    window.stepSp1mTopic = function(delta) {
+      stopSp1mRecording(false);
+      const list = getFilteredSp1mTopics();
+      if (!list.length) return;
+      const curIdx = Math.max(0, list.findIndex(t => t.id === sp1mState.activeTopic?.id));
+      sp1mState.activeTopic = list[(curIdx + delta + list.length) % list.length];
+      populateSp1mTopicSelect();
+      resetSp1mSession();
+    };
+
+    window.setSp1mDuration = function(sec) {
+      if (sp1mState.isRunning) stopSp1mRecording(false);
+      sp1mState.durationSec = sec;
+      [30, 60, 90].forEach(d => {
+        const el = document.getElementById('btn-sp1m-dur-' + d);
+        if (el) el.classList.toggle('active', d === sec);
+      });
+      resetSp1mSession();
+    };
+
+    function renderSp1mTopicCard() {
+      const el = document.getElementById('sp1m-topic-display');
+      const t = sp1mState.activeTopic;
+      if (!el || !t) return;
+
+      const catLabel = t.cat === 'work' ? '💼 職場會議 & 1-on-1' : (t.cat === 'daily' ? '💬 日常生活 & 心情' : (t.cat === 'social' ? '✈️ 旅遊 & 社交破冰' : (t.cat === 'opinion' ? '🧠 觀點 & 臨場反應' : '✏️ 自訂題目')));
+      const safeEngTopic = t.eng.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+      const chipsHtml = t.chunks.map((c, idx) => {
+        const isHit = !!sp1mState.hitMap[idx];
+        const safeC = c.text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<button type="button" class="sp1m-target-chip ${isHit ? 'hit' : ''}" onclick="speakChunkText('${safeC}', 0.85)" title="點擊聽這組語塊標準發音">
+          <span>${isHit ? '✅' : '🎯'}</span>
+          <span>${escapeHtmlChk(c.text)}</span>
+          <span style="font-size:0.74rem; opacity:0.85; font-weight:600;">(${escapeHtmlChk(c.chi)})</span>
+        </button>`;
+      }).join('');
+
+      const ideasHtml = (t.ideas || []).map(idea => `<div class="sp1m-idea-pill">${escapeHtmlChk(idea)}</div>`).join('');
+
+      el.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
+          <span class="chk-badge" style="background: rgba(234,88,12,0.14); color: #c2410c;">${catLabel}</span>
+          <button type="button" class="speed-btn" onclick="speakChunkText('${safeEngTopic}', 0.9)" style="font-size: 0.76rem;">
+            <i class="fas fa-volume-high"></i> 聽英文題目
+          </button>
+        </div>
+        <div class="sp1m-topic-eng">${escapeHtmlChk(t.eng)}</div>
+        <div class="sp1m-topic-chi">${escapeHtmlChk(t.chi)}</div>
+        <div style="margin-top: 0.2rem;">
+          <div style="font-size: 0.78rem; font-weight: 800; color: #b45309; margin-bottom: 0.35rem;">🎯 本題必用 Chunks 任務（講到就會即時變綠亮燈！點擊可先聽發音）：</div>
+          <div class="sp1m-chunks-box">${chipsHtml}</div>
+        </div>
+        <div style="margin-top: 0.15rem;">
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem;">💡 講話架構提示（防腦袋空白）：</div>
+          <div class="sp1m-ideas-row">${ideasHtml}</div>
+        </div>
+      `;
+
+      // Update Reference Sample Answer block
+      const sampleWrap = document.getElementById('sp1m-sample-wrap');
+      if (sampleWrap) {
+        if (t.sample) {
+          const safeSample = t.sample.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          sampleWrap.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem;">
+              <strong style="color: #0f766e; font-size: 0.9rem;">📖 母語 1 分鐘參考範本（對照看看母語者怎麼自然串起這些 Chunks！）</strong>
+              <div style="display: flex; gap: 0.35rem;">
+                <button type="button" class="speed-btn" onclick="speakChunkText('${safeSample}', 0.85)"><i class="fas fa-volume-high"></i> 0.85x 朗讀範本</button>
+                <button type="button" class="speed-btn" onclick="speakChunkText('${safeSample}', 1.0)"><i class="fas fa-bolt"></i> 原速</button>
+              </div>
+            </div>
+            <div style="font-size: 0.96rem; font-weight: 700; color: var(--text-main); line-height: 1.65;">${highlightSp1mText(t.sample, t.chunks)}</div>
+            <div style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.45rem; line-height: 1.55; padding-top: 0.45rem; border-top: 1px dashed var(--border-color);">${escapeHtmlChk(t.sampleChi || '')}</div>
+          `;
+        } else {
+          sampleWrap.innerHTML = '<div style="font-size: 0.85rem; color: var(--text-muted);">（自訂題目無內建範本，建議錄完後重聽自己的錄音並調整流暢度！）</div>';
+        }
+      }
+    }
+
+    function highlightSp1mText(rawText, chunksArr) {
+      const out = escapeHtmlChk(rawText || '');
+      const patternSet = new Set();
+      (chunksArr || []).forEach(c => {
+        const patterns = (c.match && c.match.length) ? c.match : [c.text];
+        patterns.forEach(p => {
+          const cleanP = escapeHtmlChk((p || '').trim());
+          if (cleanP.length >= 3) patternSet.add(cleanP);
+        });
+      });
+      const sorted = Array.from(patternSet).sort((a, b) => b.length - a.length);
+      if (!sorted.length) return out;
+      const combinedRe = new RegExp('(' + sorted.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+      return out.replace(combinedRe, '<span class="sp1m-chunk-hl">$1</span>');
+    }
+
+    window.toggleSp1mSampleAnswer = function() {
+      const sw = document.getElementById('sp1m-sample-wrap');
+      const btn = document.getElementById('btn-sp1m-toggle-sample');
+      if (!sw) return;
+      const open = sw.style.display === 'none';
+      sw.style.display = open ? 'block' : 'none';
+      if (btn) btn.innerHTML = open ? '<i class="fas fa-eye-slash"></i> 隱藏參考範本' : '<i class="fas fa-lightbulb"></i> 偷看母語參考範本';
+    };
+
+    function updateSp1mClockUI() {
+      const mm = Math.floor(sp1mState.remainingSec / 60);
+      const ss = sp1mState.remainingSec % 60;
+      const clk = document.getElementById('sp1m-clock-display');
+      if (clk) clk.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+      const fill = document.getElementById('sp1m-progress-fill');
+      if (fill) {
+        const pct = Math.max(0, Math.min(100, (sp1mState.remainingSec / Math.max(1, sp1mState.durationSec)) * 100));
+        fill.style.width = pct + '%';
+      }
+      const elapEl = document.getElementById('sp1m-stat-elapsed');
+      if (elapEl) elapEl.textContent = `${sp1mState.elapsedSec}s`;
+    }
+
+    function evaluateSp1mLiveTranscript() {
+      const combined = (sp1mState.finalText + ' ' + sp1mState.interimText).replace(/\s+/g, ' ').trim();
+      const box = document.getElementById('sp1m-transcript-box');
+      const t = sp1mState.activeTopic;
+      if (!t) return;
+
+      const words = combined ? combined.split(/\s+/).filter(Boolean) : [];
+      const wCnt = words.length;
+      const wpm = sp1mState.elapsedSec >= 3 ? Math.round((wCnt / sp1mState.elapsedSec) * 60) : 0;
+
+      const lowText = combined.toLowerCase();
+      let hitCount = 0;
+      let changed = false;
+      t.chunks.forEach((c, idx) => {
+        const patterns = (c.match && c.match.length) ? c.match : [c.text.toLowerCase()];
+        const matched = patterns.some(p => lowText.includes(p.toLowerCase()));
+        if (matched && !sp1mState.hitMap[idx]) {
+          sp1mState.hitMap[idx] = true;
+          changed = true;
+        }
+        if (sp1mState.hitMap[idx]) hitCount++;
+      });
+
+      const wEl = document.getElementById('sp1m-stat-words');
+      if (wEl) wEl.textContent = wCnt;
+      const wpmEl = document.getElementById('sp1m-stat-wpm');
+      if (wpmEl) wpmEl.textContent = wpm;
+      const chEl = document.getElementById('sp1m-stat-chunks');
+      if (chEl) chEl.textContent = `${hitCount} / ${t.chunks.length}`;
+
+      if (changed) renderSp1mTopicCard();
+
+      if (box) {
+        if (combined) {
+          box.innerHTML = highlightSp1mText(combined, t.chunks);
+          box.scrollTop = box.scrollHeight;
+        } else if (sp1mState.isRunning) {
+          box.innerHTML = '<span style="color: #dc2626; font-weight: 700;">🎙️ 收音中！請直接開口講英文，不用怕錯，大膽講滿 1 分鐘...</span>';
+        }
+      }
+    }
+
+    window.resetSp1mSession = function() {
+      stopSp1mRecording(false);
+      sp1mState.remainingSec = sp1mState.durationSec;
+      sp1mState.elapsedSec = 0;
+      sp1mState.finalText = '';
+      sp1mState.interimText = '';
+      sp1mState.hitMap = {};
+
+      if (sp1mState.audioBlobUrl) {
+        try { URL.revokeObjectURL(sp1mState.audioBlobUrl); } catch (e) {}
+        sp1mState.audioBlobUrl = null;
+      }
+      const playWrap = document.getElementById('sp1m-audio-playback-wrap');
+      if (playWrap) playWrap.style.display = 'none';
+      const saveBtn = document.getElementById('btn-sp1m-save-record');
+      if (saveBtn) saveBtn.style.display = 'none';
+      const sw = document.getElementById('sp1m-sample-wrap');
+      if (sw) sw.style.display = 'none';
+      const sBtn = document.getElementById('btn-sp1m-toggle-sample');
+      if (sBtn) sBtn.innerHTML = '<i class="fas fa-lightbulb"></i> 偷看母語參考範本';
+
+      const statusTag = document.getElementById('sp1m-status-tag');
+      if (statusTag) {
+        statusTag.textContent = `準備好就按下「開始 ${sp1mState.durationSec} 秒口說」！`;
+        statusTag.style.background = 'var(--primary-light)';
+        statusTag.style.color = 'var(--primary)';
+      }
+      const box = document.getElementById('sp1m-transcript-box');
+      if (box) {
+        box.innerHTML = '<span style="color: var(--text-muted);">🎙️ 按下「開始 1 分鐘口說」後，直接用英文自由講出來——不需要背稿，卡詞就用更簡單的字解釋過去！</span>';
+      }
+      const wEl = document.getElementById('sp1m-stat-words'); if (wEl) wEl.textContent = '0';
+      const wpmEl = document.getElementById('sp1m-stat-wpm'); if (wpmEl) wpmEl.textContent = '0';
+      const chEl = document.getElementById('sp1m-stat-chunks');
+      if (chEl) chEl.textContent = `0 / ${(sp1mState.activeTopic?.chunks?.length || 2)}`;
+
+      renderSp1mTopicCard();
+      updateSp1mClockUI();
+    };
+
+    window.toggleSp1mRecording = function() {
+      if (sp1mState.isRunning) {
+        stopSp1mRecording(true);
+      } else {
+        startSp1mRecording();
+      }
+    };
+
+    function startSp1mRecording() {
+      stopAllAudio();
+      if (typeof stopChunksAudio === 'function') stopChunksAudio();
+
+      if (sp1mState.remainingSec <= 0) {
+        sp1mState.remainingSec = sp1mState.durationSec;
+        sp1mState.elapsedSec = 0;
+        sp1mState.finalText = '';
+        sp1mState.interimText = '';
+        sp1mState.hitMap = {};
+      }
+
+      sp1mState.isRunning = true;
+      const panel = document.getElementById('sp1m-timer-panel');
+      if (panel) panel.classList.add('recording-live');
+      const btn = document.getElementById('btn-sp1m-start');
+      if (btn) btn.innerHTML = '<i class="fas fa-stop"></i> ⏹️ 停止並看成果';
+      const statusTag = document.getElementById('sp1m-status-tag');
+      if (statusTag) {
+        statusTag.textContent = '🔴 錄音與即時轉文字進行中 — 大膽開口說！';
+        statusTag.style.background = '#fee2e2';
+        statusTag.style.color = '#dc2626';
+      }
+
+      evaluateSp1mLiveTranscript();
+
+      // 1. Start Web Speech Recognition (en-US)
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          const rec = new SR();
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = 'en-US';
+          rec.onresult = (e) => {
+            let sessFinal = '';
+            let sessInterim = '';
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+              const tr = (e.results[i][0]?.transcript || '').trim();
+              if (!tr) continue;
+              if (e.results[i].isFinal) sessFinal += tr + ' ';
+              else sessInterim += tr + ' ';
+            }
+            if (sessFinal) sp1mState.finalText = (sp1mState.finalText + ' ' + sessFinal).trim();
+            sp1mState.interimText = sessInterim.trim();
+            evaluateSp1mLiveTranscript();
+          };
+          rec.onend = () => {
+            if (sp1mState.isRunning) {
+              if (sp1mState.interimText) {
+                sp1mState.finalText = (sp1mState.finalText + ' ' + sp1mState.interimText).trim();
+                sp1mState.interimText = '';
+              }
+              try { rec.start(); } catch (err) {}
+            }
+          };
+          rec.onerror = () => {};
+          sp1mState.recInstance = rec;
+          rec.start();
+        } catch (err) {}
+      }
+
+      // 2. Also start MediaRecorder so user can play back their own voice afterwards!
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+        sp1mState.audioChunks = [];
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+          if (!sp1mState.isRunning) {
+            stream.getTracks().forEach(tr => tr.stop());
+            return;
+          }
+          try {
+            const mr = new MediaRecorder(stream);
+            mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) sp1mState.audioChunks.push(ev.data); };
+            mr.onstop = () => {
+              stream.getTracks().forEach(tr => tr.stop());
+              if (sp1mState.audioChunks.length > 0) {
+                const blob = new Blob(sp1mState.audioChunks, { type: mr.mimeType || 'audio/webm' });
+                if (sp1mState.audioBlobUrl) { try { URL.revokeObjectURL(sp1mState.audioBlobUrl); } catch (e) {} }
+                sp1mState.audioBlobUrl = URL.createObjectURL(blob);
+                const player = document.getElementById('sp1m-audio-player');
+                const wrap = document.getElementById('sp1m-audio-playback-wrap');
+                if (player && wrap) {
+                  player.src = sp1mState.audioBlobUrl;
+                  wrap.style.display = 'block';
+                }
+              }
+            };
+            sp1mState.mediaRecorder = mr;
+            mr.start();
+          } catch (e) {
+            stream.getTracks().forEach(tr => tr.stop());
+          }
+        }).catch(() => {});
+      }
+
+      // 3. Countdown Timer
+      if (sp1mState.timerHandle) clearInterval(sp1mState.timerHandle);
+      sp1mState.timerHandle = setInterval(() => {
+        if (!sp1mState.isRunning) return;
+        sp1mState.elapsedSec++;
+        sp1mState.remainingSec = Math.max(0, sp1mState.remainingSec - 1);
+        updateSp1mClockUI();
+        evaluateSp1mLiveTranscript();
+        if (sp1mState.remainingSec <= 0) {
+          stopSp1mRecording(true);
+        }
+      }, 1000);
+    }
+
+    function stopSp1mRecording(showSummary = true) {
+      sp1mState.isRunning = false;
+      if (sp1mState.timerHandle) {
+        clearInterval(sp1mState.timerHandle);
+        sp1mState.timerHandle = null;
+      }
+      if (sp1mState.recInstance) {
+        try { sp1mState.recInstance.onend = null; sp1mState.recInstance.stop(); } catch (e) {}
+        sp1mState.recInstance = null;
+      }
+      if (sp1mState.mediaRecorder && sp1mState.mediaRecorder.state !== 'inactive') {
+        try { sp1mState.mediaRecorder.stop(); } catch (e) {}
+      }
+      sp1mState.mediaRecorder = null;
+
+      if (sp1mState.interimText) {
+        sp1mState.finalText = (sp1mState.finalText + ' ' + sp1mState.interimText).trim();
+        sp1mState.interimText = '';
+      }
+
+      const panel = document.getElementById('sp1m-timer-panel');
+      if (panel) panel.classList.remove('recording-live');
+      const btn = document.getElementById('btn-sp1m-start');
+      if (btn) btn.innerHTML = `<i class="fas fa-microphone"></i> 🎙️ 開始 ${sp1mState.durationSec} 秒口說`;
+
+      if (showSummary && sp1mState.elapsedSec > 0) {
+        evaluateSp1mLiveTranscript();
+        const t = sp1mState.activeTopic;
+        const hitCnt = Object.values(sp1mState.hitMap).filter(Boolean).length;
+        const totC = t ? t.chunks.length : 0;
+        const statusTag = document.getElementById('sp1m-status-tag');
+        if (statusTag) {
+          statusTag.textContent = hitCnt === totC && totC > 0
+            ? `🎉 太強了！全部 ${totC} 個必用 Chunks 達標！記得重聽錄音或對照母語範本！`
+            : `✅ 本次挑戰完成（開口 ${sp1mState.elapsedSec} 秒）！可重聽錄音或點「偷看母語參考範本」對照！`;
+          statusTag.style.background = '#dcfce7';
+          statusTag.style.color = '#166534';
+        }
+        const saveBtn = document.getElementById('btn-sp1m-save-record');
+        if (saveBtn) saveBtn.style.display = 'inline-flex';
+      }
+    }
+
+    window.saveCurrentSp1mRecord = function() {
+      const t = sp1mState.activeTopic;
+      if (!t) return;
+      const text = (sp1mState.finalText || '').trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      const hitList = t.chunks.filter((_, idx) => sp1mState.hitMap[idx]).map(c => c.text);
+      sp1mState.history.unshift({
+        date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        topicChi: t.chi,
+        topicEng: t.eng,
+        elapsedSec: sp1mState.elapsedSec,
+        words: words,
+        hitChunks: hitList,
+        totalChunks: t.chunks.length,
+        transcript: text || '（僅完成口說錄音練習）'
+      });
+      if (sp1mState.history.length > 60) sp1mState.history = sp1mState.history.slice(0, 60);
+      saveSp1mHistoryToStorage();
+      renderSp1mHistoryList();
+      const saveBtn = document.getElementById('btn-sp1m-save-record');
+      if (saveBtn) {
+        saveBtn.innerHTML = '✅ 已儲存至成長紀錄！';
+        setTimeout(() => { saveBtn.style.display = 'none'; saveBtn.innerHTML = '<i class="fas fa-floppy-disk"></i> 💾 儲存這次口說紀錄'; }, 1600);
+      }
+    };
+
+    window.clearSp1mHistory = function() {
+      if (!confirm('確定要清空 1 分鐘口說歷史紀錄嗎？')) return;
+      sp1mState.history = [];
+      saveSp1mHistoryToStorage();
+      renderSp1mHistoryList();
+    };
+
+    function renderSp1mHistoryList() {
+      const listEl = document.getElementById('sp1m-history-list');
+      if (!listEl) return;
+      if (!sp1mState.history || sp1mState.history.length === 0) {
+        listEl.innerHTML = '<div style="font-size: 0.84rem; color: var(--text-muted);">尚未有口說練習紀錄。完成第一次 1 分鐘開口挑戰並點「💾 儲存這次口說紀錄」，就能追蹤自己的字數與流暢度進步！</div>';
+        return;
+      }
+      listEl.innerHTML = sp1mState.history.map((h, i) => `
+        <div class="sp1m-history-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.35rem; font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">
+            <span>🗓️ ${escapeHtmlChk(h.date)} · ⏱️ ${h.elapsedSec}秒 · 🗣️ ${h.words}字 · 🎯 Chunks ${h.hitChunks.length}/${h.totalChunks}</span>
+            ${h.hitChunks.length ? `<span style="color: #059669;">✅ ${escapeHtmlChk(h.hitChunks.join(' / '))}</span>` : ''}
+          </div>
+          <div style="font-size: 0.86rem; font-weight: 800; color: var(--text-main);">${escapeHtmlChk(h.topicChi)}</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.48; background: var(--card-bg); padding: 0.45rem 0.65rem; border-radius: 8px; border: 1px solid var(--border-color);">${escapeHtmlChk(h.transcript)}</div>
+        </div>
+      `).join('');
+    }
 
 
     window.addEventListener('DOMContentLoaded', initApp);
